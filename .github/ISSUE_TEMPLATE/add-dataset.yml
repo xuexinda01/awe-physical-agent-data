@@ -1,0 +1,79 @@
+name: Add a Benchmark or Dataset
+description: Suggest a physical, simulation, or generalist agent benchmark / training dataset
+title: "[Add] "
+labels: ["new-entry"]
+body:
+  - type: input
+    id: name
+    attributes:
+      label: Benchmark / Dataset Name
+      placeholder: "e.g., Video2World, RoboMME, SPAR-7M"
+    validations:
+      required: true
+  - type: dropdown
+    id: kind
+    attributes:
+      label: Resource Type
+      options:
+        - Evaluation Benchmark
+        - Training Dataset / Synthesis Pipeline
+    validations:
+      required: true
+  - type: dropdown
+    id: category
+    attributes:
+      label: Primary Category
+      options:
+        - "Bench 1: Spatial Geometry, Multi-View & 3D Depth/Pose"
+        - "Bench 2: Fine-Grained Physical Manipulation & Action Attribution"
+        - "Bench 3: Active Perception, Probing & ObjectNav"
+        - "Bench 4: Failure Diagnosis, Local Failback & Dynamic Replanning"
+        - "Bench 5: Process Verification, Contact, Reachability & Progress"
+        - "Bench 6: Geometric Motion Constraints & Embodied Safety"
+        - "Bench 7: Physical Intuition & Domestic Embodied Commonsense"
+        - "Bench 8: Interaction History & Spatio-Temporal Working Memory"
+        - "Bench 9: Real-Robot Rigs & Calibrated Sim-to-Real"
+        - "Bench 10: Holistic Multi-Embodiment & Multi-Physics Worlds"
+        - "Bench 11: Sim — Executable World Code, 3D Synthesis & Solver Fidelity"
+        - "Train 1: Embodied Multi-Task & Spatial Cognition Mixtures"
+        - "Train 2: 2D & 3D Spatial Visual Grounding & Affordances"
+        - "Train 3: Task Planning, Visual Traces & Embodied Reasoning"
+        - "Train 4: Robot Action Trajectories, Active Search & Recovery"
+        - "Train 5: Egocentric Human Video, Tool Use & Multimodal Backbones"
+        - "Train 6: CUA — Computer-Use & Cross-Platform GUI Agent Corpora"
+        - "Train 7: Sim — Articulated Twins, World Code & Real Contact SysID"
+        - "Not sure"
+    validations:
+      required: true
+  - type: dropdown
+    id: provenance
+    attributes:
+      label: Primary Raw Data Provenance
+      options:
+        - Real Robot Teleop / Instrumented Lab (Mocap, Force-Torque)
+        - Real 3D Scan / Calibrated RGB-D (ScanNet, ARKitScenes, RealSense)
+        - Physics Simulator Rollouts (MuJoCo, Isaac/OmniGibson, SAPIEN, AI2-THOR)
+        - Parametric CAD / Procedural Sim Code (Blender, CadQuery, Genesis)
+        - Egocentric Human / Multi-Source Video
+        - Live Web DOM / OS Desktop / Mobile / API Sandbox
+    validations:
+      required: true
+  - type: input
+    id: links
+    attributes:
+      label: Links (HuggingFace, GitHub, arXiv, Project Page)
+      placeholder: "HF: ... | GH: ... | arXiv: ..."
+    validations:
+      required: true
+  - type: input
+    id: venue
+    attributes:
+      label: Venue, Year & Lead Institution
+      placeholder: "e.g., CVPR 2026 · Stanford University"
+  - type: textarea
+    id: summary
+    attributes:
+      label: Verified Scale, Input → Output & Key Highlight
+      description: "Include HF Parquet row count (if applicable), sensor/depth ground-truth source, and evaluation metric or supervision signal."
+    validations:
+      required: true

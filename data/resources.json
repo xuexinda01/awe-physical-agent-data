@@ -1,0 +1,91 @@
+{
+  "platforms": [
+    {
+      "name": "Real Robot Teleop & Physical Rigs",
+      "name_zh": "真实机器人遥操与物理实验工位",
+      "key": "Real Robot Hardware",
+      "url": "https://robotics-transformer-x.github.io/",
+      "note": "ALOHA, Franka, AgiBot, YAM, ARX/Piper, DROID/OXE rigs & instrumented force/mocap benches",
+      "note_zh": "ALOHA、Franka、智元双臂、XDOF YAM、DROID/OXE 多机位真机与力矩/动捕实验台"
+    },
+    {
+      "name": "ScanNet / ScanNet++ / ARKitScenes / Matterport3D",
+      "name_zh": "实景室内三维扫描底座（ScanNet / ARKitScenes 等）",
+      "key": "ScanNet / ARKitScenes",
+      "url": "http://www.scan-net.org/",
+      "note": "metric RGB-D & LiDAR reconstructed indoor meshes, 3D bounding boxes and camera poses",
+      "note_zh": "RGB-D 与 iPhone LiDAR 实采重建的公制尺度室内三维网格、实例框与标定轨迹"
+    },
+    {
+      "name": "Web DOM, Desktop/Mobile OS & API Sandboxes",
+      "name_zh": "Web / 桌面 / 移动 OS 与可执行工具沙盒",
+      "key": "Web / OS / Tool Sandboxes",
+      "url": "https://os-world.github.io/",
+      "note": "headless browsers, Ubuntu/Win/macOS/Android environments, Python interpreters & REST APIs",
+      "note_zh": "真实浏览器渲染、OSWorld 桌面容器、Android 真机/模拟器与可执行 Python/API 沙盒"
+    },
+    {
+      "name": "MuJoCo / RoboCasa / LIBERO",
+      "name_zh": "MuJoCo / RoboCasa / LIBERO",
+      "key": "MuJoCo",
+      "url": "https://github.com/google-deepmind/mujoco",
+      "note": "contact-accurate rigid/articulated physics, MJCF world synthesis and kitchen manipulation",
+      "note_zh": "高精度刚体与关节接触动力学求解、MJCF 世界代码合成及大规模厨房/桌面操控"
+    },
+    {
+      "name": "NVIDIA Isaac Sim / Isaac Lab / OmniGibson",
+      "name_zh": "NVIDIA Isaac Sim / Isaac Lab / OmniGibson",
+      "key": "NVIDIA Isaac / OmniGibson",
+      "url": "https://github.com/isaac-sim/IsaacLab",
+      "note": "OpenUSD photoreal GPU simulation, articulated twins, clutter & thermal/fluid/cloth states",
+      "note_zh": "OpenUSD 光追 GPU 并行仿真、关节数字孪生资产与热/流体/柔体多物理状态转换"
+    },
+    {
+      "name": "Blender / CadQuery / Infinigen",
+      "name_zh": "Blender / CadQuery / Infinigen",
+      "key": "Blender",
+      "url": "https://www.blender.org/",
+      "note": "procedural 3D scenes, MCP tool loops, parametric CAD parts and synthetic geometry probes",
+      "note_zh": "程序化三维场景渲染、MCP 闭环建模、CadQuery 参数化零件代码与几何真值合成"
+    },
+    {
+      "name": "Habitat / AI2-THOR / ProcTHOR / VirtualHome",
+      "name_zh": "Habitat / AI2-THOR / ProcTHOR / VirtualHome",
+      "key": "Habitat / AI2-THOR",
+      "url": "https://ai2thor.allenai.org/",
+      "note": "interactive indoor household planning, open-vocabulary navigation, memory & safety patrol",
+      "note_zh": "室内多房间交互规划、开放词汇三维目标导航、长程状态记忆与安全隐患巡检"
+    },
+    {
+      "name": "SAPIEN / ManiSkill / RoboTwin",
+      "name_zh": "SAPIEN / ManiSkill / RoboTwin",
+      "key": "SAPIEN / ManiSkill",
+      "url": "https://github.com/haosulab/ManiSkill",
+      "note": "30,000+ FPS GPU tabletop manipulation, articulated part interaction & active-vision bimanual",
+      "note_zh": "超高吞吐 GPU 并行桌面精细操控、可操作关节部件交互与双臂主动视觉仿真"
+    },
+    {
+      "name": "CoppeliaSim / PyBullet / ThreeDWorld",
+      "name_zh": "CoppeliaSim / PyBullet / ThreeDWorld",
+      "key": "CoppeliaSim / PyBullet",
+      "url": "https://pybullet.org/",
+      "note": "7-DoF tabletop kinematics, counterfactual causal rollouts and latent property probing",
+      "note_zh": "7-DoF 机械臂运动学可达性、反事实因果物理干预推演与隐含物性碰撞试探"
+    },
+    {
+      "name": "Genesis / PyChrono",
+      "name_zh": "Genesis / PyChrono",
+      "key": "Genesis / PyChrono",
+      "url": "https://github.com/Genesis-Embodied-AI/Genesis",
+      "note": "unified GPU multi-physics coding benchmarks and multi-turn multibody/deformable-soil engineering",
+      "note_zh": "统一 GPU 多物理引擎代码生成评测及多体机械/可变形土壤多轮工程仿真"
+    }
+  ],
+  "news": [
+    {
+      "date": "2026-12-01",
+      "text": "Initial release of **Awesome-Physical-Agent-Data**: 46 benchmarks + 92 training datasets across 18 major categories & 41 sub-categories, with bilingual READMEs, auto-generated SVG maps, and 138 interactive case previews.",
+      "text_zh": "**Awesome-Physical-Agent-Data** 首版发布：完整收录 46 项评测基准与 92 项训练数据集（18 大类 · 41 子类），支持中英双语切换、深浅色自适应矢量图谱与 138 张交互式 Case 预览。"
+    }
+  ]
+}
