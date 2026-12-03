@@ -35,7 +35,7 @@
   <tr>
     <td align="center"><a href="README.md"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/symbol-en-dark.svg"><img src="assets/symbol-en.svg" width="20" height="20" align="absmiddle" alt=""></picture> <b>English Map (README)</b></a></td>
     <td align="center"><a href="README_zh.md"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/symbol-zh-dark.svg"><img src="assets/symbol-zh.svg" width="20" height="20" align="absmiddle" alt=""></picture> <b>简体中文全景图谱 (README_zh)</b></a></td>
-    <td align="center"><a href="site/index.html"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/symbol-web-dark.svg"><img src="assets/symbol-web.svg" width="20" height="20" align="absmiddle" alt=""></picture> <b>Interactive Recipe &amp; Case Explorer</b></a></td>
+    <td align="center"><a href="https://xuexinda01.github.io/awe-physical-agent-data/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/symbol-web-dark.svg"><img src="assets/symbol-web.svg" width="20" height="20" align="absmiddle" alt=""></picture> <b>Live Interactive Explorer (GitHub Pages)</b></a></td>
   </tr>
 </table>
 
@@ -48,7 +48,7 @@
 
 In physical and embodied AI, crucial data insights live in **two places**: **(1) Model Papers** (Embodied Brain VLMs, Cross-Embodiment VLAs, World-Action WAMs, and UMI/Tactile policies) that disclose which upstream datasets, post-cleaning effective hours, sampling weights, and coordinate transforms actually work at scale; and **(2) Data Papers** that release foundational **Benchmarks** and **Training Corpora**. This repository unifies **188 curated works** — **41 model papers &amp; data recipes** (including 335 granular VLM task subsets), **46 evaluation benchmarks**, **74 physical/embodied/sim training datasets**, and **27 adjacent tool-use &amp; GUI/CUA corpora** — cross-linked bidirectionally between models and their upstream datasets.
 
-> 💡 **Interactive Web UI &amp; Full Chinese Field Notes:** Open [`site/index.html`](site/index.html) locally or switch to [**README_zh.md**](README_zh.md) to explore interactive Model↔Dataset recipe filtering, the 335-subset VLM breakdown, LeRobot/WAM preprocessing specs, HuggingFace Parquet row audits, and 138 uncropped paper Case figures.
+> 💡 **Interactive Web UI &amp; Full Chinese Field Notes:** Open the [**Live Interactive Explorer**](https://xuexinda01.github.io/awe-physical-agent-data/) (or [`site/index.html`](site/index.html) locally) or switch to [**README_zh.md**](README_zh.md) to explore interactive Model↔Dataset recipe filtering, the 335-subset VLM breakdown, LeRobot/WAM preprocessing specs, HuggingFace Parquet row audits, and 138 uncropped paper Case figures.
 
 <a id="news"></a>
 ## 📣 News

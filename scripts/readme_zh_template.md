@@ -30,7 +30,7 @@
   <tr>
     <td align="center"><a href="README.md"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/symbol-en-dark.svg"><img src="assets/symbol-en.svg" width="20" height="20" align="absmiddle" alt=""></picture> <b>English Map (README)</b></a></td>
     <td align="center"><a href="README_zh.md"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/symbol-zh-dark.svg"><img src="assets/symbol-zh.svg" width="20" height="20" align="absmiddle" alt=""></picture> <b>简体中文全景图谱 (当前页)</b></a></td>
-    <td align="center"><a href="site/index.html"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/symbol-web-dark.svg"><img src="assets/symbol-web.svg" width="20" height="20" align="absmiddle" alt=""></picture> <b>全新交互检索站 (site/index.html)</b></a></td>
+    <td align="center"><a href="https://xuexinda01.github.io/awe-physical-agent-data/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/symbol-web-dark.svg"><img src="assets/symbol-web.svg" width="20" height="20" align="absmiddle" alt=""></picture> <b>在线交互检索站 (GitHub Pages)</b></a></td>
   </tr>
 </table>
 
