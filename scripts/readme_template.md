@@ -7,17 +7,19 @@
   <img alt="Awesome-Physical-Agent-Data" src="assets/logo-light.svg" height="64">
 </picture>
 
-<h3>A curated map of benchmarks &amp; training datasets for physical, simulation &amp; generalist agents</h3>
+<h3>A curated map of model data recipes, benchmarks &amp; training datasets for physical, simulation &amp; generalist agents</h3>
 
-<p><b>What an agent perceives &amp; acts on · how data is sourced &amp; annotated · how capability is measured</b></p>
+<p><b>What foundation models actually train on · how upstream data is cleaned &amp; weighted · how physical capability is measured</b></p>
 
 <p>
 🛣️&nbsp;<a href="#roadmap"><b>Roadmap</b></a> &nbsp;·&nbsp;
 🧭&nbsp;<a href="#taxonomy"><b>Taxonomy</b></a> &nbsp;·&nbsp;
 🗺️&nbsp;<a href="#the-map"><b>The Map</b></a> &nbsp;·&nbsp;
-🧰&nbsp;<a href="#platforms"><b>Platforms</b></a> &nbsp;·&nbsp;
+🧰&nbsp;<a href="#upstreams"><b>Upstreams &amp; Simulators</b></a> &nbsp;·&nbsp;
+🧪&nbsp;<a href="#models"><b>Model Papers</b></a> &nbsp;·&nbsp;
 📊&nbsp;<a href="#benchmarks"><b>Benchmarks</b></a> &nbsp;·&nbsp;
-📦&nbsp;<a href="#datasets"><b>Training Datasets</b></a> &nbsp;·&nbsp;
+📦&nbsp;<a href="#datasets"><b>Datasets</b></a> &nbsp;·&nbsp;
+🔭&nbsp;<a href="#adjacent"><b>Adjacent</b></a> &nbsp;·&nbsp;
 📈&nbsp;<a href="#landscape"><b>Landscape</b></a> &nbsp;·&nbsp;
 🤝&nbsp;<a href="#contributing"><b>Contributing</b></a>
 </p>
@@ -28,7 +30,7 @@
   <tr>
     <td align="center"><a href="README.md"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/symbol-en-dark.svg"><img src="assets/symbol-en.svg" width="20" height="20" align="absmiddle" alt=""></picture> <b>English Map (README)</b></a></td>
     <td align="center"><a href="README_zh.md"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/symbol-zh-dark.svg"><img src="assets/symbol-zh.svg" width="20" height="20" align="absmiddle" alt=""></picture> <b>简体中文全景图谱 (README_zh)</b></a></td>
-    <td align="center"><a href="site/index.html"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/symbol-web-dark.svg"><img src="assets/symbol-web.svg" width="20" height="20" align="absmiddle" alt=""></picture> <b>Interactive Case Explorer</b></a></td>
+    <td align="center"><a href="site/index.html"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/symbol-web-dark.svg"><img src="assets/symbol-web.svg" width="20" height="20" align="absmiddle" alt=""></picture> <b>Interactive Recipe &amp; Case Explorer</b></a></td>
   </tr>
 </table>
 
@@ -36,12 +38,12 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/figures/overview-dark.svg">
-  <img alt="11 benchmark categories on the left and 7 training dataset categories on the right connected to Awesome-Physical-Agent-Data in the center" src="assets/figures/overview-light.svg" width="100%">
+  <img alt="Model papers and benchmarks on the left, training datasets and adjacent directions on the right, connected to Awesome-Physical-Agent-Data" src="assets/figures/overview-light.svg" width="100%">
 </picture>
 
-**Physical &amp; Generalist Agents** bridge 3D spatial perception, closed-loop robotic manipulation, executable physics simulation, and digital tool/GUI execution. This repository curates **{{N_WORKS}} fact-checked resources** — **{{N_BENCH}} evaluation benchmarks** across 11 major categories (21 sub-categories) and **{{N_TRAIN}} training datasets &amp; synthesis pipelines** across 7 major categories (20 sub-categories) — ordered by recommended evaluation and training priority, audited for HuggingFace split hygiene and sensor provenance, and paired with **138 paper case previews**.
+In physical and embodied AI, crucial data insights live in **two places**: **(1) Model Papers** (Embodied Brain VLMs, Cross-Embodiment VLAs, World-Action WAMs, and UMI/Tactile policies) that disclose which upstream datasets, post-cleaning effective hours, sampling weights, and coordinate transforms actually work at scale; and **(2) Data Papers** that release foundational **Benchmarks** and **Training Corpora**. This repository unifies **{{N_WORKS}} curated works** — **{{N_MODEL}} model papers &amp; data recipes** (including 335 granular VLM task subsets), **{{N_BENCH}} evaluation benchmarks**, **{{N_DATA}} physical/embodied/sim training datasets**, and **{{N_ADJ}} adjacent tool-use &amp; GUI/CUA corpora** — cross-linked bidirectionally between models and their upstream datasets.
 
-> 💡 **Full Curated Field Notes in Chinese:** Switch to [**README_zh.md**](README_zh.md) or open [`site/index.html`](site/index.html) locally (or via GitHub Pages) to inspect full sensor/depth provenance, annotation pipelines, HuggingFace Parquet row audits, deduplication/retention rules, and high-resolution Case diagrams for all 138 entries.
+> 💡 **Interactive Web UI &amp; Full Chinese Field Notes:** Open [`site/index.html`](site/index.html) locally or switch to [**README_zh.md**](README_zh.md) to explore interactive Model↔Dataset recipe filtering, the 335-subset VLM breakdown, LeRobot/WAM preprocessing specs, HuggingFace Parquet row audits, and 138 uncropped paper Case figures.
 
 <a id="news"></a>
 ## 📣 News
@@ -51,15 +53,15 @@
 <a id="roadmap"></a>
 ## 🛣️ Roadmap
 
-Landmark benchmarks and training datasets tracing the evolution from standardized physical object sets and lab system identification to million-trajectory bimanual factories, 10M-element GUI grounding, and coding agents that synthesize or control 4D simulated worlds. Amber cards mark **benchmarks**; blue-cyan cards mark **training datasets**.
+Twenty landmark milestones (2015–2026) tracing the co-evolution of physical datasets, benchmarks, and generalist embodied foundation recipes — from standardized YCB objects and lab SysID to million-trajectory bimanual factories (`AgiBot World`), 30K–436K hr world-action pyramids (`LDA`, `NVIDIA GR00T 2`), and 47-embodiment coding arenas. **Indigo** marks model papers, **amber** marks benchmarks, and **cyan-blue** marks datasets.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/figures/roadmap-dark.svg">
-  <img alt="20 milestone benchmarks and training datasets along a winding timeline from YCB (2015) to Embodied First Exam (2026)" src="assets/figures/roadmap-light.svg" width="100%">
+  <img alt="20 milestone model papers, benchmarks, and datasets along a winding timeline from 2015 to 2026" src="assets/figures/roadmap-light.svg" width="100%">
 </picture>
 
 <details>
-<summary><b>Milestone benchmarks &amp; datasets (2015–2026)</b> — works featured on the roadmap, with links</summary>
+<summary><b>20 Milestone works (2015–2026)</b> — model recipes, benchmarks &amp; datasets featured on the roadmap</summary>
 
 {{MILESTONES}}
 
@@ -69,104 +71,142 @@ Landmark benchmarks and training datasets tracing the evolution from standardize
 ## 📑 Contents
 
 - [🛣️ Roadmap](#roadmap)
-- [🧭 Taxonomy &amp; Data Provenance](#taxonomy)
+- [🧭 Taxonomy](#taxonomy)
 - [🗺️ The Map](#the-map)
-- [🧰 Simulators, Scanners &amp; Sandboxes](#platforms)
+- [🧰 Upstream Foundations &amp; Simulators](#upstreams)
 {{TOC}}
-- [📈 Capability &amp; Supervision Landscape](#landscape)
+- [📈 Recipe &amp; Capability Landscape](#landscape)
 - [🤝 Contributing](#contributing)
 - [📝 Citation](#citation)
 
 <a id="taxonomy"></a>
-## 🧭 Taxonomy &amp; Data Provenance
+## 🧭 Taxonomy
 
-**Every resource is placed in one canonical slot** ordered by recommended evaluation/training priority within each sub-category. Benchmarks are organized by **what capability the system under test must demonstrate**; training corpora are organized by **what supervision signal and action space they provide**.
+**Every paper is assigned to one canonical home** following a two-pillar hierarchy: **Model Papers** first (organized by architecture &amp; data-scaling paradigm), followed by **Data Papers** split into **Benchmarks** (what capability is measured), **Training Datasets** (what physical/3D/action supervision is delivered), and **Adjacent Directions** (digital tool-calling &amp; computer-use corpora).
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/figures/taxonomy-dark.svg">
-  <img alt="Routing flowchart separating benchmarks and training datasets into 18 canonical categories" src="assets/figures/taxonomy-light.svg" width="100%">
+  <img alt="Decision router placing any model paper, benchmark, dataset, or adjacent corpus into 19 canonical categories" src="assets/figures/taxonomy-light.svg" width="100%">
 </picture>
 
 {{TAXONOMY_TABLE}}
 
-**How raw data is acquired** is tracked as an explicit provenance tag on every entry (preventing synthetic/estimated depth from being confused with hardware sensor ground truth):
+**Raw Data Provenance** is tracked explicitly across all 188 entries so hardware sensor ground truth is never conflated with estimated or rendered priors:
 
 {{SOURCES_LIST}}
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/figures/sources-dark.svg">
-  <img alt="Matrix of 18 categories by 6 raw data acquisition modalities" src="assets/figures/sources-light.svg" width="100%">
+  <img alt="Matrix of 19 categories across 6 raw data provenance modalities" src="assets/figures/sources-light.svg" width="100%">
 </picture>
 
 <a id="the-map"></a>
 ## 🗺️ The Map
 
-Every benchmark and training dataset rendered as a visual chip, grouped by major category and sub-category in priority order.
+Every curated **Model Paper**, **Benchmark**, **Training Dataset**, and **Adjacent Corpus** rendered as a visual chip in priority order.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/figures/map-models-dark.svg">
+  <img alt="All 41 model papers grouped across Embodied Brain VLMs, Cross-Embodiment VLAs, World-Action Models, and UMI/Tactile Policies" src="assets/figures/map-models-light.svg" width="100%">
+</picture>
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/figures/map-benchmarks-dark.svg">
-  <img alt="All 46 benchmarks grouped across 11 categories and 21 sub-categories" src="assets/figures/map-benchmarks-light.svg" width="100%">
+  <img alt="All 46 benchmarks grouped across 6 capability categories" src="assets/figures/map-benchmarks-light.svg" width="100%">
 </picture>
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/figures/map-datasets-dark.svg">
-  <img alt="All 92 training datasets grouped across 7 categories and 20 sub-categories" src="assets/figures/map-datasets-light.svg" width="100%">
+  <img alt="All 74 physical/sim training datasets and 27 adjacent tool/CUA datasets" src="assets/figures/map-datasets-light.svg" width="100%">
 </picture>
 
-<a id="platforms"></a>
-## 🧰 Simulators, Scanners &amp; Sandboxes
+<a id="upstreams"></a>
+## 🧰 Upstream Foundations &amp; Simulators
 
-Core physical rigs, 3D scan suites, physics solvers, and digital execution environments powering the 138 works in this collection.
+Which open datasets actually power modern Embodied VLMs, VLAs, and World-Action Models? The chart and table below rank the **most frequently adopted upstream corpora** across the {{N_MODEL}} model papers in this survey, paired with **raw vs. post-cleaning effective hours** and **LeRobot conversion status**.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/figures/upstream-dark.svg">
+  <img alt="Top upstream datasets ranked by adoption count across 41 embodied VLM, VLA, and WAM model papers" src="assets/figures/upstream-light.svg" width="100%">
+</picture>
+
+{{UPSTREAM_TABLE}}
+
+<details>
+<summary><b>Embodied Brain VLM Upstream Frequency Leaderboard (across 335 granular task subsets)</b> — Understanding · Planning · Verify · General QA</summary>
+
+{{VLM_FREQ_TABLE}}
+
+</details>
+
+<details>
+<summary><b>Simulators, 3D Scanners &amp; Digital Sandboxes</b> — platforms powering the 188 works</summary>
 
 {{PLATFORMS}}
 
+</details>
+
+<a id="models"></a>
+## 🧪 Model Papers &amp; Data Recipes
+
+Model-centric papers listed first: how frontier **Embodied Brain VLMs**, **Cross-Embodiment VLAs**, **World-Action Models (WAMs)**, and **UMI / Tactile Foundation Policies** source, clean, weight, and align heterogeneous datasets. Upstream pills link directly to the corresponding entries in [📦 Training Datasets](#datasets).
+
+<details>
+<summary><b>⚙️ Engineering Reference: Observation, Coordinate Frame &amp; Action-Space Preprocessing Matrix</b> (Qwen-RobotManip · Hunyuan-VLA0.5 · FastWAM · Motubrain)</summary>
+
+{{PREPROC_TABLE}}
+
+</details>
+
+{{MODELS}}
+
 <a id="benchmarks"></a>
 ## 📊 Benchmarks
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/figures/pillars-dark.svg">
-  <img alt="Four capability pillars: 3D Spatial, Closed-Loop Action, Runnable Sim & World Code, and Tool & CUA" src="assets/figures/pillars-light.svg" width="100%">
-</picture>
 
 {{BENCHMARKS}}
 
 <a id="datasets"></a>
 ## 📦 Training Datasets
 
-> **Curation &amp; Retention Badges:** Entries in simulation and multi-source training sections carry explicit audit tags where applicable — **`[Core]`** (primary training backbone), **`[Scoped]`** (task-specific supervision; verify split/units before mixing), **`[Trimmed]`** (use filtered/deduplicated subset only), and **`[Pipeline]`** (procedural data synthesizer / RL reward sandbox rather than static fixed rows).
+> **Curation Badges &amp; Reverse Model Citations:** Training datasets carry explicit governance tags where applicable — **`[Core]`** (primary backbone), **`[Scoped]`** (task-specific supervision; check coordinate/unit conventions), **`[Trimmed]`** (filter noisy/colliding subsets before training), and **`[Pipeline]`** (procedural synthesizer / RL sandbox) — plus automatic **`🔥 Adopted by Models`** reverse citations back to [🧪 Model Papers](#models).
 
 {{DATASETS}}
 
-<a id="landscape"></a>
-## 📈 Capability &amp; Supervision Landscape
+<a id="adjacent"></a>
+## 🔭 Adjacent Directions · Tool Use &amp; GUI / CUA
 
-Share of works within each benchmark and dataset category that evaluate or supervise each core capability dimension.
+Digital counterparts frequently co-trained with generalist VLMs to preserve instruction following, prevent hallucination, or transfer spatial grounding and sandbox RL paradigms to Web, Desktop, and Mobile interfaces.
+
+{{ADJACENT}}
+
+<a id="landscape"></a>
+## 📈 Recipe &amp; Capability Landscape
+
+Share of works in each category across the 4 groups (`Model Papers`, `Benchmarks`, `Datasets`, `Adjacent`) covering each core capability and supervision dimension.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/figures/evaluation-dark.svg">
-  <img alt="Bubble matrix of 18 categories across 7 capability and supervision dimensions" src="assets/figures/evaluation-light.svg" width="100%">
+  <img alt="Bubble matrix of 19 categories across 7 capability and supervision dimensions" src="assets/figures/evaluation-light.svg" width="100%">
 </picture>
 
 <a id="contributing"></a>
 ## 🤝 Contributing
 
-Missing a benchmark or dataset, or spotted an updated HuggingFace split count? Everything in `README.md`, `README_zh.md`, `assets/figures/`, and `site/index.html` is compiled deterministically from `data/`:
+Everything in `README.md`, `README_zh.md`, `docs/`, `assets/figures/`, and `site/index.html` is deterministically compiled from `data/` using only the Python 3 standard library:
 
 ```bash
-python3 scripts/build.py          # regenerate README.md, README_zh.md, all themed SVGs, and site/index.html
+python3 scripts/build.py          # regenerate READMEs, docs, all themed SVGs, and site/index.html
 python3 scripts/build.py --check  # CI check: exits 1 if any generated file or asset link is out of date
 ```
 
-Open an issue with the **Add a benchmark / dataset** template or submit a pull request editing `data/works.json`. See [CONTRIBUTING.md](CONTRIBUTING.md) for schema details and curation standards.
+Open an issue or submit a pull request editing `data/works.json`. See [CONTRIBUTING.md](CONTRIBUTING.md) for schema details.
 
 <a id="citation"></a>
 ## 📝 Citation
 
-If this curated map helps your embodied AI, simulation, or generalist agent research, please consider starring the repository and citing:
-
 ```bibtex
 @misc{awesome_physical_agent_data_2026,
-  title        = {Awesome-Physical-Agent-Data: A Curated Map of Benchmarks and Training Datasets for Physical, Simulation, and Generalist Agents},
+  title        = {Awesome-Physical-Agent-Data: Model Data Recipes, Benchmarks, and Training Datasets for Physical, Simulation, and Generalist Agents},
   howpublished = {\url{https://github.com/awe-physical-agent-data/awe-physical-agent-data}},
   year         = {2026}
 }

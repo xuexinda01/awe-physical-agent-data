@@ -1,13 +1,24 @@
 {
-  "updated": "2026-12-01",
+  "updated": "2026-12-03",
   "groups": [
+    {
+      "key": "model",
+      "title": "Model Papers & Data Recipes",
+      "title_zh": "模型论文与数据配方",
+      "emoji": "🧪",
+      "subtitle": "What upstream datasets, cleaned hours, sampling weights & action spaces embodied/VLA/WAM models actually train on",
+      "subtitle_zh": "梳理具身大脑 VLM、跨本体 VLA、世界动作模型 WAM 与 UMI/触觉基座真实采用的训练数据源、有效时长与配比权重（4 大类 · 41 篇）",
+      "kinds": [
+        "model"
+      ]
+    },
     {
       "key": "benchmark",
       "title": "Benchmarks",
-      "title_zh": "评测基准总表",
+      "title_zh": "数据论文 · 评测基准",
       "emoji": "📊",
-      "subtitle": "Evaluate spatial geometry, physical control, active exploration, safety & runnable simulation",
-      "subtitle_zh": "度量空间几何、闭环操控、主动探索、过程安全与可执行物理仿真能力（11 大类 · 21 子类 · 46 项）",
+      "subtitle": "Evaluate 3D spatial geometry, closed-loop manipulation, active perception, failure verification & runnable simulation",
+      "subtitle_zh": "度量三维空间几何、闭环精细操控、主动感知记忆、过程验证安全与可执行物理仿真能力（6 大类 · 46 项）",
       "kinds": [
         "benchmark"
       ]
@@ -15,57 +26,68 @@
     {
       "key": "dataset",
       "title": "Training Datasets",
-      "title_zh": "训练数据集总表",
+      "title_zh": "数据论文 · 训练数据集",
       "emoji": "📦",
-      "subtitle": "Train embodied VLAs, spatial reasoners, digital/GUI tool agents & articulated world generators",
-      "subtitle_zh": "支撑具身大脑、空间定位、机器人动作、工具/CUA 与物理仿真世界训练（7 大类 · 20 子类 · 92 项）",
+      "subtitle": "Foundational real-robot teleop factories, 3D spatial/CoT corpora, egocentric hand-pose videos & articulated simulation twins",
+      "subtitle_zh": "提供真机遥操轨迹、空间定位与思维链、第一视角 3D 手部动作及关节数字孪生监督信号的核心数据源（6 大类 · 74 项）",
       "kinds": [
         "dataset"
+      ]
+    },
+    {
+      "key": "adjacent",
+      "title": "Adjacent Directions · Tool Use & GUI / CUA",
+      "title_zh": "相邻方向 · 工具调用与计算机操控 (CUA)",
+      "emoji": "🔭",
+      "subtitle": "Code interpreter sandboxes, general multimodal backbones, 10M-element GUI grounding & cross-OS trajectories",
+      "subtitle_zh": "支撑通用智能体代码/API 工具调用、多模态防幻觉保持、千万级 GUI 视觉定位与跨系统容器 RL 的相邻数字交互语料（3 大类 · 27 项）",
+      "kinds": [
+        "adjacent"
       ]
     }
   ],
   "source_tags": [
     {
       "key": "real-robot",
-      "label": "Real Robot & Lab",
-      "label_zh": "真机遥操与物理实验",
-      "description": "Physical robot teleoperation rigs (ALOHA, Franka, YAM, AgiBot), autonomous vehicles, or instrumented lab setups (mocap, 6-axis wrench)",
-      "description_zh": "实体双臂/单臂真机遥操工厂（ALOHA / Franka / YAM / AgiBot）、实车路采，或带光学动捕/六维力矩传感器的物理实验室实测"
+      "label": "Real Robot & UMI",
+      "label_zh": "真机遥操与手持 UMI",
+      "description": "Physical single/bimanual/humanoid teleoperation rigs (AgiBot, OXE, DROID, Franka, Galaxea), handheld UMI, and tactile/mocap benches",
+      "description_zh": "实体单臂/双臂/人形遥操数采（AgiBot、OXE、DROID、Galaxea、RoboMIND）、手持 UMI 夹爪及触觉/光学动捕实验台"
     },
     {
       "key": "scan-rgbd",
       "label": "3D Scan & RGB-D",
       "label_zh": "实景 3D 扫描与 RGB-D",
-      "description": "Reconstructed real-world indoor/outdoor 3D scans and calibrated RGB-D streams (ScanNet/++, ARKitScenes, HM3D, MultiScan, RealSense)",
-      "description_zh": "基于激光雷达或深度相机重建的真实公制尺度三维网格与点云流（ScanNet/++、ARKitScenes、HM3D、MultiScan、RealSense 等）"
+      "description": "Metric indoor/outdoor 3D scans and calibrated RGB-D streams (ScanNet/++, ARKitScenes, Matterport3D, MultiScan, RealSense)",
+      "description_zh": "基于激光雷达或深度相机重建的真实公制尺度三维网格与标定相机流（ScanNet/++、ARKitScenes、HM3D、MultiScan 等）"
     },
     {
       "key": "physics-sim",
       "label": "Physics Simulator",
-      "label_zh": "物理仿真引擎交互",
-      "description": "Interactive closed-loop rollouts in physics engines (MuJoCo, Isaac Sim/OmniGibson, SAPIEN/ManiSkill, AI2-THOR, PyBullet)",
-      "description_zh": "在物理仿真器（MuJoCo、Isaac Sim / OmniGibson、SAPIEN / ManiSkill、AI2-THOR、PyBullet 等）中闭环交互与采样生成"
+      "label_zh": "物理仿真合成交互",
+      "description": "Closed-loop GPU/CPU physics rollouts and photorealistic synthetic trajectories (Isaac/OmniGibson, MuJoCo, SAPIEN/ManiSkill, AI2-THOR)",
+      "description_zh": "基于高保真物理仿真器（Isaac Sim/OmniGibson、MuJoCo、SAPIEN/ManiSkill、InternData-A1 等）的并行交互与轨迹生成"
     },
     {
       "key": "cad-code",
       "label": "CAD & Sim Code",
       "label_zh": "参数化 CAD 与仿真代码",
-      "description": "Procedural 3D/CAD scripts, articulated URDF/MJCF/USD assets, and compiler-in-the-loop simulation programs (Blender, CadQuery, Genesis)",
-      "description_zh": "程序化三维/参数化 CAD 建模代码、关节 URDF/MJCF/USD 数字孪生资产，以及编译在环世界代码合成（Blender、CadQuery、Genesis 等）"
+      "description": "Articulated URDF/MJCF/USD digital twins, procedural CAD scripts, and compiler-in-the-loop world code synthesis (Blender, Genesis)",
+      "description_zh": "关节数字孪生资产（URDF/MJCF/USD）、参数化 CAD 逆向建模与编译在环世界代码合成（Blender、CadQuery、Genesis 等）"
     },
     {
       "key": "ego-video",
-      "label": "Ego & Multi-Source Video",
-      "label_zh": "第一视角与多源视频",
-      "description": "Unscripted human egocentric/exocentric skill recordings (Ego4D, Ego-Exo4D, EPIC-KITCHENS) and web/generative video corpora",
-      "description_zh": "人类非脚本第一/第三人称手物交互视频（Ego4D、Ego-Exo4D、EPIC-KITCHENS）及多源视觉/生成视频语料"
+      "label": "Ego & Human Video",
+      "label_zh": "第一视角人类视频",
+      "description": "Head-mounted human manipulation recordings (Ego4D, EgoDex, EgoVerse, Human-1M) with 3D hand skeletons or latent video dynamics",
+      "description_zh": "头戴式人类第一人称操作视频（Ego4D、EgoDex、EgoVerse、Human-1M 等），提供三维手部骨骼重映射或世界动力学先验"
     },
     {
       "key": "gui-tool",
       "label": "GUI, OS & Tool Sandbox",
       "label_zh": "GUI 操作系统与工具沙盒",
-      "description": "Live Web DOM, desktop/mobile OS environments (Windows/macOS/Ubuntu/Android), Python interpreters, and executable API sandboxes",
-      "description_zh": "真实浏览器 DOM、桌面/移动操作系统（Win/Mac/Ubuntu/Android）、Python 代码解释器与可执行 API 沙盒环境"
+      "description": "Live Web DOM, desktop/mobile OS containers (OSWorld, Android), Python interpreters, and executable API sandboxes",
+      "description_zh": "真实浏览器 DOM、桌面/移动操作系统容器（OSWorld、Android）、Python 解释器与可执行 API 沙盒环境"
     }
   ],
   "eval_dims": [
@@ -77,27 +99,27 @@
     {
       "key": "closed-loop-action",
       "label": "Closed-Loop Action",
-      "label_zh": "闭环机械臂/移动控制"
+      "label_zh": "闭环机械臂/灵巧手控制"
     },
     {
       "key": "planning-memory",
       "label": "Planning & Memory",
-      "label_zh": "长程规划与动态记忆"
+      "label_zh": "长程规划与时空记忆"
     },
     {
       "key": "contact-safety",
-      "label": "Contact, Failure & Safety",
-      "label_zh": "接触验证、纠错与安全"
+      "label": "Contact, Verify & Safety",
+      "label_zh": "接触力控、验证与安全"
     },
     {
       "key": "physics-sysid",
-      "label": "Physics & SysID",
-      "label_zh": "物理直觉与参数辨识"
+      "label": "World Dynamics & SysID",
+      "label_zh": "世界动力学与物性辨识"
     },
     {
       "key": "sim-cad-code",
       "label": "Executable Sim / CAD",
-      "label_zh": "可执行仿真与 CAD 代码"
+      "label_zh": "可执行仿真与数字孪生"
     },
     {
       "key": "gui-tool",
@@ -107,546 +129,578 @@
   ],
   "questions": [
     {
-      "ask": "Does it define a standardized evaluation protocol & held-out test metric?",
-      "ask_zh": "是否提供标准化的评测协议、测试集划分与定量打分指标？",
+      "ask": "Is the paper's primary contribution a trained model reporting its data mixture / recipe?",
+      "ask_zh": "论文主体是否为训练模型（VLM / VLA / WAM），并披露其上游数据配方与清洗权重？",
+      "exit": "yes",
+      "to": "model"
+    },
+    {
+      "ask": "Does it define a held-out evaluation protocol, test split & quantitative metric?",
+      "ask_zh": "是否定义标准化的评测协议、独立测试集划分与定量打分指标？",
       "exit": "yes",
       "to": "benchmark"
     },
     {
-      "ask": "Does it synthesize articulated URDF/USD twins, CAD, or runnable sim code?",
-      "ask_zh": "是否产出关节数字孪生（URDF/USD）、CAD 或可执行物理仿真代码？",
+      "ask": "Does it target digital Web/Desktop/Mobile GUIs or code/API tool sandboxes?",
+      "ask_zh": "是否面向数字屏幕 GUI 操控或代码解释器/API 工具调用（相邻方向）？",
       "exit": "yes",
-      "to": "d07-sim"
+      "to": "adjacent"
     },
     {
-      "ask": "Does it operate on Web/Desktop/Mobile GUIs or executable code/API tools?",
-      "ask_zh": "是否面向 Web/桌面/移动 GUI 界面操控或代码解释器/API 工具调用？",
+      "ask": "Does it provide closed-loop real-robot teleop, UMI, or human 3D hand trajectories?",
+      "ask_zh": "是否直接提供真机遥操作轨迹、手持 UMI 或第一视角人类 3D 手部动作序列？",
       "exit": "yes",
-      "to": "d06-cua"
+      "to": "d1-pretrain-teleop"
     },
     {
-      "ask": "Does it provide closed-loop robot manipulation or active exploration trajectories?",
-      "ask_zh": "是否直接监督机器人闭环控制轨迹、主动视角探索或真机装配恢复？",
+      "ask": "Does it deliver articulated URDF/USD twins, GPU sim rollouts, or contact SysID?",
+      "ask_zh": "是否产出关节数字孪生（URDF/USD）、大规模仿真轨迹或接触物性辨识数据？",
       "exit": "yes",
-      "to": "d04-action"
-    },
-    {
-      "ask": "Does it supervise 2D/3D spatial bounding boxes, affordance points, or part masks?",
-      "ask_zh": "是否专门监督 2D/3D 空间定位框、可供性点或可操作部件分割？",
-      "exit": "yes",
-      "to": "d02-grounding",
-      "otherwise": "d01-multitask"
+      "to": "d6-sim-twins",
+      "otherwise": "d2-brain-vqa"
     }
   ],
   "categories": [
     {
-      "key": "b01-spatial",
+      "key": "m1-brain",
+      "group": "model",
+      "glyph": "bulb",
+      "title": "Embodied Brain & Spatial VLMs",
+      "title_zh": "具身大脑与空间推理多模态模型",
+      "short": "Embodied Brain VLMs",
+      "short_zh": "具身大脑与空间 VLM",
+      "delivers": "335 granular task subsets repurposing 3D scans & robot videos into spatial grounding, affordance pointing, planning & verification",
+      "delivers_zh": "横跨理解(204)、规划(66)、通用QA(60)、Verify(5) 共 335 个任务子集的上游重加工配方",
+      "description": "Foundation VLMs (RoboBrain 2.0, iFlyBot-VLM, Hy-Embodied-VLM, RynnBrain, Pelican-VL, Gemini Robotics ER 2) that turn raw indoor 3D scans and robot episodes into metric perception, affordance coordinates, and closed-loop task verification.",
+      "description_zh": "聚焦具身高层认知底座（涵盖 13 篇代表作及 335 条任务级上游溯源），系统展示如何将 AgiBot World、RefSpatial、RoboPoint、ARKitScenes 等转化为空间测量、可供性指点、长程规划与执行验证数据。",
+      "tagline": "13 models · 335 task subsets audited",
+      "tagline_zh": "13 篇模型 · 335 条任务子集溯源",
+      "subcategories": [
+        {
+          "key": "Embodied Brain VLM",
+          "title": "Multi-Stage Spatial Understanding, Planning & Verification VLMs",
+          "title_zh": "空间理解、子任务规划与闭环验证具身大脑模型"
+        }
+      ]
+    },
+    {
+      "key": "m2-vla",
+      "group": "model",
+      "glyph": "robot",
+      "title": "Cross-Embodiment Action VLAs",
+      "title_zh": "跨本体视觉-语言-动作基座 (VLA)",
+      "short": "Cross-Embodiment VLAs",
+      "short_zh": "跨本体动作 VLA",
+      "delivers": "multi-thousand-hour real-robot + synthetic LeRobot mixtures, sampling weights & unified multi-arm action spaces",
+      "delivers_zh": "千至十万小时级跨本体真机与仿真混合配比、显式采样权重及统一动作空间标准化",
+      "description": "End-to-end visuomotor policies (π0/π0.5/π0.7, InternVLA-A1/A1.5, X-VLA, ABot-M0, Qwen-RobotManip, LingBot-VLA 2.0, MR0) detailing raw vs. cleaned hours, embodiment sampling weights, and VLM co-training ratios.",
+      "description_zh": "汇总国内外主流跨本体 VLA（π 系列、InternVLA-A1.5、X-VLA、Qwen-RobotManip、LingBot-VLA 2.0、美团 MR0 等）的真机/仿真入训清单、采样降权策略与统一坐标系工程规范。",
+      "tagline": "sampling weights & 10K–500K hr scaling",
+      "tagline_zh": "显式采样权重 · 万至五十万小时级配比",
+      "subcategories": [
+        {
+          "key": "Cross-Embodiment VLA",
+          "title": "Generalist Single-Arm, Bimanual & Mobile Manipulation VLAs",
+          "title_zh": "通用单臂、双臂与移动操作 VLA 预训练配方"
+        }
+      ]
+    },
+    {
+      "key": "m3-wam",
+      "group": "model",
+      "glyph": "globe",
+      "title": "World-Action & Video-Pretrained Models",
+      "title_zh": "世界动作模型与第一视角视频预训练 (WAM)",
+      "short": "World-Action & Video WAMs",
+      "short_zh": "世界动作与视频预训练",
+      "delivers": "3-tier data pyramids uniting 100K–1M hr human egocentric video, GPU simulation & real robot demonstrations",
+      "delivers_zh": "融合十万至百万小时第一视角人类视频、物理仿真与真机遥操的世界动力学-动作联合配方",
+      "description": "World-Action Models (NVIDIA GR00T 2, LDA, τ0-WM, InternW0, X-WAM, GigaWorld-Policy, Phoenix-MWA, Dyna-2) that bridge unlabelled or 3D-hand-tracked human video priors with robot control.",
+      "description_zh": "剖析以 NVIDIA GR00T 2、银河通用 LDA（24 源全透明清单）、InternW0（精确清洗有效时长）、自变量 X-WAM/WALL-WM 及 Dyna-2 为代表的“人类视频 → 仿真/UMI → 真机”数据金字塔。",
+      "tagline": "human ego video + sim + real pyramids",
+      "tagline_zh": "Ego 人类视频 + 仿真 + 真机三层金字塔",
+      "subcategories": [
+        {
+          "key": "World-Action & Video Pretraining",
+          "title": "Action-Conditioned World Models & Human-Video-to-Robot Policies",
+          "title_zh": "动作条件世界模型与第一人称视频迁移策略"
+        }
+      ]
+    },
+    {
+      "key": "m4-umi-touch",
+      "group": "model",
+      "glyph": "arm",
+      "title": "UMI & Tactile Foundation Policies",
+      "title_zh": "手持 UMI 与多模态触觉基座模型",
+      "short": "UMI & Tactile Policies",
+      "short_zh": "手持 UMI 与触觉基座",
+      "delivers": "robot-free handheld UMI scaling (>100K hr) and cross-sensor piezoresistive/magnetic/visuotactile pretraining",
+      "delivers_zh": "免整机低成本手持 UMI 十万小时扩展与跨压阻/视触觉/磁触觉传感器的力控基座配方",
+      "description": "Policies bypassing teleop bottlenecks via portable UMI grippers (Xiaomi-Robotics-1, Tencent Hy-Embodied-0.5-VLA with mocap) or scaling physical touch across heterogeneous tactile sensors (LingBot-Touch).",
+      "description_zh": "涵盖绕开昂贵整机遥操台的手持 UMI 路线（小米 10 万小时 UMI、腾讯动捕级双臂指尖 UMI 开源集）以及填补纯视觉盲区的近 5,000 小时三模态真实触觉基座（蚂蚁 LingBot-Touch）。",
+      "tagline": "100K hr UMI & 4,983 hr multi-sensor touch",
+      "tagline_zh": "十万小时手持 UMI · 五千小时多模态触觉",
+      "subcategories": [
+        {
+          "key": "UMI & Tactile Policies",
+          "title": "Handheld UMI Scaling & Multi-Sensor Tactile Foundation Models",
+          "title_zh": "规模化手持 UMI 与多原理触觉传感基座"
+        }
+      ]
+    },
+    {
+      "key": "b1-spatial",
       "group": "benchmark",
       "glyph": "cube",
-      "title": "1. Spatial Geometry, Multi-View & 3D Depth/Pose",
-      "title_zh": "一、空间参数理解、多视角几何与 3D 深度/位姿估计",
-      "short": "Spatial & 3D geometry",
-      "short_zh": "空间几何与 3D 位姿",
+      "title": "Spatial Geometry, Depth & 6-DoF Pose",
+      "title_zh": "空间几何尺度、多视角与 6-DoF 位姿评测",
+      "short": "Spatial & 6-DoF geometry",
+      "short_zh": "空间几何与 6D 位姿",
       "delivers": "metric 3D bounding boxes, camera intrinsics/6-DoF pose, physical dimensions, or multi-view spatial reasoning answers",
       "delivers_zh": "公制 3D 包围盒、相机内外参/6-DoF 位姿、物理尺度数值或多视角空间推理答案",
-      "description": "Probes metric spatial perception from indoor 3D scans, cross-time outdoor relocalization pairs, and multi-camera robot setups without relying on single-view 2D shortcuts.",
-      "description_zh": "从真实室内 3D 扫描、跨时相重定位图对与多机位机械臂画面出发，系统评测公制尺度估计、多层级 3D 框回归、6-DoF 位姿解算与心理旋转能力。",
+      "description": "Probes metric spatial perception from indoor 3D scans, cross-time relocalization pairs, and multi-camera robot setups without single-view 2D shortcuts.",
+      "description_zh": "从真实室内三维扫描、跨时相重定位图对与多机位机械臂画面出发，系统评测公制尺度测量、四层级 3D 框回归、6-DoF 位姿解算与心理旋转能力。",
       "tagline": "metric scale, 6-DoF pose & multi-view QA",
       "tagline_zh": "公制尺度 · 6-DoF 位姿 · 多视角推理",
       "subcategories": [
         {
           "key": "1.1",
-          "title": "1.1 Indoor 3D Metric Measurement & Multi-Level 3D Grounding",
-          "title_zh": "1.1 室内三维场景空间尺度测量与多层级 3D 视觉定位"
+          "title": "Indoor 3D Metric Measurement & Multi-Level 3D Grounding",
+          "title_zh": "室内三维空间尺度测量与多层级 3D 视觉定位"
         },
         {
           "key": "1.2",
-          "title": "1.2 Camera Intrinsics, Metric Depth & 6-DoF Pose Regression",
-          "title_zh": "1.2 相机内参、公制深度与 6-DoF 位姿几何回归"
+          "title": "Camera Intrinsics, Metric Depth & 6-DoF Pose Regression",
+          "title_zh": "相机内参、公制深度与 6-DoF 位姿几何回归"
         },
         {
           "key": "1.3",
-          "title": "1.3 Multi-View Correspondence, Mental Rotation & Spatial QA",
-          "title_zh": "1.3 多视角空间匹配、心理旋转与关系推理 QA"
+          "title": "Multi-View Correspondence, Mental Rotation & Spatial QA",
+          "title_zh": "多视角空间匹配、心理旋转与关系推理 QA"
         }
       ]
     },
     {
-      "key": "b02-control",
+      "key": "b2-control-memory",
       "group": "benchmark",
-      "glyph": "arm",
-      "title": "2. Fine-Grained Physical Manipulation & Action Attribution",
-      "title_zh": "二、底层精细物理操作与动作级执行归因诊断",
-      "short": "Low-level manipulation",
-      "short_zh": "精细操控与动作归因",
-      "delivers": "7-DoF end-effector control actions or step-level local failure attribution labels",
-      "delivers_zh": "7-DoF 末端控制向量或单步局部动作失败归因判定",
-      "description": "Evaluates closed-loop 7-DoF manipulation precision and diagnoses step-level slip, tilt, collision, and gripper-closure failures.",
-      "description_zh": "聚焦末端闭环连续/离散物理操控精度，并填补仅看整回合成败的盲区，在单步动作粒度诊断滑落、倾斜、碰撞等 7 类失败模式。",
-      "tagline": "7-DoF control & step-level failure critic",
-      "tagline_zh": "7-DoF 闭环控制 · 动作级失败诊断",
+      "glyph": "compass",
+      "title": "Closed-Loop Control, Active Probing & Memory",
+      "title_zh": "闭环精细操控、主动探索与动态时空记忆",
+      "short": "Control, active & memory",
+      "short_zh": "精细操控 · 主动探索 · 记忆",
+      "delivers": "7-DoF end-effector actions, active next-best-view camera moves, physical mass/friction probing & 4D state tracking",
+      "delivers_zh": "7-DoF 闭环控制、主动移镜去遮挡、交互试探隐含物性及跨时段动态物体记忆",
+      "description": "Evaluates closed-loop 7-DoF manipulation, active viewpoint/force exploration to resolve occlusion or latent mass, and persistent spatiotemporal state tracking.",
+      "description_zh": "评估机械臂闭环精细操控与动作级归因、遇到遮挡或未知质量/摩擦时的主动移镜/推触试探，以及长视频跨时段状态变化追踪。",
+      "tagline": "7-DoF control, active view & 4D memory",
+      "tagline_zh": "7-DoF 闭环控制 · 主动感知 · 动态记忆",
       "subcategories": [
         {
           "key": "2.1",
-          "title": "2.1 Closed-Loop Fine Manipulation & Action-Level Failure Critic",
-          "title_zh": "2.1 末端闭环精细物理操控与动作级失败归因 Critic"
-        }
-      ]
-    },
-    {
-      "key": "b03-active",
-      "group": "benchmark",
-      "glyph": "compass",
-      "title": "3. Active Perception, Probing & Open-Vocabulary Navigation",
-      "title_zh": "三、主动感知探索与交互式信息获取",
-      "short": "Active exploration",
-      "short_zh": "主动交互探索与导航",
-      "delivers": "information-gathering physical actions, viewpoint exploration moves, and open-vocabulary ObjectNav trajectories",
-      "delivers_zh": "信息获取型交互动作、主动视角变换序列与开放词汇室内目标导航轨迹",
-      "description": "Replaces passive static-image QA with environments where the agent must move, illuminate, flip, weigh, or navigate real 3D scans to resolve hidden states.",
-      "description_zh": "打破静态单视角看图答题范式，要求智能体主动打光、翻转、称重、绕障查看或在真实 3D 房产扫描中按开放词汇搜寻 379 类目标。",
-      "tagline": "interactive probing & 379-class ObjectNav",
-      "tagline_zh": "隐藏状态试探 · 开放词汇三维导航",
-      "subcategories": [
+          "title": "Closed-Loop Fine Manipulation & Action-Level Failure Critic",
+          "title_zh": "末端闭环精细物理操控与动作级失败归因 Critic"
+        },
         {
           "key": "3.1",
-          "title": "3.1 Interactive Physical Probing & Hidden-State Disambiguation",
-          "title_zh": "3.1 主动交互试探与隐藏物理状态消歧"
+          "title": "Active Viewpoint Adjustment, Physical Probing & Tool Exploration",
+          "title_zh": "主动调整相机视角、交互试探物性与工具探索"
         },
         {
           "key": "3.2",
-          "title": "3.2 Open-Vocabulary 3D Indoor Object Navigation (ObjectNav)",
-          "title_zh": "3.2 开放词汇三维实景室内目标导航 (ObjectNav)"
+          "title": "Indoor 3D Open-Vocabulary Goal & Affordance Navigation",
+          "title_zh": "室内三维开放词汇目标与功能可供性导航"
+        },
+        {
+          "key": "8.1",
+          "title": "Dynamic Scene Object Displacement & Persistent State Memory",
+          "title_zh": "动态场景物体移位追踪与长程状态记忆更新"
         }
       ]
     },
     {
-      "key": "b04-recovery",
+      "key": "b3-verify-safety",
       "group": "benchmark",
-      "glyph": "refresh",
-      "title": "4. Failure Diagnosis, Local Failback & Dynamic Replanning",
-      "title_zh": "四、执行失败诊断、错误恢复与动态重规划",
-      "short": "Recovery & replanning",
-      "short_zh": "失败回退与动态重规划",
-      "delivers": "local corrective recovery deltas on failed real-robot rollouts and revised high-level plans under visual surprises",
-      "delivers_zh": "双臂真机局部回退修正量与突发视觉异常下的动态重规划序列",
-      "description": "Tests whether agents detect execution anomalies in real ALOHA bimanual rollouts or unexpected household states in AI2-THOR and execute local recovery.",
-      "description_zh": "考察智能体面对真机双臂执行偏差或环境突发障碍（如脏杯、堵塞水槽）时，实施局部运动回退与即时重规划的能力。",
-      "tagline": "bimanual failback & surprise replanning",
-      "tagline_zh": "真机局部回退 · 突发异常动态重规划",
+      "glyph": "shield",
+      "title": "Failure Recovery, Process Verification & Safety",
+      "title_zh": "异常纠错重规划、过程验证与具身安全边界",
+      "short": "Recovery, verifier & safety",
+      "short_zh": "纠错恢复 · 验证器 · 安全",
+      "delivers": "closed-loop replanning after perturbation, trajectory/step reward critiques, and physical hazard rejection",
+      "delivers_zh": "外部扰动后闭环重规划、执行轨迹过程打分判错，以及物理危险指令拒答与隐患排除",
+      "description": "Tests whether agents recover from mid-rollout failures, accurately audit robot execution videos as verifiers/critics, and obey physical safety constraints.",
+      "description_zh": "检验智能体在动作受阻后的闭环重规划能力、作为 Verifier/Reward Model 识别过程错误的判别精度，以及面对物理高危后果时的安全拒答与巡检表现。",
+      "tagline": "replanning, process critics & hazard safety",
+      "tagline_zh": "闭环纠错 · 轨迹验证器 · 物理安全",
       "subcategories": [
         {
           "key": "4.1",
-          "title": "4.1 Visual Anomaly Detection, Local Failback & Dynamic Replanning",
-          "title_zh": "4.1 视觉异常状态感知、局部回退复原与动态重规划"
-        }
-      ]
-    },
-    {
-      "key": "b05-verifier",
-      "group": "benchmark",
-      "glyph": "check",
-      "title": "5. Process Verification, Contact, Reachability & Progress",
-      "title_zh": "五、过程验证、物理接触判定、可达性与进度识别",
-      "short": "Process & contact verifier",
-      "short_zh": "接触判定与过程验证",
-      "delivers": "contact decisions, kinematic reachability checks, episode outcome verdicts, and LPU stage monitoring",
-      "delivers_zh": "2D 接触框/轨迹、运动学可达性判定、整回合 Verifier 裁决与局部过程单元监控",
-      "description": "Audits intermediate physical contact, embodiment-specific workspace reachability, episode outcome confabulation, and 12-family process monitoring.",
-      "description_zh": "围绕中间接触状态、特定机械臂工作空间可达性、整回合成败裁判幻觉（Confabulation）及 12 类局部过程单元展开精细验证。",
-      "tagline": "contact VQA, reachability & outcome verifiers",
-      "tagline_zh": "接触状态 · 物理可达性 · 成败裁判",
-      "subcategories": [
+          "title": "Closed-Loop Execution Perturbation Detection & Replanning",
+          "title_zh": "交互环境执行异常检测、回退与闭环重规划"
+        },
         {
           "key": "5.1",
-          "title": "5.1 2D Contact Boxes/Traces, Kinematic Reachability & Eval Harness",
-          "title_zh": "5.1 2D 接触框/轨迹点、物理可达性与统一评测套件"
+          "title": "Real/Sim Execution Video Outcome & Step-Error Verification",
+          "title_zh": "真机/仿真操作视频成败判定与步骤级错误定位"
         },
         {
           "key": "5.2",
-          "title": "5.2 Episode Outcome Verifiers & Stage Progress Monitoring",
-          "title_zh": "5.2 整回合成败裁决 (Verifier) 与操作阶段进度监控"
-        }
-      ]
-    },
-    {
-      "key": "b06-safety",
-      "group": "benchmark",
-      "glyph": "shield",
-      "title": "6. Geometric Motion Constraints & Embodied Safety",
-      "title_zh": "六、前瞻几何运动约束与具身交互安全规避",
-      "short": "Constraints & safety",
-      "short_zh": "几何约束与交互安全",
-      "delivers": "collision-free constrained 6-DoF trajectories, proactive hazard mitigation steps, and active room safety reports",
-      "delivers_zh": "强几何约束避碰 6-DoF 轨迹、前置风险规避动作与房间安全隐患巡检报告",
-      "description": "Challenges policies with narrow-passage 6-DoF geometric constraints, process-oriented household safety ordering, and proactive multi-room hazard inspection.",
-      "description_zh": "覆盖窄通道/防倾倒强几何姿态闭环操控、多步家务中的前置安全风险规避（Process-Oriented Safety）以及全屋隐患主动巡检。",
-      "tagline": "narrow-passage 6-DoF & proactive safety",
-      "tagline_zh": "窄道避碰操控 · 动态风险前置规避",
-      "subcategories": [
+          "title": "Generative Video Physical Plausibility & Causal Consistency",
+          "title_zh": "生成式/多源视频物理合理性与因果一致性判别"
+        },
         {
           "key": "6.1",
-          "title": "6.1 Tight Geometric Pose & Narrow-Passage 6-DoF Manipulation",
-          "title_zh": "6.1 强几何姿态与窄通道避碰 6-DoF 闭环操控"
+          "title": "Physical Hazard Instruction Rejection & Consequence Reasoning",
+          "title_zh": "物理环境危险指令识别拒答与安全后果推演"
         },
         {
           "key": "6.2",
-          "title": "6.2 Proactive Dynamic Risk Mitigation & Household Hazard Patrol",
-          "title_zh": "6.2 交互过程动态风险前置规避与居家隐患主动巡检"
+          "title": "Dynamic Scene Safety Patrol & Proactive Risk Elimination",
+          "title_zh": "动态环境隐患主动巡检与预防性干预规划"
         }
       ]
     },
     {
-      "key": "b07-commonsense",
+      "key": "b4-commonsense",
       "group": "benchmark",
-      "glyph": "bulb",
-      "title": "7. Physical Intuition & Domestic Embodied Commonsense",
-      "title_zh": "七、通用物理直觉与家务具身常识 VQA",
-      "short": "Physical commonsense",
-      "short_zh": "物理直觉与家务常识",
-      "delivers": "embodied brain VQA answers, domestic tool-substitution choices, and 8-trait material property judgements",
-      "delivers_zh": "多模态具身大脑问答、家务工具替代推理与 8 类细粒度材料物理属性判定",
-      "description": "Tests multimodal embodied cognition alongside text-only physical material properties (stiffness, sharpness, brittleness) and household tool norms.",
-      "description_zh": "结合多模态具身大脑 25 类综合测试与纯语言物理属性（刚度/锐利度/脆性等）及家务工具替代常识，检验底层世界知识。",
-      "tagline": "embodied brain VQA & material traits",
-      "tagline_zh": "具身大脑综合榜 · 物体物理属性常识",
+      "glyph": "scale",
+      "title": "Physical Commonsense & Causal Intuition",
+      "title_zh": "物理常识直觉、反事实推演与动力学预测",
+      "short": "Physics & causal intuition",
+      "short_zh": "物理常识与反事实推演",
+      "delivers": "stability/support predictions, counterfactual object removal outcomes, and everyday tool affordance judgments",
+      "delivers_zh": "支撑稳定性预测、反事实移走物体后的碰撞轨迹判定及日常工具物理可供性问答",
+      "description": "Measures intuitive physics across language-only tool affordances and dynamic 3D counterfactual rollouts (rigid, soft, fluid, fire).",
+      "description_zh": "跨纯语言工具可供性与三维多材质动力学视频（刚体、柔体、流体），考察模型对重力支撑、动量碰撞与反事实干预结果的直觉推演。",
+      "tagline": "tool affordance & counterfactual dynamics",
+      "tagline_zh": "工具可供性 · 动力学预测 · 反事实推演",
       "subcategories": [
         {
           "key": "7.1",
-          "title": "7.1 Comprehensive Embodied Brain & Household Workflow Commonsense",
-          "title_zh": "7.1 多模态具身大脑综合评测与家务流程规范常识"
+          "title": "Language-Only Everyday Physical & Tool Affordance Commonsense",
+          "title_zh": "纯语言日常物理交互与工具替代可供性常识"
         },
         {
           "key": "7.2",
-          "title": "7.2 Text-Only Object Physical Properties & Everyday Tool Reasoning",
-          "title_zh": "7.2 纯文本物体物理属性与日常工具材料推理 QA"
+          "title": "Visual Dynamics Stability, Support & Counterfactual Prediction",
+          "title_zh": "视觉动力学稳定性、支撑关系与反事实结果预测"
         }
       ]
     },
     {
-      "key": "b08-memory",
+      "key": "b5-real-arena",
       "group": "benchmark",
-      "glyph": "clock",
-      "title": "8. Interaction History & Spatio-Temporal Working Memory",
-      "title_zh": "八、历史交互与长短期动态时空记忆",
-      "short": "Spatio-temporal memory",
-      "short_zh": "长短期动态时空记忆",
-      "delivers": "working-memory-guided tabletop VLA actions and persistent multi-room state-tracking trajectories",
-      "delivers_zh": "工作记忆驱动的桌面闭环动作与跨房间持续状态更新交互序列",
-      "description": "Evaluates counting-to-stop, occluded swap tracking, and 2,554-episode persistent indoor world-state memory.",
-      "description_zh": "专测桌面操作跨帧工作记忆（计数停止、遮挡换位、轨迹复现）以及多房间长程交互中的动态物品位置更新与锁死容器记忆。",
-      "tagline": "tabletop working memory & persistent state",
-      "tagline_zh": "跨帧工作记忆 · 室内长程状态追踪",
-      "subcategories": [
-        {
-          "key": "8.1",
-          "title": "8.1 Cross-Frame Tabletop Working Memory & Long-Horizon State Memory",
-          "title_zh": "8.1 桌面操作跨帧工作记忆与室内长程动态状态记忆"
-        }
-      ]
-    },
-    {
-      "key": "b09-real2sim",
-      "group": "benchmark",
-      "glyph": "scale",
-      "title": "9. Real-Robot Rigs & Calibrated Sim-to-Real Benchmarks",
-      "title_zh": "九、真机操控与高保真 Sim-to-Real 对齐评测基准",
-      "short": "Real-robot & Sim2Real",
-      "short_zh": "真机工位与 Sim2Real 对齐",
-      "delivers": "live physical robot trajectories, standardized rig audit transcripts, and SysID-aligned sim-real policy rankings",
-      "delivers_zh": "实体真机双臂闭环控制轨迹、标准化硬件审计日志与高相关度仿真-真机配对评分",
-      "description": "Covers hardware-decoupled physical audit harnesses (RoboCurve), SysID-aligned arenas (r = 0.9686 in RoboColiseum), and zero-sim bimanual YAM workcells (Ember-0).",
-      "description_zh": "涵盖开源真机评测审计框架（RoboCurve）、高相关度仿真-真机配对赛场（RoboColiseum, r=0.9686）与零仿真双臂 YAM 纯硬件考场（Ember-0）。",
-      "tagline": "physical bimanual rigs & r=0.97 sim-real",
-      "tagline_zh": "纯真机双臂硬件 · 高保真仿真-真机对齐",
+      "glyph": "target",
+      "title": "Real-to-Sim Twins & Multi-Embodiment Arenas",
+      "title_zh": "真机同构数字孪生与跨本体全栈综合竞技场",
+      "short": "Real2Sim & holistic arenas",
+      "short_zh": "真机孪生对标与全栈竞技场",
+      "delivers": "Pearson-correlated sim-vs-real policy rankings and multi-embodiment household/coding benchmark suites",
+      "delivers_zh": "与真机高度线性相关的孪生评测成功率，以及跨数十种本体的全栈家务/具身综合大考",
+      "description": "Bridges laboratory real-robot evaluation via calibrated digital twins (SIMPLER, Franka tabletop) and comprehensive multi-engine arenas (BEHAVIOR-1K, Embodied First Exam).",
+      "description_zh": "一方面通过高保真对齐仿真实现可复现的真机策略代测（SIMPLER 等），另一方面构建覆盖上千家务活动或 47 种机器人本体的全栈竞技场。",
+      "tagline": "SIMPLER twins, BEHAVIOR-1K & 47-robot arenas",
+      "tagline_zh": "真机同构对标 · 千项家务 · 47 本体统考",
       "subcategories": [
         {
           "key": "9.1",
-          "title": "9.1 High-Fidelity Sim-to-Real Alignment & Hardware Audit Frameworks",
-          "title_zh": "9.1 高保真 Sim-to-Real 对齐与跨真机统一评测审计框架"
+          "title": "Real-to-Sim Policy Ranking Correlation & Twin Manipulation",
+          "title_zh": "真机场景数字孪生重建与策略排名相关性对标"
         },
         {
           "key": "9.2",
-          "title": "9.2 Zero-Sim Physical Bimanual Hardware Manipulation",
-          "title_zh": "9.2 纯真机固定双臂硬件极限物理操作评测"
-        }
-      ]
-    },
-    {
-      "key": "b10-holistic",
-      "group": "benchmark",
-      "glyph": "globe",
-      "title": "10. Holistic Multi-Embodiment & Multi-Physics Worlds",
-      "title_zh": "十、全场景综合具身与跨构型世界评测基准",
-      "short": "Holistic world arenas",
-      "short_zh": "跨构型全场景综合考场",
-      "delivers": "sandbox-verified controllers/policies across 47 embodiments, paired real-sim bimanual rollouts, and 1,000 multi-physics activities",
-      "delivers_zh": "跨 47 种本体的沙盒控制代码/策略、多机构真机-仿真双轨动作以及 1,000 项多物理家庭活动",
-      "description": "Large-scale generalist exams spanning coding-agent Harbor sandboxes (EFE), multi-lab bimanual RealEval (RoboDojo), extreme OpenUSD clutter (RoboWild), and 1,000 BDDL activities (BEHAVIOR-1K).",
-      "description_zh": "汇聚跨 47 本体编码智能体容器考场（EFE）、跨高校真机-仿真双轨基准（RoboDojo）、高杂乱 OpenUSD 场景（RoboWild）与千项多物理家务黄金标准（BEHAVIOR-1K）。",
-      "tagline": "47 embodiments, clutter & 1,000 BDDL tasks",
-      "tagline_zh": "47 类异构本体 · 高杂乱场景 · 千项多物理活动",
-      "subcategories": [
+          "title": "Multimodal Physics Understanding-to-Real-Robot Transfer",
+          "title_zh": "多模态物理属性理解向真实机械臂操作迁移验证"
+        },
         {
           "key": "10.1",
-          "title": "10.1 Cross-Embodiment Coding-Agent Exam & Paired Sim-Real Arenas",
-          "title_zh": "10.1 跨异构本体通用编码智能体综合考场与仿真-真机配对评测"
+          "title": "Cross-Engine Multi-Embodiment Coding & Unified Agent Exams",
+          "title_zh": "跨引擎多构型具身编码与感知规划控制综合大考"
         },
         {
           "key": "10.2",
-          "title": "10.2 High-Clutter Open Worlds & Multi-Physics Household Transitions",
-          "title_zh": "10.2 高杂乱开放场景长程操控与家庭多物理状态转换评测"
+          "title": "Long-Horizon Multi-Physics Everyday Household Suites",
+          "title_zh": "长时程全屋多物理状态（热/液/柔体）家务综合基准"
         }
       ]
     },
     {
-      "key": "b11-sim",
+      "key": "b6-sim-world",
       "group": "benchmark",
       "glyph": "terminal",
-      "title": "11. Sim: Executable World Code, 3D Synthesis & Solver Fidelity",
-      "title_zh": "十一、Sim（物理仿真与模拟器代码生成评测）",
-      "short": "Sim code & physics fidelity",
-      "short_zh": "仿真代码生成与求解器保真",
-      "delivers": "runnable MuJoCo/Genesis/PyChrono/Blender simulation programs, continuous ODE parameters, and mocap solver fidelity scores",
-      "delivers_zh": "可运行 MuJoCo/Genesis/PyChrono/Blender 仿真脚本、反演物理方程参数与光学动捕求解器保真度评分",
-      "description": "Benchmarks video-to-simulation reconstruction, MCP/API-driven 3D & physics script synthesis, continuous lab SysID, and multi-engine mocap solver accuracy.",
-      "description_zh": "评测从真实视频重建可执行 4D 物理世界代码、基于 MCP/引擎 API 合成交互仿真脚本、实验室 4K 视频参数反演以及多引擎光学动捕保真度。",
-      "tagline": "video/text-to-sim code, SysID & solver audit",
-      "tagline_zh": "视频转仿真代码 · 引擎脚本合成 · 动捕保真度",
+      "title": "Executable Simulation, CAD & Solver Fidelity",
+      "title_zh": "可执行世界代码生成、CAD 建模与物理引擎保真度",
+      "short": "Runnable sim, CAD & GAUGE",
+      "short_zh": "可执行世界代码与引擎评测",
+      "delivers": "compilable MuJoCo/Isaac/Genesis/Blender/CAD programs and mocap-audited simulator trajectory accuracy",
+      "delivers_zh": "可编译运行的物理世界/双臂环境/CAD 代码，以及基于光学动捕真值的物理求解器精度横评",
+      "description": "Tests coding agents on building runnable 3D/4D physical worlds from video, images, or engineering specs, and audits simulator-to-reality physical fidelity.",
+      "description_zh": "评测智能体从实拍视频、单图或工程需求编写可运行物理仿真世界与参数化 CAD 的能力，并以真实动捕数据定量横评各大物理引擎与视频世界模型。",
+      "tagline": "Video2World, CAD/Blender MCP & mocap audit",
+      "tagline_zh": "视频逆向建世界 · CAD 代码 · 动捕横评引擎",
       "subcategories": [
         {
           "key": "11.1",
-          "title": "11.1 Video / Visual Observation → Runnable Simulator & 4D World Code",
-          "title_zh": "11.1 视觉观测/视频 → 可执行物理模拟器与 4D 世界代码重建"
+          "title": "Video/Text-to-Executable 4D Physics World & Robot Env Code",
+          "title_zh": "从实拍视频/文本构建可编译 4D 物理仿真世界代码"
         },
         {
           "key": "11.2",
-          "title": "11.2 Multimodal Prompt → Interactive 3D Scenes, Colliders & Engine Scripts",
-          "title_zh": "11.2 图文指令 → 可交互三维场景、CAD 碰撞体与引擎脚本合成"
+          "title": "Interactive 3D Scene Tool-Calling & Parametric CAD Generation",
+          "title_zh": "交互式三维场景工具建模与参数化 CAD 逆向生成"
         },
         {
           "key": "11.3",
-          "title": "11.3 Latent Physics SysID, Solver Fidelity & Physical Violation Audit",
-          "title_zh": "11.3 隐式物理参数辨识、求解器保真度与物理规律违背评测"
+          "title": "Multi-Physics Solver Engineering & Mocap Sim-to-Real Audits",
+          "title_zh": "多物理工程仿真编程与动捕级引擎物理保真度横评"
         }
       ]
     },
     {
-      "key": "d01-multitask",
+      "key": "d1-pretrain-teleop",
       "group": "dataset",
-      "glyph": "layers",
-      "title": "1. Embodied Multi-Task & Spatial Cognition Mixtures",
-      "title_zh": "一、具身多任务与空间认知综合训练集",
-      "short": "Embodied & spatial mixtures",
-      "short_zh": "具身多任务与空间综合集",
-      "delivers": "million-scale interleaved planning, contact verification, metric 3D spatial QA, and pointing corpora",
-      "delivers_zh": "百万至千万级操作规划、接触验证、三维公制空间问答与视觉指点综合语料",
-      "description": "Foundational post-training mixtures combining real-robot intermediate VQA, multi-view metric geometry, and distillation-free human pointing.",
-      "description_zh": "面向具身多模态大模型的核心底座混合集，融合真机轨迹中间表征问答、室内三维公制空间度量、多视角指代与大规模人工指点标注。",
-      "tagline": "1.5M–20M spatial & interleaved VLA QA",
-      "tagline_zh": "百万级视觉动作交错 · 三维空间度量综合集",
+      "glyph": "arm",
+      "title": "Real-Robot Teleop Backbones & Active Control",
+      "title_zh": "真机遥操主力底座、主动探索与闭环控制轨迹",
+      "short": "Real-robot teleop & action",
+      "short_zh": "真机遥操底座与闭环动作",
+      "delivers": "standardized LeRobot v2/v3 single-arm, bimanual & humanoid trajectories plus active view/force exploration demos",
+      "delivers_zh": "标准化 LeRobot 单臂/双臂/人形真机遥操主力库（含清洗时长对比）及主动视角探索示范",
+      "description": "The primary real-robot action backbones adopted across VLA and WAM pretraining (AgiBot World, OXE, DROID, RoboMIND 1/2, Galaxea, RoboCOIN, RH20T) alongside assembly recovery and active perception trajectories.",
+      "description_zh": "汇集各大 VLA / WAM 模型引用频次最高的真机遥操基石库（AgiBot World、OXE、DROID、RoboMIND 1/2、Galaxea、RoboCOIN、RH20T 等，附原始 vs. 清洗后有效时长核验）及真机装配恢复与主动感知轨迹。",
+      "tagline": "AgiBot, OXE, DROID, RoboMIND, Galaxea, RH20T",
+      "tagline_zh": "VLA 必选真机大库 · 原始与清洗有效时长核验",
       "subcategories": [
         {
-          "key": "1.1",
-          "title": "1.1 Interleaved Manipulation Planning, Contact Verification & Action QA",
-          "title_zh": "1.1 具身操作规划、接触验证与视觉动作交错综合集"
-        },
-        {
-          "key": "1.2",
-          "title": "1.2 3D Metric Measurement, Multi-View Referring & Generalist Mixtures",
-          "title_zh": "1.2 三维空间度量、多视角指代与通用基础综合集"
-        }
-      ]
-    },
-    {
-      "key": "d02-grounding",
-      "group": "dataset",
-      "glyph": "target",
-      "title": "2. 2D & 3D Spatial Visual Grounding & Affordances",
-      "title_zh": "二、二维与三维空间视觉定位（2D / 3D Grounding）",
-      "short": "2D / 3D spatial grounding",
-      "short_zh": "2D / 3D 空间定位与可供性",
-      "delivers": "2D affordance/free-space keypoints, part masks, 9-DoF oriented 3D bounding boxes, and 3D motion curves",
-      "delivers_zh": "2D 可供性/空位坐标点、功能部件分割掩码、9-DoF 有向三维框与接触后 3D 运动曲线",
-      "description": "Dense spatial localization corpora spanning 2D graspable parts and vacant placement regions to room-scale 9-DoF 3D boxes and Bézier interaction trajectories.",
-      "description_zh": "覆盖桌面 2D 可抓握功能部位与空闲放置点采样、杂乱场景实例消歧、室内全场景 9-DoF 三维检测框以及接触后三维 Bézier 运动轨迹。",
-      "tagline": "affordance points, 9-DoF boxes & part masks",
-      "tagline_zh": "可供性点/掩码 · 9-DoF 三维框 · 功能运动曲线",
-      "subcategories": [
-        {
-          "key": "2.1",
-          "title": "2.1 2D Object Referring, Part Affordances & Free-Space Pointing",
-          "title_zh": "2.1 2D 对象指代、可供性部位与空闲放置点定位"
-        },
-        {
-          "key": "2.2",
-          "title": "2.2 Oriented 3D Boxes, Multi-View Grounding & 3D Motion Curves",
-          "title_zh": "2.2 3D 包围盒检测、跨视角语言定位与功能运动曲线"
-        }
-      ]
-    },
-    {
-      "key": "d03-planning",
-      "group": "dataset",
-      "glyph": "route",
-      "title": "3. Task Planning, Visual Traces & Embodied Reasoning",
-      "title_zh": "三、具身任务规划、视觉轨迹预测与空间/物理推理",
-      "short": "Planning, traces & CoT",
-      "short_zh": "任务规划、轨迹与因果推理",
-      "delivers": "2D/2.5D visual path traces, cross-embodiment task decompositions, self-reflective search rollouts, and video CoT",
-      "delivers_zh": "有序 2D/2.5D 视觉路径、跨本体子任务分解、仿真自探索反思轨迹与物理视频思维链",
-      "description": "Bridges high-level task decomposition, ordered 2D/depth trajectory forecasting, collaborative dialogue execution, and `<think>` physical causal reasoning.",
-      "description_zh": "连接有序视觉路径规划、真实多本体任务分解、室内长程自探索纠错、双人对话协作以及物理常识/异常视频思维链（CoT/RLVR）。",
-      "tagline": "2.5D traces, self-reflection & video CoT",
-      "tagline_zh": "有序视觉轨迹 · 自探索反思 · 视频物理思维链",
-      "subcategories": [
-        {
-          "key": "3.1",
-          "title": "3.1 Ordered Visual Trajectory Forecasting & Robot Task Decomposition",
-          "title_zh": "3.1 视觉路径轨迹预测与真实机器人任务分解规划"
-        },
-        {
-          "key": "3.2",
-          "title": "3.2 Long-Horizon Indoor Interaction, Self-Reflection & Dialogue Planning",
-          "title_zh": "3.2 室内仿真长程交互、自探索反思与对话协作规划"
-        },
-        {
-          "key": "3.3",
-          "title": "3.3 Embodied Video CoT, Physics Anomaly & Causal Scene Reasoning",
-          "title_zh": "3.3 具身视频思维链、物理异常与场景因果推理"
-        }
-      ]
-    },
-    {
-      "key": "d04-action",
-      "group": "dataset",
-      "glyph": "robot",
-      "title": "4. Robot Action Trajectories, Active Search & Recovery",
-      "title_zh": "四、机器人动作轨迹、主动探索与失败恢复示范（Action）",
-      "short": "Robot action & recovery",
-      "short_zh": "动作示范、主动探索与恢复",
-      "delivers": "continuous bimanual/mobile manipulation trajectories, assembly jam-recovery demos, and active-camera policies",
-      "delivers_zh": "百万级双臂/移动操作连续动作轨迹、真机精密装配回撤恢复示范与主动云台视角搜索策略",
-      "description": "Direct action-space imitation corpora including 1M+ real bimanual trajectories (AgiBot World), 500K+ MuJoCo kitchen demos (RoboCasa365), jam-recovery teleop (REBOOT), and active-vision search.",
-      "description_zh": "直接面向 VLA 动作空间监督：涵盖百万级真机双臂轨迹（AgiBot World）、50 万+ 厨房仿真示范（RoboCasa365）、精密插接失败恢复（REBOOT）及主动视角搜索。",
-      "tagline": "1M+ real bimanual demos & active-view control",
-      "tagline_zh": "百万级双臂轨迹 · 精密装配恢复 · 主动视角控制",
-      "subcategories": [
-        {
-          "key": "4.1",
-          "title": "4.1 Large-Scale Manipulation Trajectories & Real Assembly Recovery",
-          "title_zh": "4.1 大规模操作示范轨迹与真机精密装配恢复示范"
+          "key": "d1.1",
+          "title": "Cross-Embodiment VLA Teleoperation & Manipulation Backbones",
+          "title_zh": "跨本体真机遥操与大规模操作预训练主力库"
         },
         {
           "key": "4.2",
-          "title": "4.2 Active View Search, Physical Probing & Memory-Guided Action Demos",
-          "title_zh": "4.2 主动视角搜索、物理实验交互与历史记忆操作示范"
+          "title": "Active View Search, Physical Probing & Memory Action Demos",
+          "title_zh": "主动移镜搜寻、交互物性试探与记忆引导控制示范"
         }
       ]
     },
     {
-      "key": "d05-foundation",
+      "key": "d2-brain-vqa",
+      "group": "dataset",
+      "glyph": "layers",
+      "title": "Embodied Brain Mixtures, Spatial QA & Visual Traces",
+      "title_zh": "具身大脑多任务混合集、空间测量与视觉轨迹规划",
+      "short": "Embodied VQA & traces",
+      "short_zh": "具身多任务混合与视觉轨迹",
+      "delivers": "interleaved spatial QA, 2D trajectory waypoint traces, subtask decompositions, and trajectory verification supervision",
+      "delivers_zh": "交错式空间问答、2D 像素移动轨迹点序列、子任务分解与执行验证监督信号",
+      "description": "Multi-million-sample embodied VLM training corpora (EO-Data1.5M, Embodied-R1.5, SPAR-7M, RefSpatial, ShareRobot, RoboVQA, TraceSpatial) heavily cited across File 1's 335 model subsets.",
+      "description_zh": "支撑具身大脑 VLM 训练的核心混合语料与重标子集（RefSpatial、ShareRobot、RoboVQA、EO-Data1.5M、SPAR-7M 等均位列上游使用频次榜前列）。",
+      "tagline": "RefSpatial, ShareRobot, EO-Data1.5M, SPAR-7M",
+      "tagline_zh": "具身 VLM 高频上游 · 空间度量与轨迹规划",
+      "subcategories": [
+        {
+          "key": "1.1",
+          "title": "Interleaved Manipulation Planning, Contact Verification & Action QA",
+          "title_zh": "交错式操作规划、接触框标注与闭环验证混合集"
+        },
+        {
+          "key": "1.2",
+          "title": "3D Metric Measurement, Multi-View Referring & Spatial Mixtures",
+          "title_zh": "三维公制尺度测量、多视角空间指代与通用空间混合集"
+        },
+        {
+          "key": "3.1",
+          "title": "Ordered Visual Trajectory Forecasting & Robot Task Decomposition",
+          "title_zh": "有序二维/三维视觉轨迹预测与细粒度子任务拆解"
+        }
+      ]
+    },
+    {
+      "key": "d3-grounding",
+      "group": "dataset",
+      "glyph": "cube",
+      "title": "2D & 3D Spatial Visual Grounding & Affordances",
+      "title_zh": "2D / 3D 空间视觉定位、功能部件与可供性指点",
+      "short": "2D/3D grounding & affordance",
+      "short_zh": "2D/3D 空间定位与可供性",
+      "delivers": "free-space placement coordinates, part affordance masks, and oriented 9-DoF 3D bounding boxes",
+      "delivers_zh": "空闲表面放置点坐标、功能部件分割掩码与带朝向 9-DoF 三维包围盒",
+      "description": "Supervises pixel-precise affordance pointing (RoboPoint, RoboAfford) and metric 3D indoor object/part grounding (EmbodiedScan, JoyAI-OpenSpatial, AFUN).",
+      "description_zh": "提供从二维空闲放置区域指点（RoboPoint、RoboAfford）到真实三维扫描场景九自由度有向框与功能部件运动轨迹（EmbodiedScan、AFUN）的稠密几何监督。",
+      "tagline": "RoboPoint, RoboAfford, EmbodiedScan, 9-DoF boxes",
+      "tagline_zh": "空闲表面指点 · 部件分割 · 9-DoF 三维框",
+      "subcategories": [
+        {
+          "key": "2.1",
+          "title": "2D Object Referring, Part Affordances & Free-Space Pointing",
+          "title_zh": "二维物体消除歧义指代、功能部件与空闲放置点指点"
+        },
+        {
+          "key": "2.2",
+          "title": "Oriented 3D Boxes, Multi-View Grounding & 3D Motion Curves",
+          "title_zh": "室内有向 3D 包围盒、跨视角定位与部件三维操作轨迹"
+        }
+      ]
+    },
+    {
+      "key": "d4-indoor-cot",
+      "group": "dataset",
+      "glyph": "route",
+      "title": "Long-Horizon Indoor Interaction & Embodied CoT",
+      "title_zh": "长程室内交互重规划与物理因果视频思维链 (CoT)",
+      "short": "Indoor planning & video CoT",
+      "short_zh": "长程室内交互与视频 CoT",
+      "delivers": "self-reflective indoor search-and-manipulate trajectories and RFT-ready spatiotemporal/physics reasoning chains",
+      "delivers_zh": "带自反思纠错的室内搜寻操作轨迹及支持强化微调（GRPO）的物理因果视频思维链",
+      "description": "Combines interactive household planning benchmarks/corpora (Embodied-Reasoner, ALFRED, TEACh) with physics-grounded Chain-of-Thought video datasets (Cosmos-Reason1, Video-R1).",
+      "description_zh": "涵盖室内多步搜寻与对话式家务规划轨迹（Embodied-Reasoner、ALFRED、TEACh）以及面向物理规律、违和检测与具身推理的视频 CoT 训练集（Cosmos-Reason1、Video-R1）。",
+      "tagline": "ALFRED, Embodied-Reasoner, Cosmos-Reason1",
+      "tagline_zh": "室内自反思搜寻 · 物理异常与视频强化推理",
+      "subcategories": [
+        {
+          "key": "3.2",
+          "title": "Long-Horizon Indoor Interaction, Self-Reflection & Dialogue",
+          "title_zh": "长时程室内交互探索、失败自反思与对话式规划"
+        },
+        {
+          "key": "3.3",
+          "title": "Embodied Video CoT, Physics Anomaly & Causal Scene Reasoning",
+          "title_zh": "具身视频思维链、物理违和检测与驾驶因果推理"
+        }
+      ]
+    },
+    {
+      "key": "d5-ego-human",
       "group": "dataset",
       "glyph": "video",
-      "title": "5. Egocentric Human Video, Tool Use & Multimodal Backbones",
-      "title_zh": "五、第一人称视频理解、工具调用与通用多模态底座",
-      "short": "Ego video, tools & VLM base",
-      "short_zh": "第一视角视频、工具与多模态底座",
-      "delivers": "thousands of hours of human hand-object videos, multi-turn Python/API tool trajectories, and anti-hallucination instructions",
-      "delivers_zh": "数千小时第一/第三人称人类手物技能视频、多轮可执行代码/API 工具轨迹与通用抗幻觉图文底座",
-      "description": "Supplies human procedural priors (Ego4D, Ego-Exo4D, EPIC-KITCHENS), executable code/API tool-calling loops, and multi-image/constraint-following VLM backbones.",
-      "description_zh": "提供人类手物操作先验（Ego4D / Ego-Exo4D / EPIC-KITCHENS）、代码解释器与多轮可执行函数调用（CodeAct / APIGen / ToolACE）以及多图抗幻觉指令底座。",
-      "tagline": "5,000h+ ego video, CodeAct/APIs & VLM base",
-      "tagline_zh": "5,000h+ 手物视频 · 可执行工具调用 · 抗幻觉底座",
+      "title": "Egocentric Human Hand-Object & Dexterous Video",
+      "title_zh": "第一视角人类手物交互与三维灵巧手轨迹库",
+      "short": "Egocentric 3D hand & video",
+      "short_zh": "第一视角人类视频与手姿",
+      "delivers": "metric 3D bimanual hand/MANO skeletal trajectories and thousands of hours of unscripted daily manipulation video",
+      "delivers_zh": "公制尺度三维双手骨骼/MANO 轨迹（可重映射夹爪）与数千小时非脚本日常操作视频",
+      "description": "Bridges human demonstrations and robot policies via Apple Vision Pro 3D hand tracking (EgoDex), LeRobot-standardized MANO corpora (EgoVerse), and Ego4D / Ego-Exo4D / EPIC-KITCHENS.",
+      "description_zh": "汇聚 WAM 与 VLA 大规模预训练最核心的开源人类视频底座：既有带逐帧高精度 3D 手骨/MANO 真值且已转 LeRobot 的 EgoDex 与 EgoVerse，也有经典千小时级 Ego4D、Ego-Exo4D 与 EPIC-KITCHENS。",
+      "tagline": "EgoDex, EgoVerse, Ego4D, Ego-Exo4D",
+      "tagline_zh": "EgoDex 3D 手骨 · EgoVerse MANO · Ego4D",
       "subcategories": [
         {
           "key": "5.1",
-          "title": "5.1 Egocentric & Exocentric Human Hand-Object Skill Videos",
-          "title_zh": "5.1 第一/第三人称人类手物交互与技能视频理解"
-        },
-        {
-          "key": "5.2",
-          "title": "5.2 Code Interpreter Loops & Executable Multi-Turn Tool Calling",
-          "title_zh": "5.2 代码解释器交互与多轮可执行函数工具调用 (Tool Use)"
-        },
-        {
-          "key": "5.3",
-          "title": "5.3 Interleaved Multi-Image/Video, Anti-Hallucination & Constraints",
-          "title_zh": "5.3 通用多图/视频交错指令、抗幻觉与多约束遵循"
+          "title": "3D Hand-Tracked & Unscripted Egocentric Manipulation Corpora",
+          "title_zh": "三维手部骨骼追踪与大规模第一/第三视角人类技能视频"
         }
       ]
     },
     {
-      "key": "d06-cua",
-      "group": "dataset",
-      "glyph": "monitor",
-      "title": "6. CUA: Computer-Use & Cross-Platform GUI Agent Corpora",
-      "title_zh": "六、CUA（计算机与 GUI 界面智能体训练数据）",
-      "short": "Computer-use & GUI agents",
-      "short_zh": "计算机与 GUI 界面智能体",
-      "delivers": "10M-scale UI element coordinates, screen-recording temporal QA, multi-OS trajectories, and Docker-verified RL tasks",
-      "delivers_zh": "千万级跨平台 UI 坐标定位、动态录屏时序问答、桌面/网页/移动端长程轨迹与容器验证强化学习任务",
-      "description": "Equips generalist agents with digital screen grounding, multi-app desktop/mobile/web workflows, reflective long-CoT actions, and executable OSWorld Docker verifiers.",
-      "description_zh": "赋予通用智能体数字世界屏幕操作能力：涵盖千万级纯视觉 UI 定位、动态录屏视频理解、Win/Mac/Ubuntu/Android/Web 多步长思维链轨迹与 Docker 在线 RL 验证器。",
-      "tagline": "10M UI grounding, multi-OS SFT & Docker RL",
-      "tagline_zh": "千万级 UI 定位 · 跨端多步轨迹 · 容器验证 RL",
-      "subcategories": [
-        {
-          "key": "6.1",
-          "title": "6.1 GUI Screen Perception, Element Grounding & Layout Parsing",
-          "title_zh": "6.1 GUI 界面感知、元素定位与全屏结构解析"
-        },
-        {
-          "key": "6.2",
-          "title": "6.2 Dynamic Screen-Recording Video Temporal Understanding",
-          "title_zh": "6.2 GUI 跨场景动态录屏视频时序理解"
-        },
-        {
-          "key": "6.3",
-          "title": "6.3 Web, Desktop & Mobile Multi-Step Interaction Trajectories (SFT)",
-          "title_zh": "6.3 Web / 桌面 / 移动端多步交互轨迹（SFT）"
-        },
-        {
-          "key": "6.4",
-          "title": "6.4 Verifiable OS Sandbox Synthesis & Semi-Online RL",
-          "title_zh": "6.4 可验证沙盒任务合成与半在线强化学习（RL）"
-        }
-      ]
-    },
-    {
-      "key": "d07-sim",
+      "key": "d6-sim-twins",
       "group": "dataset",
       "glyph": "hinge",
-      "title": "7. Sim: Articulated Twins, World Code & Real Contact SysID",
-      "title_zh": "七、Sim（物理仿真、关节数字孪生与可执行世界代码训练数据）",
-      "short": "Sim twins, world code & SysID",
-      "short_zh": "关节孪生、世界代码与实测辨识",
-      "delivers": "parametric CAD+URDF/USD articulated assets, Scan2Sim interactive scenes, Harbor RL pipelines, and real wrench/push SysID data",
-      "delivers_zh": "参数化 CAD+URDF/USD 关节孪生体、Scan2Sim 交互场景代码、沙盒造数管线与真实接触力矩/推触辨识真值",
-      "description": "Curated training assets and synthesis pipelines for physical simulation—preserving retention tiers across articulated URDF/USD generation, Scan2Sim environments, real wrench SysID, and reverse CAD.",
-      "description_zh": "物理仿真与世界代码核心训练源（完整保留核心保留/专项裁剪/仅作造数工具分级口径）：涵盖参数化关节 URDF/USD 资产、Scan2Sim 场景布局、真实六维力矩/推触辨识及单图逆向 CAD。",
-      "tagline": "URDF/USD twins, Scan2Sim, RL & wrench SysID",
-      "tagline_zh": "关节 URDF/USD · 场景代码造数 · 真实力矩辨识",
+      "title": "Articulated Twins, Synthetic Sim Worlds & Contact SysID",
+      "title_zh": "关节数字孪生资产、大规模仿真合成库与接触物性辨识",
+      "short": "Sim worlds, URDF twins & SysID",
+      "short_zh": "仿真大库、数字孪生与物性辨识",
+      "delivers": "GPU-synthesized multi-robot trajectories (InternData-A1), articulated URDF/USD/CAD assets, Scan2Sim scenes & real force/mocap SysID",
+      "delivers_zh": "百万级高保真仿真轨迹（InternData-A1）、可交互关节 URDF/USD/CAD 资产库、Scan2Sim 场景与实测物性辨识数据",
+      "description": "Covers #1 synthetic VLA backbone InternData-A1 (630K episodes), articulated object/twin repositories (GAPartNet, ArtVIP, ADT, YCB), compiler-verified world code pipelines, and real lab mass/friction datasets.",
+      "description_zh": "打通物理仿真造数全栈：① 可交互关节资产与逆向 CAD（GAPartNet、ArtVIP、ADT、Img2CAD 等）；② 高频入训合成轨迹与可执行环境管线（榜首 InternData-A1、ManiSkill3、MetaScenes 等）；③ 真实接触力/动捕物性辨识（Physics 101、Omnipush 等）。",
+      "tagline": "InternData-A1, GAPartNet, Scan2Sim & real SysID",
+      "tagline_zh": "InternData-A1 · URDF/USD 孪生 · 实测物性辨识",
       "subcategories": [
         {
-          "key": "7.1",
-          "title": "7.1 Kinematic Code Generation, Articulated Assets & Scan Twins (URDF/USD)",
-          "title_zh": "7.1 关节运动学代码生成、精标关节资产与实景扫描数字孪生（URDF / USD）"
+          "key": "d6.1",
+          "title": "Articulated Assets, Kinematic Code, Scan Twins & Reverse CAD",
+          "title_zh": "可交互关节资产（URDF/USD）、扫描数字孪生与逆向 CAD"
         },
         {
           "key": "7.2",
-          "title": "7.2 Executable Tabletop Env Code, Scan2Sim Layouts & Sandbox Pipelines",
-          "title_zh": "7.2 桌面操作可执行环境代码、Scan2Sim 布局与沙盒造数管线"
+          "title": "GPU Synthetic Manipulation Corpora, Scan2Sim & World Code",
+          "title_zh": "大规模物理仿真轨迹库、Scan2Sim 场景与世界代码管线"
         },
         {
           "key": "7.3",
-          "title": "7.3 Real Contact Wrench SysID, Counterfactual Rollouts & Physics Critics",
-          "title_zh": "7.3 真实接触力矩辨识（SysID）、反事实因果推演与物理违背判别"
+          "title": "Real Contact Wrench SysID, Counterfactual Rollouts & Critics",
+          "title_zh": "真实接触力矩/动捕物性辨识、反事实推演与物理判别集"
+        }
+      ]
+    },
+    {
+      "key": "a1-tool-vlm",
+      "group": "adjacent",
+      "glyph": "terminal",
+      "title": "Executable Tool Calling & Generalist VLM Backbones",
+      "title_zh": "可执行代码/API 工具调用与通用多模态保持底座",
+      "short": "Tool calling & VLM backbones",
+      "short_zh": "工具调用与通用多模态底座",
+      "delivers": "multi-turn Python/API execution trajectories and anti-hallucination interleaved vision-language mixtures",
+      "delivers_zh": "多轮 Python 代码解释器/API 调用轨迹与防灾难性遗忘通用多模态指令集",
+      "description": "Used during embodied/agentic co-training (e.g., LLaVA-OneVision & LRV-Instruction in File 1's General QA recipes) alongside executable code/API sandboxes (CodeActInstruct, xLAM, ToolACE).",
+      "description_zh": "一方面提供具身大脑防止通用能力退化必配的多图/防幻觉语料（LLaVA-OneVision、LRV-Instruction 等），另一方面提供可执行代码与多轮函数调用沙盒轨迹。",
+      "tagline": "CodeAct, xLAM, LLaVA-OneVision, LRV-400K",
+      "tagline_zh": "代码沙盒调用 · 具身共训防遗忘通用底座",
+      "subcategories": [
+        {
+          "key": "5.2",
+          "title": "Code Interpreter Loops & Verified Multi-Turn Function Calling",
+          "title_zh": "代码解释器闭环试错与可验证多轮函数调用"
         },
         {
-          "key": "7.4",
-          "title": "7.4 Single-Image Part-Level Reverse Parametric CAD Reconstruction",
-          "title_zh": "7.4 日常刚体部件级逆向参数化 CAD 重建代码"
+          "key": "5.3",
+          "title": "Interleaved Multi-Image/Video & Anti-Hallucination VLM Sets",
+          "title_zh": "多图/视频交错理解、复杂约束遵循与抗幻觉语料"
+        }
+      ]
+    },
+    {
+      "key": "a2-gui-grounding",
+      "group": "adjacent",
+      "glyph": "monitor",
+      "title": "GUI Screen Grounding, Layout Parsing & Video",
+      "title_zh": "GUI 屏幕元素视觉定位、布局解析与录屏时序理解",
+      "short": "GUI pixel grounding & video",
+      "short_zh": "GUI 视觉定位与录屏理解",
+      "delivers": "10M-scale pure-vision UI widget coordinates, icon/OCR grounding, and dynamic screen-recording QA",
+      "delivers_zh": "千万级跨分辨率纯视觉 UI 控件像素点/框坐标与动态屏幕录制时序问答",
+      "description": "Transfers spatial grounding paradigms to digital desktops, browsers, and mobile interfaces (UGround, JEDI, ShowUI, Aria-UI, GUI-World).",
+      "description_zh": "将二维空间指点与区域定位范式拓展至数字屏幕世界，覆盖千万级网页/桌面/移动端控件像素坐标回归与动态 GUI 录屏状态追踪。",
+      "tagline": "UGround, JEDI, Aria-UI, ShowUI, GUI-World",
+      "tagline_zh": "千万级跨平台 UI 坐标定位与动态录屏理解",
+      "subcategories": [
+        {
+          "key": "6.1",
+          "title": "Cross-Platform GUI Element Grounding & Screen Layout Parsing",
+          "title_zh": "跨平台纯视觉 GUI 元素坐标定位与界面布局解析"
+        },
+        {
+          "key": "6.2",
+          "title": "Dynamic Screen-Recording Video Temporal State Understanding",
+          "title_zh": "动态屏幕录制视频跨帧状态转移与异常理解"
+        }
+      ]
+    },
+    {
+      "key": "a3-gui-traj-rl",
+      "group": "adjacent",
+      "glyph": "refresh",
+      "title": "Cross-Platform CUA Trajectories & OS Sandbox RL",
+      "title_zh": "跨系统计算机操控长程轨迹 (SFT) 与容器强化学习 (RL)",
+      "short": "CUA trajectories & OS RL",
+      "short_zh": "跨系统长程轨迹与容器 RL",
+      "delivers": "multi-step desktop/web/Android action traces and rule-verified OSWorld/Docker RL task pipelines",
+      "delivers_zh": "带推理链的桌面/网页/Android 多步操作轨迹与容器级可验证奖励 RL 合成管线",
+      "description": "Closed-loop digital manipulation counterparts to physical VLA SFT and simulator RL (AgentNet/OpenCUA, AgentTrek, AndroidControl, VeriGen/SCALE-CUA, UI-S1).",
+      "description_zh": "与物理智能体“遥操 SFT + 仿真器可验证 RL”高度同构的数字操控语料：涵盖 Win/Mac/Ubuntu/Android 真实操作轨迹及 Docker 规则校验强化学习。",
+      "tagline": "OpenCUA, AndroidControl, VeriGen, UI-S1",
+      "tagline_zh": "跨系统桌面/移动操作轨迹与可验证沙盒 RL",
+      "subcategories": [
+        {
+          "key": "6.3",
+          "title": "Web, Desktop & Mobile Multi-Step Interaction Trajectories (SFT)",
+          "title_zh": "Web、桌面与移动端多步真实交互轨迹集 (SFT)"
+        },
+        {
+          "key": "6.4",
+          "title": "Verifiable OS Container Synthesis & Semi-Online GUI RL",
+          "title_zh": "可验证操作系统容器任务合成与半在线强化学习"
         }
       ]
     }

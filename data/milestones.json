@@ -4,121 +4,121 @@
       "id": "t74-ycb-object-and-model-set",
       "month": "2015-09",
       "keyword": "77 standardized physical manipulation objects & scans",
-      "keyword_zh": "77 件实体-网格严格对应的桌面操作标准件库"
+      "keyword_zh": "77 件实物与三维网格严格对应的操作标准件"
     },
     {
       "id": "t85-physics-101",
       "month": "2016-07",
-      "keyword": "17.4K real-lab clips for object mass & material SysID",
-      "keyword_zh": "101 物体斜坡/弹跳/浮力实测物性辨识先河"
-    },
-    {
-      "id": "t90-omnipush",
-      "month": "2019-10",
-      "keyword": "anisotropic mass & frictional planar robot pushing",
-      "keyword_zh": "250 模块化配重物体机械臂平面推触动力学集"
+      "keyword": "17.4K real-lab clips for mass & material SysID",
+      "keyword_zh": "101 物体斜坡/碰撞/浮力实测物性辨识先河"
     },
     {
       "id": "b26-piqa",
       "month": "2019-11",
-      "keyword": "language-only everyday physical interaction commonsense",
-      "keyword_zh": "纯语言日常物理交互与工具可供性常识试金石"
-    },
-    {
-      "id": "t23-alfred",
-      "month": "2019-12",
-      "keyword": "long-horizon household language-to-action in AI2-THOR",
-      "keyword_zh": "AI2-THOR 长时程家庭指令导航与操作经典集"
+      "keyword": "language-only everyday physical & tool commonsense",
+      "keyword_zh": "纯语言日常物理交互与工具可供性试金石"
     },
     {
       "id": "t39-ego4d",
       "month": "2021-10",
-      "keyword": "3,670+ hours of unscripted daily-life egocentric video",
+      "keyword": "3,670+ hours of unscripted daily egocentric video",
       "keyword_zh": "全球 3,670+ 小时第一视角人类手物交互底座"
-    },
-    {
-      "id": "b03-map-free-visual-relocalization",
-      "month": "2022-10",
-      "keyword": "metric 6-DoF camera pose from a single reference photo",
-      "keyword_zh": "无预建点云地图的单参考图公制 6-DoF 定位"
     },
     {
       "id": "t72-gapartnet",
       "month": "2022-11",
       "keyword": "cross-category 6-DoF NPCS pose for actionable parts",
-      "keyword_zh": "跨类别把手/旋钮/盖子 6D NPCS 功能部件先验"
+      "keyword_zh": "跨类别把手/旋钮/盖子 6D 功能部件先验"
     },
     {
-      "id": "t73-aria-digital-twin",
-      "month": "2023-06",
-      "keyword": "sub-mm OptiTrack-aligned real video & 3D digital twins",
-      "keyword_zh": "亚毫米动捕逐帧配准真实第一视角与三维数字孪生"
+      "id": "t00a-open-x-embodiment",
+      "month": "2023-10",
+      "keyword": "1M+ trajectories uniting 22 robot embodiments across 34 labs",
+      "keyword_zh": "联合 34 实验室 22 种机器人构型的百万轨迹基石"
     },
     {
       "id": "t16-embodiedscan",
       "month": "2023-12",
       "keyword": "5,185 indoor scans with 9-DoF boxes & 970K prompts",
-      "keyword_zh": "5,185 实景扫描 9-DoF 框与近百万具身语言指代"
+      "keyword_zh": "5,185 实景扫描 9-DoF 框与近百万具身指代"
+    },
+    {
+      "id": "t00b-droid",
+      "month": "2024-03",
+      "keyword": "96K stereo-calibrated Franka episodes across 564 wild scenes",
+      "keyword_zh": "564 真实家庭场景立体相机标定单臂黄金库"
     },
     {
       "id": "b35-behavior-1k",
       "month": "2024-03",
       "keyword": "1,000 multi-physics everyday household BDDL activities",
-      "keyword_zh": "覆盖热/液/柔体状态变化的 1,000 项家务全栈标准"
-    },
-    {
-      "id": "t30-robocasa365",
-      "month": "2024-06",
-      "keyword": "500K+ demonstrations across 2,500+ MuJoCo kitchens",
-      "keyword_zh": "2,500+ MuJoCo 厨房与 365 任务大规模操作示范"
+      "keyword_zh": "覆盖热/液/柔体状态变化的千项家务标准"
     },
     {
       "id": "t12-robopoint",
       "month": "2024-06",
-      "keyword": "procedural 3D spatial free-space & surface pointing",
-      "keyword_zh": "程序化 3D 场景空闲放置点与表面可供性指点"
-    },
-    {
-      "id": "t48-uground",
-      "month": "2024-10",
-      "keyword": "10M-element pure-vision GUI pixel grounding backbone",
-      "keyword_zh": "千万级元素跨视口纯视觉 GUI 坐标定位底座"
+      "keyword": "procedural 3D free-space & surface affordance pointing",
+      "keyword_zh": "程序化三维场景空闲放置点与可供性指点"
     },
     {
       "id": "b02-vsi-bench",
       "month": "2024-12",
       "keyword": "metric visual-spatial intelligence from indoor scan videos",
-      "keyword_zh": "真实室内漫游视频定量空间尺度与路线评测标杆"
-    },
-    {
-      "id": "b42-physbench",
-      "month": "2025-01",
-      "keyword": "10K multimodal physics QA + Franka tabletop transfer",
-      "keyword_zh": "万题多模态物理理解及机械臂桌面迁移评测"
+      "keyword_zh": "真实室内漫游视频定量空间尺度与路线标杆"
     },
     {
       "id": "t32-agibot-world",
       "month": "2025-03",
-      "keyword": "1,000,000+ industrial-grade real bimanual trajectories",
-      "keyword_zh": "超 100 万条真机双臂数采工厂长程与恢复轨迹"
+      "keyword": "1M+ industrial bimanual trajectories; #1 upstream backbone",
+      "keyword_zh": "百万级双臂真机工厂；VLM/VLA 引用榜首底座"
     },
     {
-      "id": "b36-video2world",
-      "month": "2026-10",
-      "keyword": "coding agents rebuild 3D worlds from real robot videos",
-      "keyword_zh": "从真实机器人与人手视频逆向编写可执行 3D 世界"
+      "id": "t00h-egodex",
+      "month": "2025-05",
+      "keyword": "829h Apple Vision Pro egocentric video with metric 3D hands",
+      "keyword_zh": "829 小时头戴设备高精度三维双手骨骼操作集"
+    },
+    {
+      "id": "m01-robobrain-2",
+      "month": "2025-07",
+      "keyword": "30-subset spatial grounding, planning & verification VLM",
+      "keyword_zh": "打通空间度量、指点规划与闭环验证的具身大脑"
+    },
+    {
+      "id": "m16-x-vla",
+      "month": "2025-10",
+      "keyword": "100% open-data 0.9B cross-embodiment VLA with explicit weights",
+      "keyword_zh": "纯开源三大真机库配权复现的 0.9B 跨本体 VLA"
+    },
+    {
+      "id": "t00g-interndata-a1",
+      "month": "2026-01",
+      "keyword": "630K photorealistic trajectories across 4 simulated robots",
+      "keyword_zh": "2026 预训练调用第 1 的 63 万条合成仿真大库"
+    },
+    {
+      "id": "m26-lda-1b",
+      "month": "2026-02",
+      "keyword": "transparent 30,000h recipe across 24 open real/sim/ego sets",
+      "keyword_zh": "全开源 24 数据集 3 万小时世界动作透明配方"
+    },
+    {
+      "id": "m25-nvidia-gr00t-2",
+      "month": "2026-06",
+      "keyword": "436K-hr pyramid: 402.7kh Human-1M + 23.5kh Robot + 10.2kh UMI",
+      "keyword_zh": "43.6 万小时人类视频+UMI+真机三层数据金字塔"
     },
     {
       "id": "b46-gauge",
       "month": "2026-08",
       "keyword": "1,560 mocap trials auditing Isaac, Genesis & MuJoCo",
-      "keyword_zh": "1,560 次光学动捕横评三大物理求解器与世界模型"
+      "keyword_zh": "1,560 次光学动捕横评三大物理引擎与世界模型"
     },
     {
       "id": "b32-embodied-first-exam",
       "month": "2026-11",
       "keyword": "1,156 tasks across 47 embodiments in Harbor sandboxes",
-      "keyword_zh": "跨 5 引擎 47 种机器人本体的编码智能体综合大考"
+      "keyword_zh": "跨 5 引擎 47 种机器人本体的编码智能体统考"
     }
   ]
 }

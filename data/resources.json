@@ -81,7 +81,756 @@
       "note_zh": "统一 GPU 多物理引擎代码生成评测及多体机械/可变形土壤多轮工程仿真"
     }
   ],
+  "upstream_leaderboard": [
+    {
+      "name": "AgiBot World",
+      "work_id": "t32-agibot-world",
+      "model_count": 18,
+      "models": [
+        "RoboBrain 2.0",
+        "iFlyBot-VLM",
+        "Hy-Embodied-VLM-1.0",
+        "RynnBrain-Plan",
+        "RynnUnify",
+        "LabVLA",
+        "InternVLA-A1.5",
+        "InternVLA-A1",
+        "X-VLA (0.9B)",
+        "ABot-M0",
+        "Qwen-RobotManip",
+        "SLA",
+        "AgiBot GE-Act 2.0 / GO-3",
+        "LDA (~1B)",
+        "InternW0",
+        "X-WAM",
+        "GigaWorld-Policy",
+        "OpenWAM"
+      ],
+      "hours_note": "3,000h raw → ~2,220–2,620h cleaned",
+      "format": "LeRobot v2/v3",
+      "type_en": "Real Dual-Arm Factory",
+      "type_zh": "真机双臂工厂"
+    },
+    {
+      "name": "RoboMIND",
+      "work_id": "t00c-robomind",
+      "model_count": 10,
+      "models": [
+        "iFlyBot-VLM",
+        "RynnUnify",
+        "InternVLA-A1.5",
+        "InternVLA-A1",
+        "X-VLA (0.9B)",
+        "ABot-M0",
+        "Qwen-RobotManip",
+        "LDA (~1B)",
+        "GigaWorld-Policy",
+        "OpenWAM"
+      ],
+      "hours_note": "1,305h raw (v1+v2) → ~1,000–1,400h",
+      "format": "LeRobot v2/v3",
+      "type_en": "6-Embodiment Real",
+      "type_zh": "多本体真机"
+    },
+    {
+      "name": "DROID",
+      "work_id": "t00b-droid",
+      "model_count": 8,
+      "models": [
+        "iFlyBot-VLM",
+        "LabVLA",
+        "InternVLA-A1.5",
+        "X-VLA (0.9B)",
+        "Qwen-RobotManip",
+        "SLA",
+        "X-WAM",
+        "GigaWorld-Policy"
+      ],
+      "hours_note": "512h raw → ~280–500h cleaned",
+      "format": "LeRobot v3 (384GB)",
+      "type_en": "564-Scene Franka",
+      "type_zh": "广场景单臂真机"
+    },
+    {
+      "name": "InternData-A1",
+      "work_id": "t00g-interndata-a1",
+      "model_count": 8,
+      "models": [
+        "InternVLA-A1.5",
+        "InternVLA-A1",
+        "Qwen-RobotManip",
+        "SLA",
+        "LDA (~1B)",
+        "InternW0",
+        "X-WAM",
+        "OpenWAM"
+      ],
+      "hours_note": "7,433h raw → ~3,494–3,600h cleaned",
+      "format": "LeRobot v3 (2.16TB)",
+      "type_en": "4-Robot GPU Sim",
+      "type_zh": "高保真物理仿真"
+    },
+    {
+      "name": "UMI",
+      "work_id": "",
+      "model_count": 8,
+      "models": [
+        "InternVLA-A1.5",
+        "NVIDIA GR00T 2",
+        "τ0-WM (~5.5B)",
+        "Phoenix-MWA",
+        "WALL-WM",
+        "OpenWAM",
+        "Xiaomi-Robotics-1",
+        "Hy-Embodied-0.5-VLA (Hunyuan-VLA)"
+      ],
+      "hours_note": "2,163h–100,000h+ handheld",
+      "format": "HDF5 / LeRobot",
+      "type_en": "Handheld Gripper",
+      "type_zh": "便携式手持夹爪"
+    },
+    {
+      "name": "Galaxea",
+      "work_id": "t00d-galaxea-open-world",
+      "model_count": 7,
+      "models": [
+        "RynnUnify",
+        "InternVLA-A1.5",
+        "ABot-M0",
+        "Qwen-RobotManip",
+        "Galaxea G0.5",
+        "LDA (~1B)",
+        "InternW0"
+      ],
+      "hours_note": "500h raw → ~315–484h cleaned",
+      "format": "LeRobot v3 (2.56TB)",
+      "type_en": "Mobile Bimanual R1",
+      "type_zh": "移动双臂真机"
+    },
+    {
+      "name": "RoboCOIN",
+      "work_id": "t00e-robocoin",
+      "model_count": 7,
+      "models": [
+        "RynnUnify",
+        "ABot-M0",
+        "Qwen-RobotManip",
+        "SLA",
+        "LDA (~1B)",
+        "InternW0",
+        "OpenWAM"
+      ],
+      "hours_note": "708–1,300h raw → ~430–438h cleaned",
+      "format": "LeRobot v2",
+      "type_en": "15-Robot Bimanual",
+      "type_zh": "15构型双臂/人形"
+    },
+    {
+      "name": "RefSpatial",
+      "work_id": "t06-refspatial",
+      "model_count": 5,
+      "models": [
+        "RoboBrain 2.0",
+        "iFlyBot-VLM",
+        "Hy-Embodied-VLM-1.0",
+        "RynnBrain-Plan",
+        "Pelican-VL 1.0"
+      ],
+      "hours_note": "20M QA / free-space & part ref",
+      "format": "HuggingFace",
+      "type_en": "2D/3D Spatial VLM",
+      "type_zh": "空间指点与3D度量"
+    },
+    {
+      "name": "Ego4D",
+      "work_id": "t39-ego4d",
+      "model_count": 5,
+      "models": [
+        "Hy-Embodied-VLM-1.0",
+        "EmbodiedBrain 1.0",
+        "LDA (~1B)",
+        "GigaWorld-Policy",
+        "WALL-WM"
+      ],
+      "hours_note": "3,670h unscripted first-person",
+      "format": "Raw MP4 + Splits",
+      "type_en": "Human Ego Video",
+      "type_zh": "第一人称人类视频"
+    },
+    {
+      "name": "Open X-Embodiment",
+      "work_id": "t00a-open-x-embodiment",
+      "model_count": 5,
+      "models": [
+        "LabVLA",
+        "ABot-M0",
+        "Qwen-RobotManip",
+        "LDA (~1B)",
+        "GigaWorld-Policy"
+      ],
+      "hours_note": "~3,000h raw → ~600h high-SNR",
+      "format": "LeRobot Ready",
+      "type_en": "22-Robot Consortium",
+      "type_zh": "跨实验室真机"
+    },
+    {
+      "name": "EgoDex",
+      "work_id": "t00h-egodex",
+      "model_count": 5,
+      "models": [
+        "InternVLA-A1",
+        "Qwen-RobotManip",
+        "LDA (~1B)",
+        "τ0-WM (~5.5B)",
+        "GigaWorld-Policy"
+      ],
+      "hours_note": "829h raw → 732h active 3D hands",
+      "format": "LeRobot v3 (1.4TB)",
+      "type_en": "Vision Pro 3D Hand",
+      "type_zh": "3D双手骨骼视频"
+    },
+    {
+      "name": "ShareRobot",
+      "work_id": "t20-sharerobot",
+      "model_count": 4,
+      "models": [
+        "RoboBrain 2.0",
+        "Hy-Embodied-VLM-1.0",
+        "RoboBrain 1.0",
+        "REVER / RoboFarseer"
+      ],
+      "hours_note": "1M planning/affordance/verify QA",
+      "format": "HuggingFace",
+      "type_en": "Embodied Brain QA",
+      "type_zh": "规划与验证精标"
+    },
+    {
+      "name": "EgoPlan-IT",
+      "work_id": "",
+      "model_count": 4,
+      "models": [
+        "RoboBrain 2.0",
+        "iFlyBot-VLM",
+        "EmbodiedBrain 1.0",
+        "REVER / RoboFarseer"
+      ],
+      "hours_note": "50K egocentric next-goal QA",
+      "format": "HuggingFace",
+      "type_en": "Egocentric Planning",
+      "type_zh": "第一视角目标规划"
+    },
+    {
+      "name": "RoboPoint",
+      "work_id": "t12-robopoint",
+      "model_count": 3,
+      "models": [
+        "RoboBrain 2.0",
+        "iFlyBot-VLM",
+        "Hy-Embodied-VLM-1.0"
+      ],
+      "hours_note": "1.4M procedural spatial points",
+      "format": "HuggingFace",
+      "type_en": "Free-Space Pointing",
+      "type_zh": "空闲放置点指点"
+    },
+    {
+      "name": "RoboVQA",
+      "work_id": "t21-robovqa",
+      "model_count": 3,
+      "models": [
+        "Hy-Embodied-VLM-1.0",
+        "RynnBrain-Plan",
+        "RoboBrain 1.0"
+      ],
+      "hours_note": "800K+ long-horizon robot video QA",
+      "format": "TFRecord / HF",
+      "type_en": "Robot Planning QA",
+      "type_zh": "长程机器人问答"
+    },
+    {
+      "name": "EPIC-KITCHENS-100",
+      "work_id": "t37-epic-kitchens-100",
+      "model_count": 3,
+      "models": [
+        "EmbodiedBrain 1.0",
+        "LDA (~1B)",
+        "WALL-WM"
+      ],
+      "hours_note": "Curated multimodal subset",
+      "format": "Public",
+      "type_en": "Upstream Corpus",
+      "type_zh": "公开上游语料"
+    },
+    {
+      "name": "RoboTwin",
+      "work_id": "",
+      "model_count": 3,
+      "models": [
+        "InternVLA-A1",
+        "X-WAM",
+        "FastWAM & Motubrain"
+      ],
+      "hours_note": "Curated multimodal subset",
+      "format": "Public",
+      "type_en": "Upstream Corpus",
+      "type_zh": "公开上游语料"
+    },
+    {
+      "name": "ScanNet",
+      "work_id": "",
+      "model_count": 2,
+      "models": [
+        "RoboBrain 2.0",
+        "RoboBrain 1.0"
+      ],
+      "hours_note": "1,513 RGB-D indoor mesh scans",
+      "format": "Mesh + 3D Inst",
+      "type_en": "Real 3D Indoor Scan",
+      "type_zh": "室内RGB-D三维重建"
+    }
+  ],
+  "vlm_freq_leaderboard": [
+    {
+      "task_zh": "理解任务",
+      "task_en": "Spatial & Scene Understanding",
+      "rank": 1,
+      "upstream": "AgiBot World",
+      "work_id": "t32-agibot-world",
+      "subset_rows": 11,
+      "model_count": 4,
+      "models": [
+        "iFlyBot-VLM",
+        "Hy-Embodied-VLM-1.0",
+        "LabVLA",
+        "RynnUnify"
+      ]
+    },
+    {
+      "task_zh": "理解任务",
+      "task_en": "Spatial & Scene Understanding",
+      "rank": 2,
+      "upstream": "RoboMIND",
+      "work_id": "t00c-robomind",
+      "subset_rows": 9,
+      "model_count": 2,
+      "models": [
+        "iFlyBot-VLM",
+        "RynnUnify"
+      ]
+    },
+    {
+      "task_zh": "理解任务",
+      "task_en": "Spatial & Scene Understanding",
+      "rank": 3,
+      "upstream": "RefSpatial",
+      "work_id": "t06-refspatial",
+      "subset_rows": 8,
+      "model_count": 5,
+      "models": [
+        "Hy-Embodied-VLM-1.0",
+        "iFlyBot-VLM",
+        "Pelican-VL 1.0",
+        "RoboBrain 2.0",
+        "RynnBrain-Plan"
+      ]
+    },
+    {
+      "task_zh": "理解任务",
+      "task_en": "Spatial & Scene Understanding",
+      "rank": 4,
+      "upstream": "RoboPoint",
+      "work_id": "t12-robopoint",
+      "subset_rows": 7,
+      "model_count": 3,
+      "models": [
+        "Hy-Embodied-VLM-1.0",
+        "iFlyBot-VLM",
+        "RoboBrain 2.0"
+      ]
+    },
+    {
+      "task_zh": "理解任务",
+      "task_en": "Spatial & Scene Understanding",
+      "rank": 5,
+      "upstream": "DROID",
+      "work_id": "t00b-droid",
+      "subset_rows": 7,
+      "model_count": 2,
+      "models": [
+        "iFlyBot-VLM",
+        "LabVLA"
+      ]
+    },
+    {
+      "task_zh": "理解任务",
+      "task_en": "Spatial & Scene Understanding",
+      "rank": 6,
+      "upstream": "ARKitScenes",
+      "work_id": "",
+      "subset_rows": 7,
+      "model_count": 2,
+      "models": [
+        "iFlyBot-VLM",
+        "Hy-Embodied-VLM-1.0"
+      ]
+    },
+    {
+      "task_zh": "理解任务",
+      "task_en": "Spatial & Scene Understanding",
+      "rank": 7,
+      "upstream": "RefCOCO",
+      "work_id": "",
+      "subset_rows": 6,
+      "model_count": 4,
+      "models": [
+        "Hy-Embodied-VLM-1.0",
+        "iFlyBot-VLM",
+        "RoboBrain 2.0",
+        "RynnBrain-Plan"
+      ]
+    },
+    {
+      "task_zh": "理解任务",
+      "task_en": "Spatial & Scene Understanding",
+      "rank": 8,
+      "upstream": "RoboVQA",
+      "work_id": "t21-robovqa",
+      "subset_rows": 6,
+      "model_count": 3,
+      "models": [
+        "Hy-Embodied-VLM-1.0",
+        "RoboBrain 1.0",
+        "RynnBrain-Plan"
+      ]
+    },
+    {
+      "task_zh": "理解任务",
+      "task_en": "Spatial & Scene Understanding",
+      "rank": 9,
+      "upstream": "Open Images",
+      "work_id": "",
+      "subset_rows": 5,
+      "model_count": 3,
+      "models": [
+        "Hy-Embodied-VLM-1.0",
+        "iFlyBot-VLM",
+        "RoboBrain 2.0"
+      ]
+    },
+    {
+      "task_zh": "理解任务",
+      "task_en": "Spatial & Scene Understanding",
+      "rank": 10,
+      "upstream": "Visual Genome",
+      "work_id": "",
+      "subset_rows": 5,
+      "model_count": 3,
+      "models": [
+        "RynnBrain-Plan",
+        "iFlyBot-VLM",
+        "RoboBrain 2.0"
+      ]
+    },
+    {
+      "task_zh": "理解任务",
+      "task_en": "Spatial & Scene Understanding",
+      "rank": 11,
+      "upstream": "RoboAfford",
+      "work_id": "t11-roboafford",
+      "subset_rows": 5,
+      "model_count": 2,
+      "models": [
+        "Hy-Embodied-VLM-1.0",
+        "RynnBrain-Plan"
+      ]
+    },
+    {
+      "task_zh": "理解任务",
+      "task_en": "Spatial & Scene Understanding",
+      "rank": 12,
+      "upstream": "ShareRobot",
+      "work_id": "t20-sharerobot",
+      "subset_rows": 4,
+      "model_count": 3,
+      "models": [
+        "Hy-Embodied-VLM-1.0",
+        "RoboBrain 1.0",
+        "RynnBrain-Plan"
+      ]
+    },
+    {
+      "task_zh": "Verify 任务",
+      "task_en": "Outcome & Step Verification",
+      "rank": 1,
+      "upstream": "Places365",
+      "work_id": "",
+      "subset_rows": 1,
+      "model_count": 1,
+      "models": [
+        "SelfReVision"
+      ]
+    },
+    {
+      "task_zh": "Verify 任务",
+      "task_en": "Outcome & Step Verification",
+      "rank": 2,
+      "upstream": "Embodied-R1.5",
+      "work_id": "t02-embodied-r1-5",
+      "subset_rows": 1,
+      "model_count": 1,
+      "models": [
+        "Hy-Embodied-VLM-1.0"
+      ]
+    },
+    {
+      "task_zh": "Verify 任务",
+      "task_en": "Outcome & Step Verification",
+      "rank": 3,
+      "upstream": "LEAP",
+      "work_id": "",
+      "subset_rows": 1,
+      "model_count": 1,
+      "models": [
+        "REVER / RoboFarseer"
+      ]
+    },
+    {
+      "task_zh": "规划任务",
+      "task_en": "Task & Trajectory Planning",
+      "rank": 1,
+      "upstream": "AgiBot World",
+      "work_id": "t32-agibot-world",
+      "subset_rows": 6,
+      "model_count": 4,
+      "models": [
+        "iFlyBot-VLM",
+        "RoboBrain 2.0",
+        "RynnBrain-Plan",
+        "RynnUnify"
+      ]
+    },
+    {
+      "task_zh": "规划任务",
+      "task_en": "Task & Trajectory Planning",
+      "rank": 2,
+      "upstream": "EgoPlan-IT",
+      "work_id": "",
+      "subset_rows": 5,
+      "model_count": 4,
+      "models": [
+        "EmbodiedBrain 1.0",
+        "iFlyBot-VLM",
+        "RoboBrain 2.0",
+        "REVER / RoboFarseer"
+      ]
+    },
+    {
+      "task_zh": "规划任务",
+      "task_en": "Task & Trajectory Planning",
+      "rank": 3,
+      "upstream": "ShareRobot",
+      "work_id": "t20-sharerobot",
+      "subset_rows": 5,
+      "model_count": 4,
+      "models": [
+        "RoboBrain 1.0",
+        "Hy-Embodied-VLM-1.0",
+        "RoboBrain 2.0",
+        "REVER / RoboFarseer"
+      ]
+    },
+    {
+      "task_zh": "规划任务",
+      "task_en": "Task & Trajectory Planning",
+      "rank": 4,
+      "upstream": "RoboMIND",
+      "work_id": "t00c-robomind",
+      "subset_rows": 4,
+      "model_count": 2,
+      "models": [
+        "iFlyBot-VLM",
+        "RynnUnify"
+      ]
+    },
+    {
+      "task_zh": "规划任务",
+      "task_en": "Task & Trajectory Planning",
+      "rank": 5,
+      "upstream": "LEAP",
+      "work_id": "",
+      "subset_rows": 4,
+      "model_count": 1,
+      "models": [
+        "REVER / RoboFarseer"
+      ]
+    },
+    {
+      "task_zh": "规划任务",
+      "task_en": "Task & Trajectory Planning",
+      "rank": 6,
+      "upstream": "ALFRED",
+      "work_id": "t23-alfred",
+      "subset_rows": 2,
+      "model_count": 1,
+      "models": [
+        "EmbodiedBrain 1.0"
+      ]
+    },
+    {
+      "task_zh": "规划任务",
+      "task_en": "Task & Trajectory Planning",
+      "rank": 7,
+      "upstream": "BridgeData",
+      "work_id": "",
+      "subset_rows": 2,
+      "model_count": 1,
+      "models": [
+        "iFlyBot-VLM"
+      ]
+    },
+    {
+      "task_zh": "规划任务",
+      "task_en": "Task & Trajectory Planning",
+      "rank": 8,
+      "upstream": "DROID",
+      "work_id": "t00b-droid",
+      "subset_rows": 2,
+      "model_count": 1,
+      "models": [
+        "iFlyBot-VLM"
+      ]
+    },
+    {
+      "task_zh": "通用 QA 任务",
+      "task_en": "General Multimodal Retention",
+      "rank": 1,
+      "upstream": "LLaVA-OneVision SI",
+      "work_id": "",
+      "subset_rows": 4,
+      "model_count": 2,
+      "models": [
+        "RoboBrain 1.0",
+        "RynnBrain-Plan"
+      ]
+    },
+    {
+      "task_zh": "通用 QA 任务",
+      "task_en": "General Multimodal Retention",
+      "rank": 2,
+      "upstream": "UReader",
+      "work_id": "",
+      "subset_rows": 4,
+      "model_count": 1,
+      "models": [
+        "RoboBrain 1.0"
+      ]
+    },
+    {
+      "task_zh": "通用 QA 任务",
+      "task_en": "General Multimodal Retention",
+      "rank": 3,
+      "upstream": "BLIP558K / LCS-558K",
+      "work_id": "",
+      "subset_rows": 3,
+      "model_count": 1,
+      "models": [
+        "RoboBrain 1.0"
+      ]
+    },
+    {
+      "task_zh": "通用 QA 任务",
+      "task_en": "General Multimodal Retention",
+      "rank": 4,
+      "upstream": "CC3M",
+      "work_id": "",
+      "subset_rows": 3,
+      "model_count": 1,
+      "models": [
+        "RoboBrain 1.0"
+      ]
+    },
+    {
+      "task_zh": "通用 QA 任务",
+      "task_en": "General Multimodal Retention",
+      "rank": 5,
+      "upstream": "LLaVA-Video",
+      "work_id": "",
+      "subset_rows": 2,
+      "model_count": 2,
+      "models": [
+        "RynnBrain-Plan",
+        "RoboBrain 1.0"
+      ]
+    },
+    {
+      "task_zh": "通用 QA 任务",
+      "task_en": "General Multimodal Retention",
+      "rank": 6,
+      "upstream": "COCO 118K",
+      "work_id": "",
+      "subset_rows": 2,
+      "model_count": 1,
+      "models": [
+        "RoboBrain 1.0"
+      ]
+    }
+  ],
+  "preprocessing_matrix": [
+    {
+      "aspect": "Sampling Rate (FPS)",
+      "aspect_zh": "帧率与异频对齐 (FPS)",
+      "qwen": "Prompt-conditioned dynamic FPS",
+      "qwen_zh": "Prompt 自定义动态帧率（源库统一转 10–30fps LeRobot）",
+      "hunyuan": "10Hz (UMI pretrain) → 50Hz (Real-robot SFT); 3× action downsample",
+      "hunyuan_zh": "10Hz（UMI 预训练）→ 50Hz（真机 SFT）；动作 3 倍降采样",
+      "fastwam": "30Hz (RoboTwin) / 20Hz (LIBERO), 33-frame window",
+      "fastwam_zh": "RoboTwin 30Hz / LIBERO 20Hz（固定采样 33 帧窗口）",
+      "motubrain": "5Hz video latent ↔ 10Hz action (2 action steps per video frame)",
+      "motubrain_zh": "视频 5Hz ↔ 动作 10Hz（每 2 个动作步精确对应 1 个视频帧）"
+    },
+    {
+      "aspect": "Camera Views & Encoding",
+      "aspect_zh": "多相机选取与视觉编码",
+      "qwen": "1-arm: random ext/wrist ref; 2-arm: shared head ref OR independent L/R wrist refs",
+      "qwen_zh": "单臂随机选外视/腕视作参考系；双臂随机二选一：共享头戴相机系 或 左右腕各自独立参考系",
+      "hunyuan": "3 views: cam_high + left_wrist + right_wrist @ 224×320 (HDF5 JPEG)",
+      "hunyuan_zh": "固定 3 视角（高位俯视 + 左腕 + 右腕，224×320，HDF5 内嵌 JPEG）",
+      "fastwam": "3 views pixel-concatenated [3, 33, 3, 240, 320] from Parquet+MP4",
+      "fastwam_zh": "3 路相机像素级拼接（480×640 缩放至 240×320，LeRobot Parquet+视频）",
+      "motubrain": "Independent Vidu VAE per view → token concat + 3D RoPE; p=0.1 aux-view drop + U[0.3,0.7] noisy cond",
+      "motubrain_zh": "各视角独立 Vidu VAE 编码后 Token 拼接 + 任意 3D RoPE；p=0.1 随机丢辅视角 + 条件帧加噪防过拟合"
+    },
+    {
+      "aspect": "Action Vector & Rotation",
+      "aspect_zh": "动作向量维度与旋转表征",
+      "qwen": "80-dim zero-padded: 2 arms × 29-dim (7 joint + 3 pos + 6D rot + 1 grip + 12 dex) + 22 reserved",
+      "qwen_zh": "80 维统一补零：双臂×29维（7关节 + 3平移 + 6D旋转 + 1夹爪 + 12灵巧手）+ 22 保留维",
+      "hunyuan": "20-dim bimanual (10-dim per arm, 6D continuous rotation)",
+      "hunyuan_zh": "20 维双臂（每臂 10 维：3 平移 + 6D 连续旋转 + 1 夹爪）",
+      "fastwam": "14-dim bimanual / 7-dim single-arm (3-dim Euler/axis-angle)",
+      "fastwam_zh": "双臂 14 维 / 单臂 7 维（3 维旋转表征）",
+      "motubrain": "20-dim bimanual (10-dim per arm, 6D rotation)",
+      "motubrain_zh": "双臂 20 维（每臂 10 维，6D 旋转表征）"
+    },
+    {
+      "aspect": "Coordinate Frame & Chunking",
+      "aspect_zh": "参考坐标系、分块与手部对齐",
+      "qwen": "Camera-extrinsic relative EEF; Ego human MANO retargeted to 2-finger gripper + wrist",
+      "qwen_zh": "利用相机外参将末端相对位姿统一变换至相机系；Ego 人手 MANO 统一转为平行两指+腕部关键点",
+      "hunyuan": "Chunk-wise relative EEF (H=50 @ 10Hz), z-score norm, hold-last tail pad, length-weighted sampling",
+      "hunyuan_zh": "Chunk-wise 相对 EEF（H=50），z-score 归一化，末尾不足 hold-last，按轨迹长度加权采样",
+      "fastwam": "Step-wise relative EEF (h=32), world frame, z-score / min-max norm",
+      "fastwam_zh": "Step-wise 相对 EEF（h=32），世界坐标系，z-score / min-max 归一化",
+      "motubrain": "Chunk-wise relative EEF aligned with 5Hz latent video tokens",
+      "motubrain_zh": "Chunk-wise 相对 EEF，与 5Hz 视频潜空间时间步对齐"
+    }
+  ],
   "news": [
+    {
+      "date": "2026-12-03",
+      "text": "Major **v2 Architecture Upgrade**: Reorganized into **Model Papers first (`🧪 41 Models`) → Data Papers (`📊 46 Benchmarks` + `📦 74 Physical/Sim Datasets` + `🔭 27 Adjacent Tool/CUA Datasets`)**, adding upstream adoption leaderboards, the 335-subset VLM recipe explorer, LeRobot/WAM preprocessing specs, and a redesigned editorial web UI.",
+      "text_zh": "**v2 架构重磅升级**：确立 **「先模型论文配方（🧪 41 篇 VLM/VLA/WAM/UMI）→ 后数据论文底座（📊 46 评测基准 + 📦 74 物理/具身训练集 + 🔭 27 工具/CUA 相邻方向）」** 双主线架构，新增上游数据集高频排行榜、335 条任务子集溯源、LeRobot 观测/动作预处理对照表，并重构交互网页。"
+    },
     {
       "date": "2026-12-01",
       "text": "Initial release of **Awesome-Physical-Agent-Data**: 46 benchmarks + 92 training datasets across 18 major categories & 41 sub-categories, with bilingual READMEs, auto-generated SVG maps, and 138 interactive case previews.",

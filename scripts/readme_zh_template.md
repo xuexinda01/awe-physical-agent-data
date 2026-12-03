@@ -7,18 +7,20 @@
   <img alt="Awesome-Physical-Agent-Data" src="assets/logo-light.svg" height="64">
 </picture>
 
-<h3>物理智能体、物理仿真与通用智能体评测基准及训练数据集全景图谱</h3>
+<h3>物理智能体模型数据配方、评测基准与训练数据集全景图谱</h3>
 
-<p><b>智能体感知与执行什么 · 原始传感器与标注如何获取 · 物理与交互能力如何度量</b></p>
+<p><b>主流基座模型真实用了哪些数据 · 上游原始时长如何清洗配比 · 具身与仿真能力如何评测</b></p>
 
 <p>
 🛣️&nbsp;<a href="#roadmap"><b>发展路线图</b></a> &nbsp;·&nbsp;
-🧭&nbsp;<a href="#taxonomy"><b>分类与数据源</b></a> &nbsp;·&nbsp;
+🧭&nbsp;<a href="#taxonomy"><b>分类体系</b></a> &nbsp;·&nbsp;
 🗺️&nbsp;<a href="#the-map"><b>全景速览图</b></a> &nbsp;·&nbsp;
-🧰&nbsp;<a href="#platforms"><b>仿真与硬件底座</b></a> &nbsp;·&nbsp;
-📊&nbsp;<a href="#benchmarks"><b>评测基准 (46)</b></a> &nbsp;·&nbsp;
-📦&nbsp;<a href="#datasets"><b>训练数据集 (92)</b></a> &nbsp;·&nbsp;
-📈&nbsp;<a href="#landscape"><b>能力覆盖矩阵</b></a> &nbsp;·&nbsp;
+🧰&nbsp;<a href="#upstreams"><b>高频上游与引擎</b></a> &nbsp;·&nbsp;
+🧪&nbsp;<a href="#models"><b>模型论文 ({{N_MODEL}})</b></a> &nbsp;·&nbsp;
+📊&nbsp;<a href="#benchmarks"><b>评测基准 ({{N_BENCH}})</b></a> &nbsp;·&nbsp;
+📦&nbsp;<a href="#datasets"><b>训练集 ({{N_DATA}})</b></a> &nbsp;·&nbsp;
+🔭&nbsp;<a href="#adjacent"><b>相邻方向 ({{N_ADJ}})</b></a> &nbsp;·&nbsp;
+📈&nbsp;<a href="#landscape"><b>覆盖矩阵</b></a> &nbsp;·&nbsp;
 🤝&nbsp;<a href="#contributing"><b>参与贡献</b></a>
 </p>
 
@@ -28,20 +30,20 @@
   <tr>
     <td align="center"><a href="README.md"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/symbol-en-dark.svg"><img src="assets/symbol-en.svg" width="20" height="20" align="absmiddle" alt=""></picture> <b>English Map (README)</b></a></td>
     <td align="center"><a href="README_zh.md"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/symbol-zh-dark.svg"><img src="assets/symbol-zh.svg" width="20" height="20" align="absmiddle" alt=""></picture> <b>简体中文全景图谱 (当前页)</b></a></td>
-    <td align="center"><a href="site/index.html"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/symbol-web-dark.svg"><img src="assets/symbol-web.svg" width="20" height="20" align="absmiddle" alt=""></picture> <b>交互式双语检索与 Case 预览</b></a></td>
+    <td align="center"><a href="site/index.html"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/symbol-web-dark.svg"><img src="assets/symbol-web.svg" width="20" height="20" align="absmiddle" alt=""></picture> <b>全新交互检索站 (site/index.html)</b></a></td>
   </tr>
 </table>
 
-<p>📖 <b>深度卡片手册（含内嵌 Case 缩略图与逐字完整核验记录）：</b> <a href="docs/benchmarks_zh.md"><b>评测基准完整卡片 (46)</b></a> &nbsp;·&nbsp; <a href="docs/datasets_zh.md"><b>训练数据集完整卡片 (92)</b></a></p>
+<p>📖 <b>深度手册（含 335 条 VLM 子集明细与逐字完整核验记录）：</b> <a href="docs/models_zh.md"><b>模型数据配方手册 ({{N_MODEL}})</b></a> &nbsp;·&nbsp; <a href="docs/benchmarks_zh.md"><b>评测基准完整卡片 ({{N_BENCH}})</b></a> &nbsp;·&nbsp; <a href="docs/datasets_zh.md"><b>训练数据集完整卡片 ({{N_DATA_ALL}})</b></a></p>
 
 </div>
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/figures/overview-zh-dark.svg">
-  <img alt="左侧 11 大类评测基准与右侧 7 大类训练数据集连接至中央图谱卡片" src="assets/figures/overview-zh-light.svg" width="100%">
+  <img alt="左侧模型论文与评测基准、右侧训练数据集与相邻方向连接至中央图谱卡片" src="assets/figures/overview-zh-light.svg" width="100%">
 </picture>
 
-**Awesome-Physical-Agent-Data** 系统梳理面向**具身智能（Embodied AI）**、**物理仿真与世界代码（Sim &amp; Real2Sim）**以及**工具调用与计算机操控底座（Tool Use &amp; CUA）**的核心数据资产。全库共精校收录 **{{N_WORKS}} 项资源**——包含 **{{N_BENCH}} 个评测基准**（11 大类 × 21 子类）与 **{{N_TRAIN}} 个训练数据集/造数管线**（7 大类 × 20 子类）。所有条目均按**推荐评测/入训优先级**排列，逐项核验 **HuggingFace 真实分片/行数口径**、显式区分**硬件传感器实测深度/位姿 vs. 离线重建/合成渲染真值**，并配套 **138 张高清论文 Case 图例**。
+在物理与具身智能领域，真正高价值的数据认知往往分布在**两类工作**中：一是**模型论文（Model Papers）**——各家具身大脑 VLM、跨本体 VLA、世界动作模型 WAM 与手持 UMI/触觉基座在论文与技术报告中披露的**上游选源、原始 vs. 清洗后有效时长、采样权重及坐标系对齐工程规范**；二是专门构建评测与语料的**数据论文（Data Papers）**。本仓库采用 **「先模型论文配方 → 后数据论文底座（Train &amp; Benchmark）」** 逻辑，统一精校 **{{N_WORKS}} 项工作**：涵盖 **{{N_MODEL}} 篇代表性模型论文**（含 335 条任务级 VLM 上游拆解）、**{{N_BENCH}} 个评测基准**、**{{N_DATA}} 个物理/具身/仿真训练数据集**以及 **{{N_ADJ}} 个工具调用与 GUI/CUA 相邻方向数据集**，并实现模型与上游数据的双向锚点互链。
 
 <a id="news"></a>
 ## 📣 最新动态
@@ -51,15 +53,15 @@
 <a id="roadmap"></a>
 ## 🛣️ 发展路线图
 
-从早期标准实物扫描件（YCB）与实验室物性实测（Physics 101），到千小时第一视角视频（Ego4D）、室内三维扫描指代（EmbodiedScan）、百万级双臂真机数采工厂（AgiBot World）、千万级 GUI 视觉定位（UGround），直至面向编码智能体的可执行 4D 物理世界生成与 47 类异构本体综合大考（Video2World / GAUGE / EFE）。橙色卡片代表**评测基准**，蓝青色卡片代表**训练数据集**。
+精选 2015–2026 年 20 项代表性里程碑，串联从实物标准件（YCB）、千小时第一视角视频（Ego4D）、跨实验室真机大库（OXE / DROID / AgiBot World），到流匹配 VLA（π 系列）、具身大脑（RoboBrain 2.0）、全透明 3 万小时世界动作配方（LDA）与 43.6 万小时三层数据金字塔（NVIDIA GR00T 2）的演进脉络。**靛紫边框**代表模型论文，**橙色边框**代表评测基准，**青蓝边框**代表训练数据集。
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/figures/roadmap-zh-dark.svg">
-  <img alt="2015–2026 年 20 项里程碑基准与数据集时间路线图" src="assets/figures/roadmap-zh-light.svg" width="100%">
+  <img alt="2015–2026 年 20 项模型论文、评测基准与数据集时间路线图" src="assets/figures/roadmap-zh-light.svg" width="100%">
 </picture>
 
 <details>
-<summary><b>里程碑基准与数据集清单（2015–2026）</b> — 路线图代表作与直达链接</summary>
+<summary><b>20 项里程碑清单（2015–2026）</b> — 模型配方、评测基准与核心数据集直达</summary>
 
 {{MILESTONES_ZH}}
 
@@ -69,104 +71,142 @@
 ## 📑 目录索引
 
 - [🛣️ 发展路线图](#roadmap)
-- [🧭 分类准则与原始数据源](#taxonomy)
+- [🧭 分类体系与数据源](#taxonomy)
 - [🗺️ 全景速览图](#the-map)
-- [🧰 物理引擎、扫描集与执行沙盒](#platforms)
+- [🧰 高频上游数据榜与仿真硬件底座](#upstreams)
 {{TOC_ZH}}
-- [📈 能力与监督维度覆盖矩阵](#landscape)
+- [📈 配方与能力维度覆盖矩阵](#landscape)
 - [🤝 参与贡献](#contributing)
 - [📝 引用格式](#citation)
 
 <a id="taxonomy"></a>
-## 🧭 分类准则与原始数据源
+## 🧭 分类体系与数据源
 
-**每一项工作唯一归入最核心的功能槽位**（各子类内部按推荐测试/入训优先级自上而下排列）。评测基准按**被测系统需交付与证明的核心能力**划分；训练数据集按**提供的监督信号与动作空间**划分。
+**每一项工作唯一归入最核心的功能槽位**：第一部分为 **🧪 模型论文与数据配方**（按具身大脑 VLM / 跨本体 VLA / 世界动作 WAM / 手持 UMI 与触觉四类划分）；第二部分为 **数据论文**，拆分为 **📊 评测基准**、**📦 物理与具身训练数据集** 及 **🔭 相邻方向（工具调用与 GUI/CUA）**。
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/figures/taxonomy-zh-dark.svg">
-  <img alt="评测基准与训练数据集分类决策流程图及总览卡片" src="assets/figures/taxonomy-zh-light.svg" width="100%">
+  <img alt="模型论文、评测基准、训练集与相邻方向分类决策流程图及 19 类总览" src="assets/figures/taxonomy-zh-light.svg" width="100%">
 </picture>
 
 {{TAXONOMY_TABLE_ZH}}
 
-**原始数据获取方式（Data Provenance）**作为独立标签显式标注在每个条目上，严格区分物理实采与合成先验：
+**原始数据获取方式（Data Provenance）**显式标注在全部 188 个条目上，严格区分真机/传感器实测与重建/仿真合成：
 
 {{SOURCES_LIST_ZH}}
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/figures/sources-zh-dark.svg">
-  <img alt="18 大类目在 6 种原始数据获取方式上的数量分布矩阵" src="assets/figures/sources-zh-light.svg" width="100%">
+  <img alt="19 大类目在 6 种原始数据获取方式上的数量分布矩阵" src="assets/figures/sources-zh-light.svg" width="100%">
 </picture>
 
 <a id="the-map"></a>
 ## 🗺️ 全景速览图
 
-全部 **46 个评测基准**与 **92 个训练数据集**按大类与子类优先级聚合的芯片速览图。
+全部 **{{N_MODEL}} 篇模型论文**、**{{N_BENCH}} 个评测基准**、**{{N_DATA}} 个物理/仿真训练集**与 **{{N_ADJ}} 个相邻方向语料**按优先级聚合的芯片速览图。
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/figures/map-models-zh-dark.svg">
+  <img alt="41 篇具身大脑、VLA、WAM 与 UMI/触觉模型论文全景芯片图" src="assets/figures/map-models-zh-light.svg" width="100%">
+</picture>
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/figures/map-benchmarks-zh-dark.svg">
-  <img alt="46 个评测基准在 11 大类 21 子类下的全景卡片图" src="assets/figures/map-benchmarks-zh-light.svg" width="100%">
+  <img alt="46 个评测基准在 6 大类下的全景芯片图" src="assets/figures/map-benchmarks-zh-light.svg" width="100%">
 </picture>
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/figures/map-datasets-zh-dark.svg">
-  <img alt="92 个训练数据集在 7 大类 20 子类下的全景卡片图" src="assets/figures/map-datasets-zh-light.svg" width="100%">
+  <img alt="74 个物理/具身训练集与 27 个工具/CUA 相邻数据集芯片图" src="assets/figures/map-datasets-zh-light.svg" width="100%">
 </picture>
 
-<a id="platforms"></a>
-## 🧰 物理引擎、扫描集与执行沙盒
+<a id="upstreams"></a>
+## 🧰 高频上游数据榜与仿真硬件底座
 
-本仓库 138 项基准与数据集所依托的真机硬件平台、三维扫描底座、物理仿真引擎及数字沙盒统计。
+哪些开源数据集在真实模型训练中被反复高频调用？下方图表与汇总表统计了本库 **{{N_MODEL}} 篇模型论文**对各上游数据源的采用频次，并并列核验**原始总时长 vs. 清洗后有效入训时长**及 **LeRobot v2/v3 格式完备度**。
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/figures/upstream-zh-dark.svg">
+  <img alt="41 篇模型论文中最常采用的上游数据集频次排行榜" src="assets/figures/upstream-zh-light.svg" width="100%">
+</picture>
+
+{{UPSTREAM_TABLE_ZH}}
+
+<details>
+<summary><b>具身大脑 VLM 四类上游频次分榜（基于 13 篇 VLM 共 335 条任务子集统计）</b> — 理解(204) · 规划(66) · Verify(5) · 通用QA(60)</summary>
+
+{{VLM_FREQ_TABLE_ZH}}
+
+</details>
+
+<details>
+<summary><b>物理引擎、三维扫描集与执行沙盒统计</b> — 支撑全库 188 项工作的硬件与仿真底座</summary>
 
 {{PLATFORMS_ZH}}
 
-<a id="benchmarks"></a>
-## 📊 评测基准总表（11 大类 · 21 子类 · 46 项）
+</details>
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/figures/pillars-zh-dark.svg">
-  <img alt="四大核心能力支柱：三维空间认知、机器人闭环控制、物理仿真与世界代码、工具与 GUI 智能体" src="assets/figures/pillars-zh-light.svg" width="100%">
-</picture>
+<a id="models"></a>
+## 🧪 模型论文与数据配方（4 大类 · {{N_MODEL}} 篇）
+
+先行拆解代表性模型论文的数据配方：涵盖**上游数据集清单**、**原始量与过滤后有效小时数**、**跨本体采样权重**与**开放状态**。点击配方中的数据集链接可直接跳转至下方 [📦 训练数据集](#datasets) 对应条目。
+
+<details>
+<summary><b>⚙️ 底层工程对照：多源异构数据观测编码、参考坐标系与动作分块预处理规范</b>（Qwen-RobotManip · Hunyuan-VLA0.5 · FastWAM · Motubrain）</summary>
+
+{{PREPROC_TABLE_ZH}}
+
+</details>
+
+{{MODELS_ZH}}
+
+<a id="benchmarks"></a>
+## 📊 数据论文 · 评测基准（6 大类 · {{N_BENCH}} 项）
 
 {{BENCHMARKS_ZH}}
 
 <a id="datasets"></a>
-## 📦 训练数据集总表（7 大类 · 20 子类 · 92 项）
+## 📦 数据论文 · 训练数据集（6 大类 · {{N_DATA}} 项）
 
-> **去重与入训留存标识说明：** 针对多源聚合及物理仿真训练集，表格与折叠详情保留严格的数据治理口径——**`[核心保留]`**（主力入训底座）、**`[专项裁剪]`**（仅取特定任务/字段或注意计量单位与评测隔离）、**`[大幅裁剪]`**（须做碰撞/物理稳定性复核或同源去重）、**`[造数管线]`**（动态合成器或沙盒 RL 环境，非固定静态行数表）。点击右侧 `case` 徽章或展开每个大类底部的 `<details>` 即可查阅完整调研卡片。
+> **治理标识与模型反向引用说明：** 训练数据集保留严格的入训治理口径——**`[核心底座/保留]`**（主力入训源）、**`[专项清洗/裁剪]`**（须清洗噪声动作标签或隔离测试划分）、**`[大幅裁剪]`**（须做物理稳定性过滤或同源去重）、**`[造数管线]`**（动态合成器或强化学习环境）——并自动汇总 **`🔥 被 N 篇模型采用`** 的反向引用清单。
 
 {{DATASETS_ZH}}
 
-<a id="landscape"></a>
-## 📈 能力与监督维度覆盖矩阵
+<a id="adjacent"></a>
+## 🔭 相邻方向 · 工具调用与计算机操控 CUA（3 大类 · {{N_ADJ}} 项）
 
-展示 18 个大类目在 7 大核心能力与监督维度上的覆盖比例（圆面积代表该类目下涉及该维度的条目占比）。
+在具身大脑共训（防止通用视觉语言能力退化与幻觉）以及“视觉坐标指点 + 容器级可验证沙盒 RL”方法迁移中密切相关的代码调用与跨平台 GUI 操控语料。
+
+{{ADJACENT_ZH}}
+
+<a id="landscape"></a>
+## 📈 配方与能力维度覆盖矩阵
+
+展示四大分组共 19 个大类目在 7 大核心感知、控制、动力学与工具维度上的覆盖比例。
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/figures/evaluation-zh-dark.svg">
-  <img alt="18 大类目在 7 项能力与监督维度上的覆盖比例矩阵" src="assets/figures/evaluation-zh-light.svg" width="100%">
+  <img alt="19 大类目在 7 项核心能力与监督维度上的覆盖比例矩阵" src="assets/figures/evaluation-zh-light.svg" width="100%">
 </picture>
 
 <a id="contributing"></a>
 ## 🤝 参与贡献
 
-仓库内的 `README.md`、`README_zh.md`、`assets/figures/` 深浅色矢量图以及 `site/index.html` 交互检索站均由 `scripts/build.py` 从 `data/` 自动编译生成（仅依赖 Python 标准库，请勿手工直接编辑生成的 Markdown 或 SVG 文件）：
+仓库内的 `README.md`、`README_zh.md`、`docs/`、`assets/figures/` 深浅色矢量图以及 `site/index.html` 均由 `scripts/build.py` 从 `data/` 自动编译生成（仅依赖 Python 3 标准库）：
 
 ```bash
-python3 scripts/build.py          # 重新生成双语 README、全套深浅色 SVG 图谱及交互网页 site/index.html
-python3 scripts/build.py --check  # CI 一致性校验：若生成文件过期或存在死链则返回非零退出码
+python3 scripts/build.py          # 重新生成双语 README、深度手册、全套深浅色 SVG 图谱及交互网页 site/index.html
+python3 scripts/build.py --check  # CI 一致性校验：若生成文件过期或存在锚点/死链错误则返回非零退出码
 ```
 
-欢迎通过 Issue 模板提交新基准/数据集，或修改 `data/works.json` 后发起 Pull Request。详见 [CONTRIBUTING.md](CONTRIBUTING.md)。
+欢迎通过 Issue 或修改 `data/works.json` 发起 Pull Request 补充最新模型配方或数据集。详见 [CONTRIBUTING.md](CONTRIBUTING.md)。
 
 <a id="citation"></a>
 ## 📝 引用格式
 
-如果本全景图谱对您的具身智能、物理世界模型或通用智能体研究有所帮助，欢迎点亮 Star 并引用：
-
 ```bibtex
 @misc{awesome_physical_agent_data_2026,
-  title        = {Awesome-Physical-Agent-Data: A Curated Map of Benchmarks and Training Datasets for Physical, Simulation, and Generalist Agents},
+  title        = {Awesome-Physical-Agent-Data: Model Data Recipes, Benchmarks, and Training Datasets for Physical, Simulation, and Generalist Agents},
   howpublished = {\url{https://github.com/awe-physical-agent-data/awe-physical-agent-data}},
   year         = {2026}
 }
@@ -174,4 +214,4 @@ python3 scripts/build.py --check  # CI 一致性校验：若生成文件过期�
 
 ---
 
-<sub>本仓库文档与深浅色自适应图谱由 <code>scripts/build.py</code> 基于 <code>data/</code> 自动编译生成；页面工程架构致敬 <a href="https://github.com/Real2SimHub/Awesome-Real2Sim">Real2SimHub/Awesome-Real2Sim</a>。</sub>
+<sub>本仓库文档、深浅色自适应图谱与交互网页均由 <code>scripts/build.py</code> 基于 <code>data/</code> 自动编译生成；页面工程架构致敬 <a href="https://github.com/Real2SimHub/Awesome-Real2Sim">Real2SimHub/Awesome-Real2Sim</a>。</sub>

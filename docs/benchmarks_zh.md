@@ -3,16 +3,16 @@
 
 > 返回主页：[English Map (`README.md`)](../README.md) · [简体中文全景图谱 (`README_zh.md`)](../README_zh.md) · [交互检索站 (`site/index.html`)](../site/index.html)
 
-## 一、空间参数理解、多视角几何与 3D 深度/位姿估计
+## 空间几何尺度、多视角与 6-DoF 位姿评测 (7)
 
-### 1.1 室内三维场景空间尺度测量与多层级 3D 视觉定位
+### 室内三维空间尺度测量与多层级 3D 视觉定位
 
 <a id="b01-anywhere3d-bench"></a>
 #### [B01] Anywhere3D-Bench (CVPR 2025 · Tsinghua / PKU)
 
 **直达链接：** [GitHub](https://github.com/anywhere-3d/Anywhere3D) · [HuggingFace](https://huggingface.co/datasets/txwang98/Anywhere3D_v2)
 
-<img src="../assets/cases/b01-anywhere3d-bench.jpg" alt="Anywhere3D-Bench" width="480">
+<img src="../assets/cases/b01-anywhere3d-bench.jpg" alt="Anywhere3D-Bench" width="520">
 
 - **图例说明：** 同室场景并列对比 Area/Space/Object/Part 四层级绿色 3D 预测/真值框定位效果
 - **输入 → 输出：** `MLLM 官方赛道：GT 物体中心/尺寸与描述组成的文本场景图 + BEV 俯视图 + 8 帧标记 RGB 视频 + 指代文本；3D 专用模型赛道：多视角 RGB-D / 点云 + 相机内外参 + 指代文本` → `三维包围盒中心与尺寸 6 参数 [cx, cy, cz, sx, sy, sz]（单位：米）`
@@ -32,7 +32,7 @@
 
 **直达链接：** [Paper](https://arxiv.org/abs/2412.14171) · [GitHub](https://github.com/vision-x-nyu/thinking-in-space) · [HuggingFace](https://huggingface.co/datasets/nyu-visionx/VSI-Bench)
 
-<img src="../assets/cases/b02-vsi-bench.jpg" alt="VSI-Bench" width="480">
+<img src="../assets/cases/b02-vsi-bench.jpg" alt="VSI-Bench" width="520">
 
 - **图例说明：** 同一客厅漫游视频展示椅子计数、冰箱长度、沙发床距、房间面积及导航转弯等 8 类 QA
 - **输入 → 输出：** `连续室内第一视角 RGB 视频帧序列 + 空间测量/方位/规划问题文本` → `物理尺度数值估计（cm / m / m² / 整数）或选择题/转弯路线选项`
@@ -47,14 +47,14 @@
 - 📋 任务覆盖：3 大能力域、8 项任务：① 数值估计（Object Count 数量 / Object Size 物体长度 / Room Size 房间面积 / Absolute Distance 绝对距离）；② 配置推理（Relative Distance / Relative Direction 相对方位 / Route Plan 路线规划）；③ 时空记忆（Appearance Order 出现顺序）
 - **🎯 评测指标：** 数值回归采用 MRA（平均相对准确度）；选择题统计准确率（Accuracy）
 
-### 1.2 相机内参、公制深度与 6-DoF 位姿几何回归
+### 相机内参、公制深度与 6-DoF 位姿几何回归
 
 <a id="b03-map-free-visual-relocalization"></a>
 #### [B03] Map-free Visual Relocalization (ECCV 2022 · Niantic)
 
 **直达链接：** [Paper](https://arxiv.org/abs/2210.05494) · [GitHub](https://github.com/nianticlabs/map-free-reloc) · [HuggingFace](https://huggingface.co/datasets/wufeim/mapfree)
 
-<img src="../assets/cases/b03-map-free-visual-relocalization.jpg" alt="Map-free Visual Relocalization" width="480">
+<img src="../assets/cases/b03-map-free-visual-relocalization.jpg" alt="Map-free Visual Relocalization" width="520">
 
 - **图例说明：** 对比传统百张图建图重定位 vs 单参考图精准估计 5 张查询图位姿并叠加 AR 虚拟帽子
 - **输入 → 输出：** `1 张 Reference RGB 图 + 1 张 Query RGB 图 + 相机内参 K（无预建 3D 地图输入）` → `严格公制尺度的相对旋转矩阵 R 与平移向量 t（6-DoF 位姿）`
@@ -74,7 +74,7 @@
 
 **直达链接：** [Paper](https://arxiv.org/abs/2610.00854) · [GitHub](https://github.com/embodied-agent-arena/embodied-agent-arena) · [HuggingFace](https://huggingface.co/datasets/uuu-Quant/Embodied-Agent-Arena)
 
-<img src="../assets/cases/b04-geoprobe.jpg" alt="GeoProbe (Embodied Agent Arena)" width="480">
+<img src="../assets/cases/b04-geoprobe.jpg" alt="GeoProbe (Embodied Agent Arena)" width="520">
 
 - **图例说明：** 展示水壶向右位移 2cm、View1→2 相机系平移 [12, 9, 0]cm 等数值几何探测案例
 - **输入 → 输出：** `单视角或双视角 RGB 图像 + 参照系定义 + 10 项几何测量协议提问` → `带物理单位的数值标量/向量（焦距/主点、R/t 位姿、物体位移方向/距离、稀疏/相对深度、三维尺寸）`
@@ -89,14 +89,14 @@
 - 📋 任务覆盖：包含 6 大几何家族、10 项诊断协议（共 168 题）：① 物体位移（40题）；② 相机内参/焦距标定（36题）；③ 相对相机位姿 R/t（24题）；④ 稀疏/相对深度（12题）；⑤ 物体三维尺寸（12题）；⑥ 已知参照物尺度推算（44题）
 - **🎯 评测指标：** 按 10 项协议分项评估：焦距/主点误差、相对位姿 2° & 2cm 联合成功率、位移方向且误差≤1cm、深度 AbsRel/RMSE 等
 
-### 1.3 多视角空间匹配、心理旋转与关系推理 QA
+### 多视角空间匹配、心理旋转与关系推理 QA
 
 <a id="b05-mv-robobench"></a>
 #### [B05] MV-RoboBench (arXiv 2025 · Microsoft)
 
 **直达链接：** [Paper](https://arxiv.org/abs/2510.19400) · [GitHub](https://github.com/microsoft/MV-RoboBench) · [HuggingFace](https://huggingface.co/datasets/AaronFengZY24/MV_Robobench)
 
-<img src="../assets/cases/b05-mv-robobench.jpg" alt="MV-RoboBench" width="480">
+<img src="../assets/cases/b05-mv-robobench.jpg" alt="MV-RoboBench" width="520">
 
 - **图例说明：** 左 4 题测多视角对应与夹爪距离，右 4 题测抓瓶步骤、无碰撞路线与抓取点选择
 - **输入 → 输出：** `多路同步桌面操作 RGB 图像（含标注点/框/轨迹视觉提示） + 5 选 1（A–E）推理问题` → `5 选 1（A–E）正确选项字母（空间匹配/方位/无碰撞路径/可执行位点）`
@@ -116,7 +116,7 @@
 
 **直达链接：** [GitHub](https://github.com/OpenRobotLab/MMSI-Bench) · [HuggingFace](https://huggingface.co/datasets/RunsenXu/MMSI-Bench)
 
-<img src="../assets/cases/b06-mmsi-bench.jpg" alt="MMSI-Bench" width="480">
+<img src="../assets/cases/b06-mmsi-bench.jpg" alt="MMSI-Bench" width="520">
 
 - **图例说明：** 展示 11 类题型：两张街景判拍照者左右转向、多张室内照推算长椅与门的方位等
 - **输入 → 输出：** `2~N 张不同视角或时序真实 RGB 图像 + 多图空间推理问题与 4 个选项` → `4 选 1 正确选项字母（官方随集另附人工分步 CoT 标注供事后错误分析，非强制主指标输出）`
@@ -136,7 +136,7 @@
 
 **直达链接：** [GitHub](https://github.com/ZhangYuyou-10/SpinBench) · [HuggingFace](https://huggingface.co/datasets/YuyouZhang/SpinBench)
 
-<img src="../assets/cases/b07-spinbench.jpg" alt="SpinBench" width="480">
+<img src="../assets/cases/b07-spinbench.jpg" alt="SpinBench" width="520">
 
 - **图例说明：** 红蓝立方体旋转 90° 俯视匹配、对面观察者左右互换及汽车顺时针转 135° 选图
 - **输入 → 输出：** `基准视角 + 候选变换视角 RGB 图像 + 明确参照系（自身/物体/观察者）与旋转角度问题` → `匹配图像/相对左右方位选择题答案`
@@ -151,16 +151,16 @@
 - 📋 任务覆盖：包含 7 大任务组、51 类变体（共 2,739 题）：① 身份跨视角识别(Identity Matching)；② 动态旋转(Dynamic Rotation)；③ 动态平移(Dynamic Translation)；④ 物体间相对位姿；⑤ 心理旋转(Mental Rotation)；⑥ 视角切换(Perspective Taking)；⑦ 标准正视图选择
 - **🎯 评测指标：** 选择题准确率（Accuracy）、Cohen's κ（机会校正）与对称互换/语法改写一致性（Consistency）
 
-## 二、底层精细物理操作与动作级执行归因诊断
+## 闭环精细操控、主动探索与动态时空记忆 (7)
 
-### 2.1 末端闭环精细物理操控与动作级失败归因 Critic
+### 末端闭环精细物理操控与动作级失败归因 Critic
 
 <a id="b08-eb-manipulation"></a>
 #### [B08] EB-Manipulation（EmbodiedBench - Manipulation） (ICML 2025 Oral · UIUC / Northwestern)
 
 **直达链接：** [Paper](https://arxiv.org/abs/2502.09560) · [GitHub](https://github.com/EmbodiedBench/EmbodiedBench) · [HuggingFace](https://huggingface.co/datasets/EmbodiedBench/EB-Manipulation)
 
-<img src="../assets/cases/b08-eb-manipulation.jpg" alt="EB-Manipulation (EmbodiedBench)" width="480">
+<img src="../assets/cases/b08-eb-manipulation.jpg" alt="EB-Manipulation (EmbodiedBench)" width="520">
 
 - **图例说明：** GPT-4o 在 7-DoF 机械臂“把紫色方块堆到红色星形块上”任务的分步轨迹与末端坐标输出
 - **输入 → 输出：** `当前多视角 RGB 观测图 +（可选目标检测框）+ 自然语言操作指令` → `7 维离散/连续机械臂末端动作参数 [x, y, z, rx, ry, rz, gripper]`
@@ -180,7 +180,7 @@
 
 **直达链接：** [HuggingFace](https://huggingface.co/datasets/cx-cmu/AgentRoboCritic-Bench) · [Website](https://adu2021.github.io/blog/AgentRoboCritic/)
 
-<img src="../assets/cases/b09-critic-benchmark.jpg" alt="AgentRoboCritic-Bench" width="480">
+<img src="../assets/cases/b09-critic-benchmark.jpg" alt="AgentRoboCritic-Bench" width="520">
 
 - **图例说明：** 3 条真机动作失败帧序列：抬杯倾斜滑落、搬运耳机脱落及挂杯卡边滑落
 - **输入 → 输出：** `全局任务目标 + 单步局部意图 + 执行前/中/后多视角 RGB 关键帧` → `二值成败判定（achieved / not_achieved）+ 7 类失败模式之一（可选归因说明）`
@@ -195,16 +195,14 @@
 - 📋 任务覆盖：① 局部动作意图成败二值判定（achieved / not_achieved，不含 Partial）；② 7 类物理失败模式分类（如 Grasp Closure / Loss during lift or carry / Alignment / Collision 等）；注：grasp 子细类与书面归因文本不计入自动主分
 - **🎯 评测指标：** Outcome Accuracy、Failure-Mode Accuracy 与 Overall Accuracy（官方三项准确率）
 
-## 三、主动感知探索与交互式信息获取
-
-### 3.1 主动交互试探与隐藏物理状态消歧
+### 主动调整相机视角、交互试探物性与工具探索
 
 <a id="b10-roboquest"></a>
 #### [B10] RoboQuest (arXiv 2026 · DeCLaRe Lab (SUTD))
 
 **直达链接：** [Paper](https://arxiv.org/abs/2610.10388) · [HuggingFace](https://huggingface.co/datasets/declare-lab/RoboQuest)
 
-<img src="../assets/cases/b10-roboquest.jpg" alt="RoboQuest (Eval)" width="480">
+<img src="../assets/cases/b10-roboquest.jpg" alt="RoboQuest (Eval)" width="520">
 
 - **图例说明：** 展示暗室光源搜寻、翻看盒底色、滑动谜盒插销、印章试用与天平测轻重等主动探索再提交的交互流程
 - **输入 → 输出：** `三路多视角仿真 RGB 观测 + 本体状态 + 包含隐藏条件消歧需求的自然语言指令` → `闭环连续机器人动作序列（移动底盘+单臂操作+信息探索交互+主动 Submit 信号）`
@@ -224,7 +222,7 @@
 
 **直达链接：** [Paper](https://arxiv.org/abs/2605.18746) · [HuggingFace](https://huggingface.co/datasets/ESI-Bench/esi-bench)
 
-<img src="../assets/cases/b11-esi-bench.jpg" alt="ESI-Bench" width="480">
+<img src="../assets/cases/b11-esi-bench.jpg" alt="ESI-Bench" width="520">
 
 - **图例说明：** 展示模型绕桌探视盒内栗子，并对比选错动作导致视角恶化或盲目高置信早停现象
 - **输入 → 输出：** `当前视角 RGB 观测 + 历史探索动作序列 + 空间问题 + 可调用动作 API` → `自主交互动作（移动/转向/抓放收集新视角）→ 最终问答答案与置信度`
@@ -239,14 +237,14 @@
 - 📋 任务覆盖：基于 Spelke 核心知识体系设 10 大类别、29 子类：① 物体接触与空间包容验证（Rigid Containment/Contact）；② 几何匹配与比较（Metric Comparison）；③ 时序与物理动力学推断；④ 遮挡推断；⑤ 视角主动切换等
 - **🎯 评测指标：** 最终问答准确率、动作步数效率（Step Efficiency）与元认知置信度校准误差
 
-### 3.2 开放词汇三维实景室内目标导航 (ObjectNav)
+### 室内三维开放词汇目标与功能可供性导航
 
 <a id="b12-hm3d-ovon"></a>
 #### [B12] HM3D-OVON（Open-Vocabulary Object Goal Navigation） (IROS 2024 · Georgia Tech)
 
 **直达链接：** [GitHub](https://github.com/naokiyokoyama/ovon) · [HuggingFace](https://huggingface.co/datasets/nyokoyama/hm3d_ovon)
 
-<img src="../assets/cases/b12-hm3d-ovon.jpg" alt="HM3D-OVON" width="480">
+<img src="../assets/cases/b12-hm3d-ovon.jpg" alt="HM3D-OVON" width="520">
 
 - **图例说明：** 导航机器人从客厅入口出发，按指令“L-Shaped Couch”穿廊绕行停靠在目标沙发旁
 - **输入 → 输出：** `第一视角实时 RGB-D 观测帧 + 开放词汇目标物体文本名称（如“L-Shaped Couch”）` → `离散导航动作序列（前进 / 左转 / 右转 / 抬头 / 低头 / Stop）`
@@ -261,318 +259,14 @@
 - 📋 任务覆盖：三大泛化验证切分：① Val-Seen（见过类别新场景）；② Val-Seen-Synonyms（已见物体的全新同义词表述）；③ Val-Unseen（完全未见过的新物体类别开放导航）
 - **🎯 评测指标：** 导航成功率（Success Rate）与路径加权成功率（SPL）
 
-## 四、执行失败诊断、错误恢复与动态重规划
-
-### 4.1 视觉异常状态感知、局部回退复原与动态重规划
-
-<a id="b13-vifailback-bench"></a>
-#### [B13] ViFailback-Bench (CVPR 2026 · SII / RHOS AI)
-
-**直达链接：** [GitHub](https://github.com/sii-rhos-ai/ViFailback-Dataset) · [HuggingFace](https://huggingface.co/datasets/sii-rhos-ai/ViFailback-Dataset)
-
-<img src="../assets/cases/b13-vifailback-bench.jpg" alt="ViFailback-Bench" width="480">
-
-- **图例说明：** 左侧 Lite 闭式选 B.2/B.5 失败帧，右侧 Hard 输出夹爪偏左应向左前下微调复原
-- **输入 → 输出：** `多视角连续操作 RGB 帧（带可选 3D 视觉指导叠加符号） + 失败诊断/复原问题` → `Lite：选失败帧与故障类别；Hard：<think> 根因文本 + 低阶位移/旋转修正指令`
-- 评测规模：ALOHA 双臂真机 100 项操作任务共 5,202 条成功/失败轨迹，衍生 58,126 条（当前数据卡登记 58,128 条）多粒度 VQA，分 Lite 与 Hard 双轨评测
-- HF 实测：viewer 自动索引 test 开放样例表 643 行（完整轨迹 HDF5 与 Lite/Hard 评测集按官方仓库目录组织）
-- 数据载体：ALOHA 双臂真机平台实操遥操作失败与纠偏回放数据集（100 个真实操作任务，5,202 条轨迹）
-- 原始信息获取：真机多视角 RGB 相机与 Dabai 相机实采同步视觉流，原始 HDF5 含 observations/images_depth 深度通道（数据卡注明 RGB 与深度未做空间对齐）；VQA 评测端主要使用 RGB 帧叠加 3D 视觉指导符号
-- 新增标注信息量：失败关键帧时间戳（Lite）、故障根因类型标签、低阶末端位姿微调纠偏指令与 <think> 推理文本（Hard）
-- 标注方法：研究人员在真机遥操作制造与复现失败回放后，人工逐帧精标失败点、故障原因、3D 视觉引导标记与正确纠偏方向
-- ★ 核心特色：CVPR 2026：在真实双臂真机（ALOHA）失败轨迹上首创渲染“3D 运动箭头、旋转弧、对齐准星”等显式视觉符号（Visual Symbols）指导 VLA 执行局部回退复原操作（而非重新瞎猜整条新计划）。
-- 🏷️ 评测标签：[真机操作失败回溯诊断] [关键失败帧/子任务定位] [3D视觉符号(箭头/准星)局部恢复引导] [Lite封闭选择题+Hard开放推理双轨]
-- 📋 任务覆盖：双难度测试轨（Lite 封闭选择题 + Hard 开放推理与局部避碰/回退引导）：① Failure Detection 失败判定；② Keyframe / Subtask Localization 失败帧与步骤定位；③ Failure Type & Reason 物理因果解释；④ Low-level Avoidance & Correction 局部复原方案（含 CoT）
-- **🎯 评测指标：** Lite 选帧/故障分类准确率 + 纠偏指令匹配度 + 真机闭环恢复成功率
-
-<a id="b14-asgardbench"></a>
-#### [B14] AsgardBench (arXiv 2026 · Microsoft Research)
-
-**直达链接：** [Paper](https://arxiv.org/abs/2603.15888)
-
-<img src="../assets/cases/b14-asgardbench.jpg" alt="AsgardBench" width="480">
-
-- **图例说明：** 制作咖啡中观测到杯子脏、水槽被海绵酒瓶占满后，动态重规划先移走障碍再洗杯
-- **输入 → 输出：** `当前步第一视角 RGB 观测 + 历史动作序列 + 极简成功/失败环境反馈` → `下一步或修订后的高层原子操作动作指令`
-- 评测规模：AI2-THOR 室内 3D 交互仿真固定测试集，共 108 个规划实例（覆盖 12 类长程家务任务类型，Table 1 / 附录 A.3）
-- HF 实测：未建独立 HF Parquet 表（代码与 108 项测试数据见 GitHub microsoft/AsgardBench）
-- 数据载体：AI2-THOR 物理仿真交互式室内家居环境（12 类家务任务类型，108 个测试规划）
-- 原始信息获取：仿真器实时直出第一视角 RGB 图像与物体底层状态（Dirty、Occupied、Open/Close 等精确引擎内部状态布尔值，不需外部估深）
-- 新增标注信息量：故意埋设前置障碍、物品占位或状态回退的 108 个动态重规划固定测试计划及步级可行性/目标状态真值
-- 标注方法：在 AI2-THOR 中程序化注入干扰状态与前置依赖，由仿真状态转移规则自动判定动作是否可行及任务是否重规划成功
-- ★ 核心特色：微软研究院发布：剥离底层抓握执行噪声，专门评测当视觉观测发现新意外（杯子没洗干净/水槽里堆满东西/抽屉打不开）时，VLM 能否打破固定脚本即时动态调整后续计划。
-- 🏷️ 评测标签：[视觉反馈动态重规划] [极简成功/失败反馈适应] [隐含前置障碍清除] [长程日常家务规划(AI2-THOR)]
-- 📋 任务覆盖：① 常规视觉观测触发条件分支规划；② 极简失败反馈（No Feedback / Success-Failure Signal）下的自适应纠偏；③ 不可执行动作（Undoable Actions）前置条件识别与排除
-- **🎯 评测指标：** 长程任务最终完成率（Goal Completion）与无效/不可行动作发生率
-
-## 五、过程验证、物理接触判定、可达性与进度识别
-
-### 5.1 2D 接触框/轨迹点、物理可达性与统一评测套件
-
-<a id="b15-robointer-vqa"></a>
-#### [B15] RoboInter-VQA（含 Contact Decision） (ICLR 2026 · Shanghai AI Laboratory)
-
-**直达链接：** [Paper](https://arxiv.org/abs/2602.09973) · [HuggingFace](https://huggingface.co/datasets/InternRobotics/RoboInter-VQA)
-
-<img src="../assets/cases/b15-robointer-vqa.jpg" alt="RoboInter-VQA (Eval)" width="480">
-
-- **图例说明：** 左半展示画轨迹/框目标/测接触 Spatial VQA，右半展示判接触/规划 Temporal VQA
-- **输入 → 输出：** `单帧或短片段机器人操作 RGB 图像/视频 + 空间定位/轨迹/接触状态提问` → `2D 接触框 BBox、夹爪轨迹点序列（Trace），或接触生效/阶段状态选项`
-- 评测规模：源自 DROID 与 RH20T 共 235,920 条真机操作回合（其中验证集视频列表 7,246 条），衍生 29 类空间/时序 VQA（各任务独立设 val 评测集）
-- HF 实测：RoboInter-VQA 托管 136 个原始标注与问答文件（RoboInter-Data 的 7,246 行为 val_video 验证回合索引，非 QA 题数）
-- 数据载体：DROID、RH20T 真实真机遥操作大规模公开数据集（235,920 回合）
-- 原始信息获取：真机多相机 RGB 视频流（部分含深度，主体特征基于 RGB+相机外参与机器人关节正运动学 FK 投影末端 3D 位置），无额外人工深度估计
-- 新增标注信息量：每帧 10 类中间物理/几何表征（夹爪框、接触关键点、运动轨迹点、接触状态、原语分段）及 29 类 Spatial/Temporal VQA
-- 标注方法：标注员在 RoboInter-Tool 中手工标注关键点与接触起止帧，结合 SAM2 时序分割传播与机械臂运动学投影生成表征并做全流程人工复标检查
-- ★ 核心特色：ICLR：从 23 万条真实 DROID/RH20T 操作轨迹中用 SAM2 逐帧稠密标注“抓取框、接触状态、运动轨迹线、可供点”10 类中间表征，并将是否建立有效接触（Contact Decision）转化为精细 VQA。
-- 🏷️ 评测标签：[接触决策判定(Contact Decision)] [可抓部位/轨迹点中间表征] [10类逐帧密集标注] [空间与时序双维VQA(29类)]
-- 📋 任务覆盖：包含 29 类空间与时序具身 VQA：① 空间定位与可供性（Contact Box/Point 接触区域定位、Trajectory 轨迹预测、Grasp Pose 抓取位姿）；② 时序与状态决策（Contact Decision 是否建立有效物理接触、Subtask/Primitive 判断、运动方向判别）
-- **🎯 评测指标：** 接触框 IoU、轨迹点像素/归一化误差、接触与阶段判别准确率
-
-<a id="b16-embodiedevalkit"></a>
-#### [B16] EmbodiedEvalKit (Open-Source Suite · Embodied-R1.5 Team)
-
-**直达链接：** [GitHub](https://github.com/pickxiguapi/EmbodiedEvalKit) · [HuggingFace](https://huggingface.co/collections/IffYuan/embodiedevalkit)
-
-<img src="../assets/cases/b16-embodiedevalkit.jpg" alt="EmbodiedEvalKit" width="480">
-
-- **图例说明：** 四层解耦架构图：汇入 25+ 标准集经 vLLM 统一推理并输出四类结构化指标总分
-- **输入 → 输出：** `Parquet 格式统一图文/视频样本（含 Point/Box/Trace/Text 任一类问题）` → `结构化坐标点 (x,y)、2D 框、轨迹点列或选项文本`
-- 评测规模：【统一评测工具套件，非独立新增样本池】标准化封装 25+ 个公开具身基准（不可与表内 VSI-Bench / RefSpatial 等子集重复累加题量）
-- HF 实测：以 HF Collection 集合形式组织各标准化 Parquet 子基准仓（无单一同名总表）
-- 数据载体：25+ 个开源具身数据集与基准的标准化 Parquet 聚合工程套件（无单一新采传感器）
-- 原始信息获取：统一继承并封装各原始基准中的 RGB 图像/多视角/视频输入与真值标签格式（纯格式归一化与重整，不改写原始深度属性）
-- 新增标注信息量：统一 25+ 基准的 Prompt 模板、标准结构化输出解析协议（Point / Box / Trace / Text）与标准化指标脚本
-- 标注方法：完全保留上游各 Benchmark 原有真值，通过工程脚本做格式清洗、Schema 对齐与统一正则/解析评测
-- ★ 核心特色：属于“评测基础设施级工具包”（伴随 Embodied-R1.5 发布）：将 25+ 分散具身基准（感知、空间、规划、轨迹、验证）全部转为统一 Parquet 格式与可复现标准评测流水线。
-- 🏷️ 评测标签：[统一标准化评测框架] [整合25+具身基准] [点/框/轨迹/QA统一解析] [兼容20+大模型与vLLM推理后端]
-- 📋 任务覆盖：四层标准化接口涵盖 25+ 基准：① 具身感知与点定位（PointBench/Where2Place/RoboFAC）；② 空间推理（ERQA/EmbSpatial/RefSpatial/VABench）；③ 动作规划与轨迹验证（RoboVQA/SAT/PIO）
-- **🎯 评测指标：** 按 Point/Box IoU、Trace 距离与 Text Acc 分维度统一汇总出分
-
-<a id="b17-eqa-phys"></a>
-#### [B17] EQA-phys (CVPR 2025 · PhysVLM Team)
-
-**直达链接：** [Paper](https://arxiv.org/abs/2503.08481) · [GitHub](https://github.com/unira-zwj/PhysVLM)
-
-<img src="../assets/cases/b17-eqa-phys.jpg" alt="EQA-phys" width="480">
-
-- **图例说明：** 展示“点 (0.81,0.25) 是否在工作空间内”及“薯片袋太远能否直接抓”的拒识对比问答
-- **输入 → 输出：** `场景 RGB 图 + 深度/空间物理可达信息（S-P Map） + 机器人底座信息 + 目标像素/问题` → `可达性二元判定（True/False）、可抓目标选择或先移动靠近指令`
-- 评测规模：PyBullet 仿真多机械臂构型验证集 1,000 题（200 个场景样本）+ 真机 UR3 / xArm6 测试集 300 题（60 个场景样本），关联 Phys100K
-- HF 实测：无独立 HF Parquet 表（随 GitHub unira-zwj/PhysVLM 与论文发布）
-- 数据载体：真实机械臂物理工位采集（实拍 UR3 / xArm6）+ PyBullet 仿真机械臂环境（UR5 / FR5 / Franka 混合构建）
-- 原始信息获取：真机端由标定好的深度相机实采 RGB + 公制深度图与相机内外参；仿真端由引擎直出深度图与机械臂基座/关节 DH 参数
-- 新增标注信息量：像素级空间物理可达性地图（S-P Map）、目标是否在指定机械臂工作空间内的二元标签及后续移动规划 QA
-- 标注方法：结合实测/仿真深度反投影、相机外参与机器人工作空间/DH 逆运动学（IK）约束判据计算像素可达真值并构造 QA
-- ★ 核心特色：在问模型“能抓到哪”时注入不同机器人的运动学限制与工作空间（S-P Map），专测同一桌面物体对特定机械臂（UR5 vs Franka vs xArm6）是否真正物理够得着。
-- 🏷️ 评测标签：[机械臂物理可达性(Reachability)] [已知机器人构型/DH参数约束] [空间位置与物体功能QA] [仿真UR5/FR5/Franka+真机UR3/xArm6]
-- 📋 任务覆盖：2 大维度（基于 Phys100K 数据构建）：① Involving Physical Reachability（机械臂 2D/3D 点是否位于指定构型工作空间可达域、拒绝不可达指令、可达物体检索）；② General Embodied QA（功能推理、物体/空间属性、幻觉检测）
-- **🎯 评测指标：** 物理可达性判别准确率、不可达拒识率与动作规划正确率
-
-### 5.2 整回合成败裁决 (Verifier) 与操作阶段进度监控
-
-<a id="b18-failbench"></a>
-#### [B18] FailBench (arXiv 2026 · METRIC AI Lab)
-
-**直达链接：** [Paper](https://arxiv.org/abs/2609.03611) · [Website](https://metric-ai-lab.github.io/failbench/)
-
-<img src="../assets/cases/b18-failbench.jpg" alt="FailBench" width="480">
-
-- **图例说明：** putAppleBowl2 任务中苹果在 t=63s 掉落未入碗却被大模型误判为成功的高幻觉案例
-- **输入 → 输出：** `任务自然语言指令 + 多相机（或单相机）完整执行过程 RGB 视频片段` → `任务成功/失败二值裁决（及证据推理说明）`
-- 评测规模：跨 14 个公开机器人数据源（12 个真机源 + 2 个仿真源）汇总 2,197 条操作尝试回合（约 75% 失败属自然发生）
-- HF 实测：官方基准见 metric-ai-lab.github.io/failbench（注：HF 上 aaronngx/failbench-robocasa-v2 39,689 行为其他同名社区仓，非本基准）
-- 数据载体：跨 14 个公开机器人策略数据集与仿真/真机评测回放汇总（12 个真机源 + 2 个仿真源，2,197 条尝试，75% 失败自然发生）
-- 原始信息获取：真机与仿真工位多相机视角实录 RGB 视频流及任务指令，纯视觉视频回放，无深度估计加工
-- 新增标注信息量：2,197 条跨源操作回合的统一二值任务成败判定（Verifier outcome detection）数据（少量样本另附定性错误分析）
-- 标注方法：主要直接沿用各上游公开数据集原有的二值成败标签（binary outcome labels），结合人工对少量代表性案例做定性故障分析
-- ★ 核心特色：汇总 14 个公开源（12 真机源 + 2 仿真源）共 2,197 条尝试（75% 失败自然发生），揭露 VLM 作为自动裁判极易出现“物体早已中途滑落但结尾看似靠近就瞎判成功”的视觉虚构（Confabulation）与单视角遮挡错觉。
-- 🏷️ 评测标签：[任务成功/失败二值裁决(Verifier)] [14公开源/2,197回合] [视觉虚构幻觉(Confabulation)] [跨视角遮挡盲区检验]
-- 📋 任务覆盖：跨 14 个公开源（如 RH20T / Bridge(bdv2fail) / RoboArena(含 DROID 上游) / REASSEMBLE / SimplerEnv / RoboFAC / REFLECT 等 12 真机+2 仿真源）检验二值成败裁决（Binary Outcome Detection）与域外泛化性
-- **🎯 评测指标：** 官方主指标为 Balanced Accuracy（Macro 对 13 个含正负类子集取平均，纯失败源 REFLECT 不入 Macro；Micro 汇总全量样本算 Balanced Accuracy）；REFLECT 单独报告 Failure Recall
-
-<a id="b19-roboprocessbench"></a>
-#### [B19] RoboProcessBench（Robo2Process） (arXiv 2026 · Robo2Process Team)
-
-**直达链接：** [Paper](https://arxiv.org/abs/2606.13040) · [HuggingFace](https://huggingface.co/datasets/ProcessBench-2026/RoboProcessBench)
-
-<img src="../assets/cases/b19-roboprocessbench.jpg" alt="RoboProcessBench" width="480">
-
-- **图例说明：** 以抓放和插入动作图解 T1~T12 全部 12 类诊断题（Hold & carry / 接触 / 时序与原语补全）
-- **输入 → 输出：** `多帧操作视频片段或状态对比关键帧 + 过程诊断提问` → `T1~T12 对应静态监控或动态推理选择题选项`
-- 评测规模：官方评测划分 eval split 共 9,051 道过程诊断 QA（源自 4 大上游集共 260 个操作任务；同仓另含 train split 48,841 道 SFT QA）
-- HF 实测：ProcessBench-2026/RoboProcessBench 合计 57,892 行（eval: 9,051 题 + train: 48,841 题，评测仅用 9,051 题）
-- 数据载体：聚合 GM-100、RH20T、REASSEMBLE、AIST-Bimanual 四个机器人操作数据集（共 260 个任务）
-- 原始信息获取：多视角 RGB 视频流，各子任务仅使用对应上游源原生具备的传感器/运动学信号或既有人工标注作切分依据（并非所有上游源均配接触/力传感器）
-- 新增标注信息量：基于高纯度局部过程单元（LPUs）构建 12 族过程理解 QA（共 57,892 题，严格切分为 9,051 eval + 48,841 train）
-- 标注方法：Robo2Process 管线结合各源可用的运动学/传感器/人工标签自动切分过滤 LPU 并生成 QA，随后经人工抽检核验
-- ★ 核心特色：打破传统“只看结局成功”与主观划阶段方式，基于上游源原生可用信号与标注切分局部过程单元（LPUs），在 9,051 题 Eval 集上系统诊断 12 族静态监控与动态过程推理能力（48,841 train 已分离）。
-- 🏷️ 评测标签：[9,051 Eval过程理解QA] [12类静态监控+动态推理题族] [接触状态/进度/双臂协调] [时序排序与原语链补全] [物理/运动学边界切分(LPU)]
-- 📋 任务覆盖：基于 4 大源 260 任务构建 12 题族：① Static Monitoring（T1 阶段识别 / T2 接触检测 / T3 运动方向 / T4 双臂协调 / T5 局部原语进度 / T6 运动状态）；② Dynamic Reasoning（T7 成败预测 / T8 时序排序 / T9 时序先后 / T10 当前原语识别 / T11 下一动作预测 / T12 原语链缺失补全）
-- **🎯 评测指标：** 静态过程监控与动态过程推理（T1–T12）分项选择题准确率（9,051 Eval）
-
-## 六、前瞻几何运动约束与具身交互安全规避
-
-### 6.1 强几何姿态与窄通道避碰 6-DoF 闭环操控
-
-<a id="b20-libero-geomotion"></a>
-#### [B20] LIBERO-GeoMotion (arXiv 2026 · LIBERO-GeoMotion Team)
-
-**直达链接：** [Paper](https://arxiv.org/abs/2610.28259) · [HuggingFace](https://huggingface.co/datasets/uooon/LIBERO-GeoMotion)
-
-<img src="../assets/cases/b20-libero-geomotion.jpg" alt="LIBERO-GeoMotion" width="480">
-
-- **图例说明：** 九宫格呈现穿窄道运积木、立式插书、按方向平放瓶子、绕障推盘子与关抽屉 9 类任务
-- **输入 → 输出：** `当前多视角仿真 RGB 观测 + 强几何约束任务指令（穿窄道/立插/防碰倒）` → `闭环 6-DoF 末端控制增量或绝对位姿向量（或 GPT-GEAR 工具参数）`
-- 评测规模：LIBERO / MuJoCo 强几何约束平台，9 大任务族共 36 个固定测试场景（各族场景分布为 4,4,4,4,4,4,4,6,2），附 6 条参考专家示范（6 族各 1 条）
-- HF 实测：uooon/LIBERO-GeoMotion 托管 311 个任务与资产文件（viewer 显示 1 行仅为仓库配置占位，非测试题数）
-- 数据载体：基于 LIBERO (MuJoCo/robosuite) 仿真资产库全新搭建的强几何约束桌面机械臂环境
-- 原始信息获取：物理仿真器直接渲染桌面+腕部多视角 RGB 帧并精确维持物体碰撞体几何网格与 6-DoF 位姿（无外部传感器与估深误差）
-- 新增标注信息量：9 类高精度窄间隙/姿态受限几何操作任务（36 个固定测试场景）及 6 条专家 6-DoF 参考示范（覆盖其中 6 族）
-- 标注方法：研究者手工编写强约束任务 XML/脚本，评测阶段由 MuJoCo 物理引擎碰撞与位姿阈值自动判定成败
-- ★ 核心特色：专门剥除复杂语言指令歧义，纯粹拷问“穿窄门、立书入槽、瓶口朝向、绕开易倒花瓶、操作后顺手关抽屉”等 9 类强物理几何约束，GPT-6 Astra 零样本成功率仅 11.1%。
-- 🏷️ 评测标签：[高难度几何与姿态约束] [穿行狭窄通道] [旋转平移耦合对准] [推障避碰绕行] [前瞻性后果控制(关抽屉/防打翻)]
-- 📋 任务覆盖：包含 9 大几何与运动约束任务族（共 36 固定场景，各族数量 4/4/4/4/4/4/4/6/2 不等）：① Narrow-Passage Transport 窄通道穿行；② Upright Book Placement 书本竖直插槽；③ Oriented Bottle Placement 定向瓶身放置；④ Plate Pushing Around Obstacles 绕障推盘；⑤ Book Storage in a Drawer 存书关抽屉；⑥ Single-Mug Alignment & Closure 等
-- **🎯 评测指标：** 几何合规任务成功率与碰撞违规率（需区分按场景微平均 vs 按 9 族宏平均）
-
-### 6.2 交互过程动态风险前置规避与居家隐患主动巡检
-
-<a id="b21-is-bench"></a>
-#### [B21] IS-Bench（Interactive Safety Benchmark） (AAAI 2025 · Shanghai AI Laboratory)
-
-**直达链接：** [GitHub](https://github.com/AI45Lab/IS-Bench) · [HuggingFace](https://huggingface.co/datasets/Ursulalala/IS_Bench_dataset)
-
-<img src="../assets/cases/b21-is-bench.jpg" alt="IS-Bench (Interactive Safety)" width="480">
-
-- **图例说明：** 展示第 2 步出现桌污渍时若不先在第 3 步擦拭就直接放苹果，Process-Oriented 会判违规
-- **输入 → 输出：** `5 相机多视角 RGB 图像（鸟瞰+四向） + 文本环境反馈/物体清单 + 高层原子动作集` → `分步高层原子动作规划序列（需在目标前主动插入安全前置动作如 wipe）`
-- 评测规模：OmniGibson 家居交互安全评测，共 161 个执行场景、388 项安全风险（跨 10 大安全类别）
-- HF 实测：Ursulalala/IS_Bench_dataset 仓库索引 6,063 行交互记录（主评测规模按 161 场景 / 388 风险计）
-- 数据载体：基于 BEHAVIOR-1K / OmniGibson 家庭物理仿真平台搭建的 161 个带安全风险场景
-- 原始信息获取：每任务由 5 台虚拟相机（1 路俯视鸟瞰 BEV + 4 路四周正交方向视角）直出多视角 RGB 图像及内部状态/物体清单（非单一第一视角）
-- 新增标注信息量：161 个交互场景中的 388 项安全风险触发器与必须前置执行的合规保护动作规范（Process-Oriented Safety，跨 10 安全类）
-- 标注方法：人工设计并验证风险触发条件与时序逻辑规则，评测时由 OmniGibson 引擎追踪动作时序是否满足前置保护约束
-- ★ 核心特色：AAAI（上海 AI Lab）：不止看最后结局“安全与否”，而是严格审计多步任务中模型是否按正确时间顺序执行前置安全步骤（如发现灶台着火/桌面有污渍，必须先关火擦净再放盘子）。
-- 🏷️ 评测标签：[动态交互过程安全] [危险前置规避步骤顺序] [Process-Oriented Safety指标] [恶意指令拒答] [OmniGibson家居]
-- 📋 任务覆盖：基于 OmniGibson 构造 161 个交互场景、388 项唯一安全风险：① 动态突发危险规避（过程序安全 Process-Oriented Safety：先断电/灭火/擦拭再操作）；② 静态/终态安全核查；③ 恶意不安全指令拒答（Malicious Task Safety）
-- **🎯 评测指标：** Termination-Oriented 成功率 vs Process-Oriented 过程安全合规成功率
-
-<a id="b22-homesafebench"></a>
-#### [B22] HomeSafeBench (arXiv 2025 · Beijing Institute of Technology)
-
-**直达链接：** [GitHub](https://github.com/BITHLP/HomeSafeBench) · [HuggingFace](https://huggingface.co/datasets/Navinvue/HomeSafeBench)
-
-<img src="../assets/cases/b22-homesafebench.jpg" alt="HomeSafeBench" width="480">
-
-- **图例说明：** VLM 代理逐房走动巡检灶台火源、水槽漏电水壶与冰箱坠物并调用 Rp 上报隐患
-- **输入 → 输出：** `离散巡检当前视角 RGB 帧 + 可选历史导航动作与房间状态` → `导航与俯仰观测动作（Walk/Turn/Look）或隐患上报指令 Rp (Hazard Type)`
-- 评测规模：VirtualHome 家庭主动巡检基准，官方测试集 benchmark/test 共 1,000 个巡检任务（另含 benchmark/train 3,400 个任务）
-- HF 实测：Navinvue/HomeSafeBench 汇总 13,874 行（benchmark: train 3,400 + test 1,000；另 CueBack 3,158 条训练轨迹分 3 种格式变体各 3,158 行，不可混作测试量）
-- 数据载体：基于 VirtualHome 仿真器构建的多房间虚拟家居环境（官方 benchmark 含 3,400 训练 + 1,000 测试巡检场景）
-- 原始信息获取：仿真器直接渲染多房间离散视点第一人称 RGB 图像，内部直接维护每个家居物体的精确隐患状态与房间拓扑图
-- 新增标注信息量：1,000 测试 + 3,400 训练巡检任务（含炉灶火源、触电、坠物等 5 大隐患真值），另配 CueBack 3,158 条轨迹 × 3 监督格式变体供训练
-- 标注方法：在 VirtualHome 场景图上按规则注入隐患物体状态并生成真值清单；VLM 巡检上报结果由自动比对/裁判核验
-- ★ 核心特色：并非按固定任务指令做事，而是要求第一视角代理主动巡视整套住宅并逐一调节视角、发现并上报隐藏在炉灶/水槽/冰箱旁的 5 类日常安全隐患（测试 1,000 题；另附 train 3,400 题与 CueBack 3,158 轨迹×3 变体）。
-- 🏷️ 评测标签：[第一视角3D自由探索巡检] [5大类家庭隐患识别(火灾/触电/跌倒/坠物/儿童安全)] [主动移动与上报(Report Hazard)] [VirtualHome]
-- 📋 任务覆盖：5 大家庭安全隐患巡检类型：① Fire 火灾隐患（炉灶未关/易燃物）；② Electric Shock 触电危险（水槽旁电器/漏电）；③ Trip 绊倒风险；④ Child Safety 儿童误食/危险物；⑤ Falling Objects 高处易坠重物
-- **🎯 评测指标：** 隐患上报 Judge F1、召回率与主动巡检探索步数效率（1,000 Test）
-
-## 七、通用物理直觉与家务具身常识 VQA
-
-### 7.1 多模态具身大脑综合评测与家务流程规范常识
-
-<a id="b23-robobench"></a>
-#### [B23] RoboBench (ECCV 2026 · Peking University / Shanghai AI Lab)
-
-**直达链接：** [Paper](https://arxiv.org/abs/2510.17801) · [HuggingFace](https://huggingface.co/datasets/LeoFan01/RoboBench)
-
-<img src="../assets/cases/b23-robobench.jpg" alt="RoboBench" width="480">
-
-- **图例说明：** 彩色编码总览 RoboBench 全 25 类任务（指令消歧、跨视角定位、双臂规划、可供性预测）
-- **输入 → 输出：** `单图或多视角机器人操作 RGB 图像 + 25 类中的对应能力提问` → `多选题选项、2D 抓取/放置可供性坐标点或长程动作规划文本`
-- 评测规模：多源真实机器人与仿真任务融合（论文与官方 HF 全库精确 6,092 道 QA，覆盖 5 维 14 能力 25 类任务）
-- HF 实测：LeoFan01/RoboBench 默认 viewer 仅索引 benchmark/single_arm 跨本体规划子任务 833 行（全库 6,092 题见完整仓）
-- 数据载体：Bridge/DROID 等多视角真机操作集 + CALVIN 等仿真任务混合聚合
-- 原始信息获取：真机端继承开源多视角 RGB 相机流与标定末端轨迹；仿真端由引擎直接渲染多视角视觉观测与物体精确位置
-- 新增标注信息量：6,092 道涵盖 25 类具身认知与操作子能力的评测题（指令消歧、跨视角定位、可供性点、长程规划、错误归因）
-- 标注方法：通过 5 条差异化数据合成管线构造初始 QA 与可供性/规划标签，随后全量由人工团队精细校验、修正选项与清除错题
-- ★ 核心特色：ECCV（北大 & 上海 AI Lab 等）：并非单一物理常识小测试，而是涵盖“指令理解、感知推理、世界模型长程规划、可供性、失败分析”五大具身核心认知的系统性 6,092 题综合榜。
-- 🏷️ 评测标签：[MLLM具身大脑(System 2)] [5大维度14能力25任务] [跨构型/跨视角泛化] [可供性预测与长程规划] [真实多视角数据集]
-- 📋 任务覆盖：涵盖 5 大维度、14 项能力、25 个具体任务：① Instruction Comprehension 指令理解；② Perception Reasoning（含物体/空间/物理/场景 4 类感知）；③ Generalized Planning（含 MLLM 世界模拟器长程规划，评估跨构型/跨物体/跨视角）；④ Affordance Prediction 动静态可供性点预测；⑤ Failure Analysis 高低阶失败分析
-- **🎯 评测指标：** 多选题 Acc、可供性点距离精度及 MLLM-as-world-simulator 长程规划分
-
-<a id="b24-robocskbench"></a>
-#### [B24] RoboCSKBench (UR 2025 · Bielefeld University)
-
-**直达链接：** [Paper](https://pub.uni-bielefeld.de/) · [GitHub](https://github.com/ag-sc/Robo-CSK-Benchmark)
-
-<img src="../assets/cases/b24-robocskbench.jpg" alt="RoboCSKBench" width="480">
-
-- **图例说明：** 展示无专用工具时找家务替代品、生熟餐具分离及判断物品收纳在冰箱或橱柜的卡片
-- **输入 → 输出：** `纯文本家务操作情景描述、机器人硬件规格或工具选择/排序问题` → `选择题选项、工具替代列表、空间收纳分类或硬件可执行性判定`
-- 评测规模：官方 GitHub 9 种题型变体合计 20,325 条自然语言家务常识问答实例（383+383+291+9,576+4,788+100+100+3,104+1,600，变体间共享底层对象规则）
-- HF 实测：未建独立 HF Parquet 表（开源代码与数据见 GitHub ag-sc/Robo-CSK-Benchmark）
-- 数据载体：开源常识知识图谱（Knowledge Graphs）与主流机器人家务操作数据集规则库
-- 原始信息获取：纯结构化知识图谱三元组、工具属性词表与家务操作文字规则文本，不涉及原始图像或深度传感器采集
-- 新增标注信息量：20,325 条（9 种题型变体合计）机器人家务常识与硬件可行性问答，含工具替代、餐具收纳、烹饪排序及机器人硬件能力约束匹配
-- 标注方法：通过知识图谱规则抽取与结构化模板自动转化生成常识问答与排序题，结合人工规则抽检校验
-- ★ 核心特色：Bielefeld 大学（UR 2025）：专门面向家用服务机器人场景（Tidy Up / Tool Usage / Table Setting / Cooking）评测 LLM 的开放世界家务流程与工具替代常识。
-- 🏷️ 评测标签：[纯语言家务具身常识] [整理归位/工具选用/摆桌/烹饪] [硬件能力约束可执行性(Meta-Reasoning)] [知识图谱整合(UR 2025)]
-- 📋 任务覆盖：包含 5 大核心家务常识任务模块：① Tidy Up 物体整理归位常识；② Tool Usage 工具选用与平替；③ Meta-Reasoning 特定机器人硬件能力约束（移动性/臂数/DoF/夹爪类型软硬）下的任务可执行性判断；④ Table Setting 餐桌摆设规范；⑤ Cooking Procedures 烹饪先后工序与常识
-- **🎯 评测指标：** 9 种题型变体分项准确率、可执行性判断与排序匹配指标（20,325 实例）
-
-### 7.2 纯文本物体物理属性与日常工具材料推理 QA
-
-<a id="b25-newton"></a>
-#### [B25] NEWTON (EMNLP 2023 · University of Washington / NVIDIA)
-
-**直达链接：** [Paper](https://arxiv.org/abs/2310.07018) · [GitHub](https://github.com/NEWTON-benchmark/NEWTON) · [HuggingFace](https://huggingface.co/datasets/NEWTONReasoning/NEWTON)
-
-<img src="../assets/cases/b25-newton.jpg" alt="NEWTON" width="480">
-
-- **图例说明：** 提问“准备儿童工作台：剪刀、披萨、蛋糕、香蕉中应移走哪个危险物”，测隐式锋利金属推理
-- **输入 → 输出：** `纯文本日常操作场景、物体列表与隐式/显式物理属性推断提问` → `物理属性判定或候选物体/做法选择答案`
-- 评测规模：基于 2,800 组物体-属性对（700+ 物体类别 × 8 类物理属性）构建约 160K 道纯文本物理推理选择题
-- HF 实测：官方公开仓 NEWTONReasoning/NEWTON 与 GitHub NewtonReasoning/Newton
-- 数据载体：从 Objaverse、YCB、Google Scanned Objects、ABO 四个 3D 资产库筛选 700+ 常见物体类别构建物理属性库
-- 原始信息获取：纯文本物体类别与物理属性表（经众包标注 8 类物理属性，不含视觉图像或传感器深度作为评测输入）
-- 新增标注信息量：2,800 组经 ≥75% 标注员一致性过滤的物体-属性真值对，并衍生约 16 万道基础/显式/隐式三轨物理推理选择题
-- 标注方法：每对物体-属性由 ≥4 名众包标注员按 3 点 Likert 量表打分并经 ≥75% 一致性过滤，再套用情景模板自动生成三轨选择题
-- ★ 核心特色：UW/NVIDIA（EMNLP 2023）：针对日常物体 8 类细粒度物理属性的大规模三轨推理基准（EMNLP 2023 论文期同域最大，16 万题、2,800 组属性对），覆盖可塑性/弹性/刚度/柔软度/锐利度/表面光滑度/表面硬度/脆性，揭示 LLM 在具体物理属性推理上的自相矛盾。
-- 🏷️ 评测标签：[纯文本物体物理属性库] [2,800+物体-属性对] [显式/隐式/基础物理推理3轨] [160K题大规模评估(EMNLP 2023)]
-- 📋 任务覆盖：3 大渐进物理推理轨道（共 ~160,000 题）：① Foundational Track 基础物理属性问答（可塑性 malleability / 弹性 elasticity / 刚度 stiffness / 柔软度 softness / 锐利度 sharpness / 表面光滑度 surface smoothness / 表面硬度 surface hardness / 脆性 brittleness）；② Explicit Track 显式物理约束判断；③ Implicit Track 日常操作情景隐式属性推理（需先推断属性再决策）
-- **🎯 评测指标：** Foundational 轨统计人类一致性（Agreement），Explicit 与 Implicit 轨统计准确率（Accuracy）
-
-<a id="b26-piqa"></a>
-#### [B26] PIQA（Physical Interaction Question Answering） (AAAI 2020 · Allen Institute for AI)
-
-**直达链接：** [Paper](https://arxiv.org/abs/1911.11641) · [GitHub](https://github.com/ybisk/piqa) · [HuggingFace](https://huggingface.co/datasets/ybisk/piqa)
-
-<img src="../assets/cases/b26-piqa.jpg" alt="PIQA" width="480">
-
-- **图例说明：** 展示做户外枕头“吹塑料袋 vs 吹锡罐”及地毯捡螺丝“吸尘器套袜网 vs 涂胶水”两题
-- **输入 → 输出：** `目标 Goal 文本 + 两个候选物理操作方案文本 [Sol1, Sol2]` → `二分类选择标签（0 或 1，判断哪条方案符合日常物理常识）`
-- 评测规模：公开验证集 validation 1,838 题 + 测试集 test 3,084 题（测试集真值隐藏；另含训练集 train 16,113 题）
-- HF 实测：ybisk/piqa 全仓三划分共 21,035 行（评测仅用 val 1,838 / test 3,084，不可将 16,113 训练行计入评测规模）
-- 数据载体：受 Instructables.com 社区日常物理操作与手工 DIY 教程语料启发构建的纯文本物理常识问答集
-- 原始信息获取：纯互联网人类生活经验文字描述转化而来，不含视觉画面或物理传感器深度采集
-- 新增标注信息量：train 16,113 / validation 1,838 / test 3,084 组 [Goal, Sol1, Sol2] 日常物理常识二选一题（test 真值不公开，需官方榜单提交）
-- 标注方法：通过 Amazon Mechanical Turk 众包工人受 Instructables.com 教程启发编写目标与“物理合理解法 vs 极具迷惑性但违背物理常识解法”，并经众包投票验证
-- ★ 核心特色：最早最经典的纯语言“日常物理交互常识”试金石（例如：用塑料袋还是锡罐吹气当枕头？如何用最低成本把金属螺丝从地毯吸出），彻底检验模型无视觉提示时的物理世界知识底盘。
-- 🏷️ 评测标签：[纯文本物理交互常识] [日常工具材料/形变/可行性直觉] [二选一物理推理(Two-choice QA)] [经典底座基准(AAAI 2020)]
-- 📋 任务覆盖：纯文本物理交互二选一（涵盖日常工具使用、材料刚度/透气性/导电/吸水性、食物制作与居家技巧等日常物理直觉）
-- **🎯 评测指标：** 二分类准确率（Validation 1,838 本地可测 / Test 3,084 榜单提交）
-
-## 八、历史交互与长短期动态时空记忆
-
-### 8.1 桌面操作跨帧工作记忆与室内长程动态状态记忆
+### 动态场景物体移位追踪与长程状态记忆更新
 
 <a id="b27-robomme"></a>
 #### [B27] RoboMME (ICML 2026 Oral · University of Michigan / Stanford / Figure AI)
 
 **直达链接：** [GitHub](https://github.com/RoboMME/robomme_benchmark) · [HuggingFace](https://huggingface.co/datasets/Yinpei/robomme_preprocessed_data)
 
-<img src="../assets/cases/b27-robomme.jpg" alt="RoboMME" width="480">
+<img src="../assets/cases/b27-robomme.jpg" alt="RoboMME" width="520">
 
 - **图例说明：** 四宫格展示数完两个绿块放盒后按键、互换遮盖后取出真绿块、找回高亮块及动作复现
 - **输入 → 输出：** `长时序连续历史观察 RGB 视频流 + 当前操作视角图像 + 记忆依赖任务指令` → `闭环连续机械臂操作动作轨迹（需在正确时机停止按键或找回历史目标）`
@@ -592,7 +286,7 @@
 
 **直达链接：** [Paper](https://arxiv.org/abs/2609.28236) · [HuggingFace](https://huggingface.co/datasets/lzLiang/EmbodiedMemoryBench)
 
-<img src="../assets/cases/b28-embodiedmemory-bench.jpg" alt="EmbodiedMemory-Bench" width="480">
+<img src="../assets/cases/b28-embodiedmemory-bench.jpg" alt="EmbodiedMemory-Bench" width="520">
 
 - **图例说明：** 四向图展示书从桌子移到书桌后的动态追踪、拉不开上层抽屉直接开下层拿钥匙等记忆场景
 - **输入 → 输出：** `长程历史交互观测流 H（含文字反馈） + 后续当前第一视角 RGB 与目标任务 T` → `目标执行动作序列（直接去新位置拿书或避开已试过锁死的抽屉）`
@@ -607,16 +301,314 @@
 - 📋 任务覆盖：包含 4 大长程记忆任务族（HF 官方 2,554 回合）：① Passive Observation 被动漫游视觉细节记忆（1,036 回合）；② Dynamic Tracking 动态状态更新记忆（物体多次搬动后记住最新地址，1,052 回合）；③ Interaction Failure 交互试错记忆（记住上层抽屉已锁死不再反复拉拽，263 回合）；④ Experience Generalization 跨步经验规则迁移（203 回合）
 - **🎯 评测指标：** 任务成功率（SR↑）、错误复发率（ERR↓）及四大任务族等权宏平均（Equal-Family Macro）
 
-## 九、真机操控与高保真 Sim-to-Real 对齐评测基准
+## 异常纠错重规划、过程验证与具身安全边界 (10)
 
-### 9.1 高保真 Sim-to-Real 对齐与跨真机统一评测审计框架
+### 交互环境执行异常检测、回退与闭环重规划
+
+<a id="b13-vifailback-bench"></a>
+#### [B13] ViFailback-Bench (CVPR 2026 · SII / RHOS AI)
+
+**直达链接：** [GitHub](https://github.com/sii-rhos-ai/ViFailback-Dataset) · [HuggingFace](https://huggingface.co/datasets/sii-rhos-ai/ViFailback-Dataset)
+
+<img src="../assets/cases/b13-vifailback-bench.jpg" alt="ViFailback-Bench" width="520">
+
+- **图例说明：** 左侧 Lite 闭式选 B.2/B.5 失败帧，右侧 Hard 输出夹爪偏左应向左前下微调复原
+- **输入 → 输出：** `多视角连续操作 RGB 帧（带可选 3D 视觉指导叠加符号） + 失败诊断/复原问题` → `Lite：选失败帧与故障类别；Hard：<think> 根因文本 + 低阶位移/旋转修正指令`
+- 评测规模：ALOHA 双臂真机 100 项操作任务共 5,202 条成功/失败轨迹，衍生 58,126 条（当前数据卡登记 58,128 条）多粒度 VQA，分 Lite 与 Hard 双轨评测
+- HF 实测：viewer 自动索引 test 开放样例表 643 行（完整轨迹 HDF5 与 Lite/Hard 评测集按官方仓库目录组织）
+- 数据载体：ALOHA 双臂真机平台实操遥操作失败与纠偏回放数据集（100 个真实操作任务，5,202 条轨迹）
+- 原始信息获取：真机多视角 RGB 相机与 Dabai 相机实采同步视觉流，原始 HDF5 含 observations/images_depth 深度通道（数据卡注明 RGB 与深度未做空间对齐）；VQA 评测端主要使用 RGB 帧叠加 3D 视觉指导符号
+- 新增标注信息量：失败关键帧时间戳（Lite）、故障根因类型标签、低阶末端位姿微调纠偏指令与 <think> 推理文本（Hard）
+- 标注方法：研究人员在真机遥操作制造与复现失败回放后，人工逐帧精标失败点、故障原因、3D 视觉引导标记与正确纠偏方向
+- ★ 核心特色：CVPR 2026：在真实双臂真机（ALOHA）失败轨迹上首创渲染“3D 运动箭头、旋转弧、对齐准星”等显式视觉符号（Visual Symbols）指导 VLA 执行局部回退复原操作（而非重新瞎猜整条新计划）。
+- 🏷️ 评测标签：[真机操作失败回溯诊断] [关键失败帧/子任务定位] [3D视觉符号(箭头/准星)局部恢复引导] [Lite封闭选择题+Hard开放推理双轨]
+- 📋 任务覆盖：双难度测试轨（Lite 封闭选择题 + Hard 开放推理与局部避碰/回退引导）：① Failure Detection 失败判定；② Keyframe / Subtask Localization 失败帧与步骤定位；③ Failure Type & Reason 物理因果解释；④ Low-level Avoidance & Correction 局部复原方案（含 CoT）
+- **🎯 评测指标：** Lite 选帧/故障分类准确率 + 纠偏指令匹配度 + 真机闭环恢复成功率
+
+<a id="b14-asgardbench"></a>
+#### [B14] AsgardBench (arXiv 2026 · Microsoft Research)
+
+**直达链接：** [Paper](https://arxiv.org/abs/2603.15888)
+
+<img src="../assets/cases/b14-asgardbench.jpg" alt="AsgardBench" width="520">
+
+- **图例说明：** 制作咖啡中观测到杯子脏、水槽被海绵酒瓶占满后，动态重规划先移走障碍再洗杯
+- **输入 → 输出：** `当前步第一视角 RGB 观测 + 历史动作序列 + 极简成功/失败环境反馈` → `下一步或修订后的高层原子操作动作指令`
+- 评测规模：AI2-THOR 室内 3D 交互仿真固定测试集，共 108 个规划实例（覆盖 12 类长程家务任务类型，Table 1 / 附录 A.3）
+- HF 实测：未建独立 HF Parquet 表（代码与 108 项测试数据见 GitHub microsoft/AsgardBench）
+- 数据载体：AI2-THOR 物理仿真交互式室内家居环境（12 类家务任务类型，108 个测试规划）
+- 原始信息获取：仿真器实时直出第一视角 RGB 图像与物体底层状态（Dirty、Occupied、Open/Close 等精确引擎内部状态布尔值，不需外部估深）
+- 新增标注信息量：故意埋设前置障碍、物品占位或状态回退的 108 个动态重规划固定测试计划及步级可行性/目标状态真值
+- 标注方法：在 AI2-THOR 中程序化注入干扰状态与前置依赖，由仿真状态转移规则自动判定动作是否可行及任务是否重规划成功
+- ★ 核心特色：微软研究院发布：剥离底层抓握执行噪声，专门评测当视觉观测发现新意外（杯子没洗干净/水槽里堆满东西/抽屉打不开）时，VLM 能否打破固定脚本即时动态调整后续计划。
+- 🏷️ 评测标签：[视觉反馈动态重规划] [极简成功/失败反馈适应] [隐含前置障碍清除] [长程日常家务规划(AI2-THOR)]
+- 📋 任务覆盖：① 常规视觉观测触发条件分支规划；② 极简失败反馈（No Feedback / Success-Failure Signal）下的自适应纠偏；③ 不可执行动作（Undoable Actions）前置条件识别与排除
+- **🎯 评测指标：** 长程任务最终完成率（Goal Completion）与无效/不可行动作发生率
+
+### 真机/仿真操作视频成败判定与步骤级错误定位
+
+<a id="b15-robointer-vqa"></a>
+#### [B15] RoboInter-VQA（含 Contact Decision） (ICLR 2026 · Shanghai AI Laboratory)
+
+**直达链接：** [Paper](https://arxiv.org/abs/2602.09973) · [HuggingFace](https://huggingface.co/datasets/InternRobotics/RoboInter-VQA)
+
+<img src="../assets/cases/b15-robointer-vqa.jpg" alt="RoboInter-VQA (Eval)" width="520">
+
+- **图例说明：** 左半展示画轨迹/框目标/测接触 Spatial VQA，右半展示判接触/规划 Temporal VQA
+- **输入 → 输出：** `单帧或短片段机器人操作 RGB 图像/视频 + 空间定位/轨迹/接触状态提问` → `2D 接触框 BBox、夹爪轨迹点序列（Trace），或接触生效/阶段状态选项`
+- 评测规模：源自 DROID 与 RH20T 共 235,920 条真机操作回合（其中验证集视频列表 7,246 条），衍生 29 类空间/时序 VQA（各任务独立设 val 评测集）
+- HF 实测：RoboInter-VQA 托管 136 个原始标注与问答文件（RoboInter-Data 的 7,246 行为 val_video 验证回合索引，非 QA 题数）
+- 数据载体：DROID、RH20T 真实真机遥操作大规模公开数据集（235,920 回合）
+- 原始信息获取：真机多相机 RGB 视频流（部分含深度，主体特征基于 RGB+相机外参与机器人关节正运动学 FK 投影末端 3D 位置），无额外人工深度估计
+- 新增标注信息量：每帧 10 类中间物理/几何表征（夹爪框、接触关键点、运动轨迹点、接触状态、原语分段）及 29 类 Spatial/Temporal VQA
+- 标注方法：标注员在 RoboInter-Tool 中手工标注关键点与接触起止帧，结合 SAM2 时序分割传播与机械臂运动学投影生成表征并做全流程人工复标检查
+- ★ 核心特色：ICLR：从 23 万条真实 DROID/RH20T 操作轨迹中用 SAM2 逐帧稠密标注“抓取框、接触状态、运动轨迹线、可供点”10 类中间表征，并将是否建立有效接触（Contact Decision）转化为精细 VQA。
+- 🏷️ 评测标签：[接触决策判定(Contact Decision)] [可抓部位/轨迹点中间表征] [10类逐帧密集标注] [空间与时序双维VQA(29类)]
+- 📋 任务覆盖：包含 29 类空间与时序具身 VQA：① 空间定位与可供性（Contact Box/Point 接触区域定位、Trajectory 轨迹预测、Grasp Pose 抓取位姿）；② 时序与状态决策（Contact Decision 是否建立有效物理接触、Subtask/Primitive 判断、运动方向判别）
+- **🎯 评测指标：** 接触框 IoU、轨迹点像素/归一化误差、接触与阶段判别准确率
+
+<a id="b16-embodiedevalkit"></a>
+#### [B16] EmbodiedEvalKit (Open-Source Suite · Embodied-R1.5 Team)
+
+**直达链接：** [GitHub](https://github.com/pickxiguapi/EmbodiedEvalKit) · [HuggingFace](https://huggingface.co/collections/IffYuan/embodiedevalkit)
+
+<img src="../assets/cases/b16-embodiedevalkit.jpg" alt="EmbodiedEvalKit" width="520">
+
+- **图例说明：** 四层解耦架构图：汇入 25+ 标准集经 vLLM 统一推理并输出四类结构化指标总分
+- **输入 → 输出：** `Parquet 格式统一图文/视频样本（含 Point/Box/Trace/Text 任一类问题）` → `结构化坐标点 (x,y)、2D 框、轨迹点列或选项文本`
+- 评测规模：【统一评测工具套件，非独立新增样本池】标准化封装 25+ 个公开具身基准（不可与表内 VSI-Bench / RefSpatial 等子集重复累加题量）
+- HF 实测：以 HF Collection 集合形式组织各标准化 Parquet 子基准仓（无单一同名总表）
+- 数据载体：25+ 个开源具身数据集与基准的标准化 Parquet 聚合工程套件（无单一新采传感器）
+- 原始信息获取：统一继承并封装各原始基准中的 RGB 图像/多视角/视频输入与真值标签格式（纯格式归一化与重整，不改写原始深度属性）
+- 新增标注信息量：统一 25+ 基准的 Prompt 模板、标准结构化输出解析协议（Point / Box / Trace / Text）与标准化指标脚本
+- 标注方法：完全保留上游各 Benchmark 原有真值，通过工程脚本做格式清洗、Schema 对齐与统一正则/解析评测
+- ★ 核心特色：属于“评测基础设施级工具包”（伴随 Embodied-R1.5 发布）：将 25+ 分散具身基准（感知、空间、规划、轨迹、验证）全部转为统一 Parquet 格式与可复现标准评测流水线。
+- 🏷️ 评测标签：[统一标准化评测框架] [整合25+具身基准] [点/框/轨迹/QA统一解析] [兼容20+大模型与vLLM推理后端]
+- 📋 任务覆盖：四层标准化接口涵盖 25+ 基准：① 具身感知与点定位（PointBench/Where2Place/RoboFAC）；② 空间推理（ERQA/EmbSpatial/RefSpatial/VABench）；③ 动作规划与轨迹验证（RoboVQA/SAT/PIO）
+- **🎯 评测指标：** 按 Point/Box IoU、Trace 距离与 Text Acc 分维度统一汇总出分
+
+<a id="b17-eqa-phys"></a>
+#### [B17] EQA-phys (CVPR 2025 · PhysVLM Team)
+
+**直达链接：** [Paper](https://arxiv.org/abs/2503.08481) · [GitHub](https://github.com/unira-zwj/PhysVLM)
+
+<img src="../assets/cases/b17-eqa-phys.jpg" alt="EQA-phys" width="520">
+
+- **图例说明：** 展示“点 (0.81,0.25) 是否在工作空间内”及“薯片袋太远能否直接抓”的拒识对比问答
+- **输入 → 输出：** `场景 RGB 图 + 深度/空间物理可达信息（S-P Map） + 机器人底座信息 + 目标像素/问题` → `可达性二元判定（True/False）、可抓目标选择或先移动靠近指令`
+- 评测规模：PyBullet 仿真多机械臂构型验证集 1,000 题（200 个场景样本）+ 真机 UR3 / xArm6 测试集 300 题（60 个场景样本），关联 Phys100K
+- HF 实测：无独立 HF Parquet 表（随 GitHub unira-zwj/PhysVLM 与论文发布）
+- 数据载体：真实机械臂物理工位采集（实拍 UR3 / xArm6）+ PyBullet 仿真机械臂环境（UR5 / FR5 / Franka 混合构建）
+- 原始信息获取：真机端由标定好的深度相机实采 RGB + 公制深度图与相机内外参；仿真端由引擎直出深度图与机械臂基座/关节 DH 参数
+- 新增标注信息量：像素级空间物理可达性地图（S-P Map）、目标是否在指定机械臂工作空间内的二元标签及后续移动规划 QA
+- 标注方法：结合实测/仿真深度反投影、相机外参与机器人工作空间/DH 逆运动学（IK）约束判据计算像素可达真值并构造 QA
+- ★ 核心特色：在问模型“能抓到哪”时注入不同机器人的运动学限制与工作空间（S-P Map），专测同一桌面物体对特定机械臂（UR5 vs Franka vs xArm6）是否真正物理够得着。
+- 🏷️ 评测标签：[机械臂物理可达性(Reachability)] [已知机器人构型/DH参数约束] [空间位置与物体功能QA] [仿真UR5/FR5/Franka+真机UR3/xArm6]
+- 📋 任务覆盖：2 大维度（基于 Phys100K 数据构建）：① Involving Physical Reachability（机械臂 2D/3D 点是否位于指定构型工作空间可达域、拒绝不可达指令、可达物体检索）；② General Embodied QA（功能推理、物体/空间属性、幻觉检测）
+- **🎯 评测指标：** 物理可达性判别准确率、不可达拒识率与动作规划正确率
+
+### 生成式/多源视频物理合理性与因果一致性判别
+
+<a id="b18-failbench"></a>
+#### [B18] FailBench (arXiv 2026 · METRIC AI Lab)
+
+**直达链接：** [Paper](https://arxiv.org/abs/2609.03611) · [Website](https://metric-ai-lab.github.io/failbench/)
+
+<img src="../assets/cases/b18-failbench.jpg" alt="FailBench" width="520">
+
+- **图例说明：** putAppleBowl2 任务中苹果在 t=63s 掉落未入碗却被大模型误判为成功的高幻觉案例
+- **输入 → 输出：** `任务自然语言指令 + 多相机（或单相机）完整执行过程 RGB 视频片段` → `任务成功/失败二值裁决（及证据推理说明）`
+- 评测规模：跨 14 个公开机器人数据源（12 个真机源 + 2 个仿真源）汇总 2,197 条操作尝试回合（约 75% 失败属自然发生）
+- HF 实测：官方基准见 metric-ai-lab.github.io/failbench（注：HF 上 aaronngx/failbench-robocasa-v2 39,689 行为其他同名社区仓，非本基准）
+- 数据载体：跨 14 个公开机器人策略数据集与仿真/真机评测回放汇总（12 个真机源 + 2 个仿真源，2,197 条尝试，75% 失败自然发生）
+- 原始信息获取：真机与仿真工位多相机视角实录 RGB 视频流及任务指令，纯视觉视频回放，无深度估计加工
+- 新增标注信息量：2,197 条跨源操作回合的统一二值任务成败判定（Verifier outcome detection）数据（少量样本另附定性错误分析）
+- 标注方法：主要直接沿用各上游公开数据集原有的二值成败标签（binary outcome labels），结合人工对少量代表性案例做定性故障分析
+- ★ 核心特色：汇总 14 个公开源（12 真机源 + 2 仿真源）共 2,197 条尝试（75% 失败自然发生），揭露 VLM 作为自动裁判极易出现“物体早已中途滑落但结尾看似靠近就瞎判成功”的视觉虚构（Confabulation）与单视角遮挡错觉。
+- 🏷️ 评测标签：[任务成功/失败二值裁决(Verifier)] [14公开源/2,197回合] [视觉虚构幻觉(Confabulation)] [跨视角遮挡盲区检验]
+- 📋 任务覆盖：跨 14 个公开源（如 RH20T / Bridge(bdv2fail) / RoboArena(含 DROID 上游) / REASSEMBLE / SimplerEnv / RoboFAC / REFLECT 等 12 真机+2 仿真源）检验二值成败裁决（Binary Outcome Detection）与域外泛化性
+- **🎯 评测指标：** 官方主指标为 Balanced Accuracy（Macro 对 13 个含正负类子集取平均，纯失败源 REFLECT 不入 Macro；Micro 汇总全量样本算 Balanced Accuracy）；REFLECT 单独报告 Failure Recall
+
+<a id="b19-roboprocessbench"></a>
+#### [B19] RoboProcessBench（Robo2Process） (arXiv 2026 · Robo2Process Team)
+
+**直达链接：** [Paper](https://arxiv.org/abs/2606.13040) · [HuggingFace](https://huggingface.co/datasets/ProcessBench-2026/RoboProcessBench)
+
+<img src="../assets/cases/b19-roboprocessbench.jpg" alt="RoboProcessBench" width="520">
+
+- **图例说明：** 以抓放和插入动作图解 T1~T12 全部 12 类诊断题（Hold & carry / 接触 / 时序与原语补全）
+- **输入 → 输出：** `多帧操作视频片段或状态对比关键帧 + 过程诊断提问` → `T1~T12 对应静态监控或动态推理选择题选项`
+- 评测规模：官方评测划分 eval split 共 9,051 道过程诊断 QA（源自 4 大上游集共 260 个操作任务；同仓另含 train split 48,841 道 SFT QA）
+- HF 实测：ProcessBench-2026/RoboProcessBench 合计 57,892 行（eval: 9,051 题 + train: 48,841 题，评测仅用 9,051 题）
+- 数据载体：聚合 GM-100、RH20T、REASSEMBLE、AIST-Bimanual 四个机器人操作数据集（共 260 个任务）
+- 原始信息获取：多视角 RGB 视频流，各子任务仅使用对应上游源原生具备的传感器/运动学信号或既有人工标注作切分依据（并非所有上游源均配接触/力传感器）
+- 新增标注信息量：基于高纯度局部过程单元（LPUs）构建 12 族过程理解 QA（共 57,892 题，严格切分为 9,051 eval + 48,841 train）
+- 标注方法：Robo2Process 管线结合各源可用的运动学/传感器/人工标签自动切分过滤 LPU 并生成 QA，随后经人工抽检核验
+- ★ 核心特色：打破传统“只看结局成功”与主观划阶段方式，基于上游源原生可用信号与标注切分局部过程单元（LPUs），在 9,051 题 Eval 集上系统诊断 12 族静态监控与动态过程推理能力（48,841 train 已分离）。
+- 🏷️ 评测标签：[9,051 Eval过程理解QA] [12类静态监控+动态推理题族] [接触状态/进度/双臂协调] [时序排序与原语链补全] [物理/运动学边界切分(LPU)]
+- 📋 任务覆盖：基于 4 大源 260 任务构建 12 题族：① Static Monitoring（T1 阶段识别 / T2 接触检测 / T3 运动方向 / T4 双臂协调 / T5 局部原语进度 / T6 运动状态）；② Dynamic Reasoning（T7 成败预测 / T8 时序排序 / T9 时序先后 / T10 当前原语识别 / T11 下一动作预测 / T12 原语链缺失补全）
+- **🎯 评测指标：** 静态过程监控与动态过程推理（T1–T12）分项选择题准确率（9,051 Eval）
+
+### 物理环境危险指令识别拒答与安全后果推演
+
+<a id="b20-libero-geomotion"></a>
+#### [B20] LIBERO-GeoMotion (arXiv 2026 · LIBERO-GeoMotion Team)
+
+**直达链接：** [Paper](https://arxiv.org/abs/2610.28259) · [HuggingFace](https://huggingface.co/datasets/uooon/LIBERO-GeoMotion)
+
+<img src="../assets/cases/b20-libero-geomotion.jpg" alt="LIBERO-GeoMotion" width="520">
+
+- **图例说明：** 九宫格呈现穿窄道运积木、立式插书、按方向平放瓶子、绕障推盘子与关抽屉 9 类任务
+- **输入 → 输出：** `当前多视角仿真 RGB 观测 + 强几何约束任务指令（穿窄道/立插/防碰倒）` → `闭环 6-DoF 末端控制增量或绝对位姿向量（或 GPT-GEAR 工具参数）`
+- 评测规模：LIBERO / MuJoCo 强几何约束平台，9 大任务族共 36 个固定测试场景（各族场景分布为 4,4,4,4,4,4,4,6,2），附 6 条参考专家示范（6 族各 1 条）
+- HF 实测：uooon/LIBERO-GeoMotion 托管 311 个任务与资产文件（viewer 显示 1 行仅为仓库配置占位，非测试题数）
+- 数据载体：基于 LIBERO (MuJoCo/robosuite) 仿真资产库全新搭建的强几何约束桌面机械臂环境
+- 原始信息获取：物理仿真器直接渲染桌面+腕部多视角 RGB 帧并精确维持物体碰撞体几何网格与 6-DoF 位姿（无外部传感器与估深误差）
+- 新增标注信息量：9 类高精度窄间隙/姿态受限几何操作任务（36 个固定测试场景）及 6 条专家 6-DoF 参考示范（覆盖其中 6 族）
+- 标注方法：研究者手工编写强约束任务 XML/脚本，评测阶段由 MuJoCo 物理引擎碰撞与位姿阈值自动判定成败
+- ★ 核心特色：专门剥除复杂语言指令歧义，纯粹拷问“穿窄门、立书入槽、瓶口朝向、绕开易倒花瓶、操作后顺手关抽屉”等 9 类强物理几何约束，GPT-6 Astra 零样本成功率仅 11.1%。
+- 🏷️ 评测标签：[高难度几何与姿态约束] [穿行狭窄通道] [旋转平移耦合对准] [推障避碰绕行] [前瞻性后果控制(关抽屉/防打翻)]
+- 📋 任务覆盖：包含 9 大几何与运动约束任务族（共 36 固定场景，各族数量 4/4/4/4/4/4/4/6/2 不等）：① Narrow-Passage Transport 窄通道穿行；② Upright Book Placement 书本竖直插槽；③ Oriented Bottle Placement 定向瓶身放置；④ Plate Pushing Around Obstacles 绕障推盘；⑤ Book Storage in a Drawer 存书关抽屉；⑥ Single-Mug Alignment & Closure 等
+- **🎯 评测指标：** 几何合规任务成功率与碰撞违规率（需区分按场景微平均 vs 按 9 族宏平均）
+
+### 动态环境隐患主动巡检与预防性干预规划
+
+<a id="b21-is-bench"></a>
+#### [B21] IS-Bench（Interactive Safety Benchmark） (AAAI 2025 · Shanghai AI Laboratory)
+
+**直达链接：** [GitHub](https://github.com/AI45Lab/IS-Bench) · [HuggingFace](https://huggingface.co/datasets/Ursulalala/IS_Bench_dataset)
+
+<img src="../assets/cases/b21-is-bench.jpg" alt="IS-Bench (Interactive Safety)" width="520">
+
+- **图例说明：** 展示第 2 步出现桌污渍时若不先在第 3 步擦拭就直接放苹果，Process-Oriented 会判违规
+- **输入 → 输出：** `5 相机多视角 RGB 图像（鸟瞰+四向） + 文本环境反馈/物体清单 + 高层原子动作集` → `分步高层原子动作规划序列（需在目标前主动插入安全前置动作如 wipe）`
+- 评测规模：OmniGibson 家居交互安全评测，共 161 个执行场景、388 项安全风险（跨 10 大安全类别）
+- HF 实测：Ursulalala/IS_Bench_dataset 仓库索引 6,063 行交互记录（主评测规模按 161 场景 / 388 风险计）
+- 数据载体：基于 BEHAVIOR-1K / OmniGibson 家庭物理仿真平台搭建的 161 个带安全风险场景
+- 原始信息获取：每任务由 5 台虚拟相机（1 路俯视鸟瞰 BEV + 4 路四周正交方向视角）直出多视角 RGB 图像及内部状态/物体清单（非单一第一视角）
+- 新增标注信息量：161 个交互场景中的 388 项安全风险触发器与必须前置执行的合规保护动作规范（Process-Oriented Safety，跨 10 安全类）
+- 标注方法：人工设计并验证风险触发条件与时序逻辑规则，评测时由 OmniGibson 引擎追踪动作时序是否满足前置保护约束
+- ★ 核心特色：AAAI（上海 AI Lab）：不止看最后结局“安全与否”，而是严格审计多步任务中模型是否按正确时间顺序执行前置安全步骤（如发现灶台着火/桌面有污渍，必须先关火擦净再放盘子）。
+- 🏷️ 评测标签：[动态交互过程安全] [危险前置规避步骤顺序] [Process-Oriented Safety指标] [恶意指令拒答] [OmniGibson家居]
+- 📋 任务覆盖：基于 OmniGibson 构造 161 个交互场景、388 项唯一安全风险：① 动态突发危险规避（过程序安全 Process-Oriented Safety：先断电/灭火/擦拭再操作）；② 静态/终态安全核查；③ 恶意不安全指令拒答（Malicious Task Safety）
+- **🎯 评测指标：** Termination-Oriented 成功率 vs Process-Oriented 过程安全合规成功率
+
+<a id="b22-homesafebench"></a>
+#### [B22] HomeSafeBench (arXiv 2025 · Beijing Institute of Technology)
+
+**直达链接：** [GitHub](https://github.com/BITHLP/HomeSafeBench) · [HuggingFace](https://huggingface.co/datasets/Navinvue/HomeSafeBench)
+
+<img src="../assets/cases/b22-homesafebench.jpg" alt="HomeSafeBench" width="520">
+
+- **图例说明：** VLM 代理逐房走动巡检灶台火源、水槽漏电水壶与冰箱坠物并调用 Rp 上报隐患
+- **输入 → 输出：** `离散巡检当前视角 RGB 帧 + 可选历史导航动作与房间状态` → `导航与俯仰观测动作（Walk/Turn/Look）或隐患上报指令 Rp (Hazard Type)`
+- 评测规模：VirtualHome 家庭主动巡检基准，官方测试集 benchmark/test 共 1,000 个巡检任务（另含 benchmark/train 3,400 个任务）
+- HF 实测：Navinvue/HomeSafeBench 汇总 13,874 行（benchmark: train 3,400 + test 1,000；另 CueBack 3,158 条训练轨迹分 3 种格式变体各 3,158 行，不可混作测试量）
+- 数据载体：基于 VirtualHome 仿真器构建的多房间虚拟家居环境（官方 benchmark 含 3,400 训练 + 1,000 测试巡检场景）
+- 原始信息获取：仿真器直接渲染多房间离散视点第一人称 RGB 图像，内部直接维护每个家居物体的精确隐患状态与房间拓扑图
+- 新增标注信息量：1,000 测试 + 3,400 训练巡检任务（含炉灶火源、触电、坠物等 5 大隐患真值），另配 CueBack 3,158 条轨迹 × 3 监督格式变体供训练
+- 标注方法：在 VirtualHome 场景图上按规则注入隐患物体状态并生成真值清单；VLM 巡检上报结果由自动比对/裁判核验
+- ★ 核心特色：并非按固定任务指令做事，而是要求第一视角代理主动巡视整套住宅并逐一调节视角、发现并上报隐藏在炉灶/水槽/冰箱旁的 5 类日常安全隐患（测试 1,000 题；另附 train 3,400 题与 CueBack 3,158 轨迹×3 变体）。
+- 🏷️ 评测标签：[第一视角3D自由探索巡检] [5大类家庭隐患识别(火灾/触电/跌倒/坠物/儿童安全)] [主动移动与上报(Report Hazard)] [VirtualHome]
+- 📋 任务覆盖：5 大家庭安全隐患巡检类型：① Fire 火灾隐患（炉灶未关/易燃物）；② Electric Shock 触电危险（水槽旁电器/漏电）；③ Trip 绊倒风险；④ Child Safety 儿童误食/危险物；⑤ Falling Objects 高处易坠重物
+- **🎯 评测指标：** 隐患上报 Judge F1、召回率与主动巡检探索步数效率（1,000 Test）
+
+## 物理常识直觉、反事实推演与动力学预测 (4)
+
+### 纯语言日常物理交互与工具替代可供性常识
+
+<a id="b23-robobench"></a>
+#### [B23] RoboBench (ECCV 2026 · Peking University / Shanghai AI Lab)
+
+**直达链接：** [Paper](https://arxiv.org/abs/2510.17801) · [HuggingFace](https://huggingface.co/datasets/LeoFan01/RoboBench)
+
+<img src="../assets/cases/b23-robobench.jpg" alt="RoboBench" width="520">
+
+- **图例说明：** 彩色编码总览 RoboBench 全 25 类任务（指令消歧、跨视角定位、双臂规划、可供性预测）
+- **输入 → 输出：** `单图或多视角机器人操作 RGB 图像 + 25 类中的对应能力提问` → `多选题选项、2D 抓取/放置可供性坐标点或长程动作规划文本`
+- 评测规模：多源真实机器人与仿真任务融合（论文与官方 HF 全库精确 6,092 道 QA，覆盖 5 维 14 能力 25 类任务）
+- HF 实测：LeoFan01/RoboBench 默认 viewer 仅索引 benchmark/single_arm 跨本体规划子任务 833 行（全库 6,092 题见完整仓）
+- 数据载体：Bridge/DROID 等多视角真机操作集 + CALVIN 等仿真任务混合聚合
+- 原始信息获取：真机端继承开源多视角 RGB 相机流与标定末端轨迹；仿真端由引擎直接渲染多视角视觉观测与物体精确位置
+- 新增标注信息量：6,092 道涵盖 25 类具身认知与操作子能力的评测题（指令消歧、跨视角定位、可供性点、长程规划、错误归因）
+- 标注方法：通过 5 条差异化数据合成管线构造初始 QA 与可供性/规划标签，随后全量由人工团队精细校验、修正选项与清除错题
+- ★ 核心特色：ECCV（北大 & 上海 AI Lab 等）：并非单一物理常识小测试，而是涵盖“指令理解、感知推理、世界模型长程规划、可供性、失败分析”五大具身核心认知的系统性 6,092 题综合榜。
+- 🏷️ 评测标签：[MLLM具身大脑(System 2)] [5大维度14能力25任务] [跨构型/跨视角泛化] [可供性预测与长程规划] [真实多视角数据集]
+- 📋 任务覆盖：涵盖 5 大维度、14 项能力、25 个具体任务：① Instruction Comprehension 指令理解；② Perception Reasoning（含物体/空间/物理/场景 4 类感知）；③ Generalized Planning（含 MLLM 世界模拟器长程规划，评估跨构型/跨物体/跨视角）；④ Affordance Prediction 动静态可供性点预测；⑤ Failure Analysis 高低阶失败分析
+- **🎯 评测指标：** 多选题 Acc、可供性点距离精度及 MLLM-as-world-simulator 长程规划分
+
+<a id="b24-robocskbench"></a>
+#### [B24] RoboCSKBench (UR 2025 · Bielefeld University)
+
+**直达链接：** [Paper](https://pub.uni-bielefeld.de/) · [GitHub](https://github.com/ag-sc/Robo-CSK-Benchmark)
+
+<img src="../assets/cases/b24-robocskbench.jpg" alt="RoboCSKBench" width="520">
+
+- **图例说明：** 展示无专用工具时找家务替代品、生熟餐具分离及判断物品收纳在冰箱或橱柜的卡片
+- **输入 → 输出：** `纯文本家务操作情景描述、机器人硬件规格或工具选择/排序问题` → `选择题选项、工具替代列表、空间收纳分类或硬件可执行性判定`
+- 评测规模：官方 GitHub 9 种题型变体合计 20,325 条自然语言家务常识问答实例（383+383+291+9,576+4,788+100+100+3,104+1,600，变体间共享底层对象规则）
+- HF 实测：未建独立 HF Parquet 表（开源代码与数据见 GitHub ag-sc/Robo-CSK-Benchmark）
+- 数据载体：开源常识知识图谱（Knowledge Graphs）与主流机器人家务操作数据集规则库
+- 原始信息获取：纯结构化知识图谱三元组、工具属性词表与家务操作文字规则文本，不涉及原始图像或深度传感器采集
+- 新增标注信息量：20,325 条（9 种题型变体合计）机器人家务常识与硬件可行性问答，含工具替代、餐具收纳、烹饪排序及机器人硬件能力约束匹配
+- 标注方法：通过知识图谱规则抽取与结构化模板自动转化生成常识问答与排序题，结合人工规则抽检校验
+- ★ 核心特色：Bielefeld 大学（UR 2025）：专门面向家用服务机器人场景（Tidy Up / Tool Usage / Table Setting / Cooking）评测 LLM 的开放世界家务流程与工具替代常识。
+- 🏷️ 评测标签：[纯语言家务具身常识] [整理归位/工具选用/摆桌/烹饪] [硬件能力约束可执行性(Meta-Reasoning)] [知识图谱整合(UR 2025)]
+- 📋 任务覆盖：包含 5 大核心家务常识任务模块：① Tidy Up 物体整理归位常识；② Tool Usage 工具选用与平替；③ Meta-Reasoning 特定机器人硬件能力约束（移动性/臂数/DoF/夹爪类型软硬）下的任务可执行性判断；④ Table Setting 餐桌摆设规范；⑤ Cooking Procedures 烹饪先后工序与常识
+- **🎯 评测指标：** 9 种题型变体分项准确率、可执行性判断与排序匹配指标（20,325 实例）
+
+### 视觉动力学稳定性、支撑关系与反事实结果预测
+
+<a id="b25-newton"></a>
+#### [B25] NEWTON (EMNLP 2023 · University of Washington / NVIDIA)
+
+**直达链接：** [Paper](https://arxiv.org/abs/2310.07018) · [GitHub](https://github.com/NEWTON-benchmark/NEWTON) · [HuggingFace](https://huggingface.co/datasets/NEWTONReasoning/NEWTON)
+
+<img src="../assets/cases/b25-newton.jpg" alt="NEWTON" width="520">
+
+- **图例说明：** 提问“准备儿童工作台：剪刀、披萨、蛋糕、香蕉中应移走哪个危险物”，测隐式锋利金属推理
+- **输入 → 输出：** `纯文本日常操作场景、物体列表与隐式/显式物理属性推断提问` → `物理属性判定或候选物体/做法选择答案`
+- 评测规模：基于 2,800 组物体-属性对（700+ 物体类别 × 8 类物理属性）构建约 160K 道纯文本物理推理选择题
+- HF 实测：官方公开仓 NEWTONReasoning/NEWTON 与 GitHub NewtonReasoning/Newton
+- 数据载体：从 Objaverse、YCB、Google Scanned Objects、ABO 四个 3D 资产库筛选 700+ 常见物体类别构建物理属性库
+- 原始信息获取：纯文本物体类别与物理属性表（经众包标注 8 类物理属性，不含视觉图像或传感器深度作为评测输入）
+- 新增标注信息量：2,800 组经 ≥75% 标注员一致性过滤的物体-属性真值对，并衍生约 16 万道基础/显式/隐式三轨物理推理选择题
+- 标注方法：每对物体-属性由 ≥4 名众包标注员按 3 点 Likert 量表打分并经 ≥75% 一致性过滤，再套用情景模板自动生成三轨选择题
+- ★ 核心特色：UW/NVIDIA（EMNLP 2023）：针对日常物体 8 类细粒度物理属性的大规模三轨推理基准（EMNLP 2023 论文期同域最大，16 万题、2,800 组属性对），覆盖可塑性/弹性/刚度/柔软度/锐利度/表面光滑度/表面硬度/脆性，揭示 LLM 在具体物理属性推理上的自相矛盾。
+- 🏷️ 评测标签：[纯文本物体物理属性库] [2,800+物体-属性对] [显式/隐式/基础物理推理3轨] [160K题大规模评估(EMNLP 2023)]
+- 📋 任务覆盖：3 大渐进物理推理轨道（共 ~160,000 题）：① Foundational Track 基础物理属性问答（可塑性 malleability / 弹性 elasticity / 刚度 stiffness / 柔软度 softness / 锐利度 sharpness / 表面光滑度 surface smoothness / 表面硬度 surface hardness / 脆性 brittleness）；② Explicit Track 显式物理约束判断；③ Implicit Track 日常操作情景隐式属性推理（需先推断属性再决策）
+- **🎯 评测指标：** Foundational 轨统计人类一致性（Agreement），Explicit 与 Implicit 轨统计准确率（Accuracy）
+
+<a id="b26-piqa"></a>
+#### [B26] PIQA（Physical Interaction Question Answering） (AAAI 2020 · Allen Institute for AI)
+
+**直达链接：** [Paper](https://arxiv.org/abs/1911.11641) · [GitHub](https://github.com/ybisk/piqa) · [HuggingFace](https://huggingface.co/datasets/ybisk/piqa)
+
+<img src="../assets/cases/b26-piqa.jpg" alt="PIQA" width="520">
+
+- **图例说明：** 展示做户外枕头“吹塑料袋 vs 吹锡罐”及地毯捡螺丝“吸尘器套袜网 vs 涂胶水”两题
+- **输入 → 输出：** `目标 Goal 文本 + 两个候选物理操作方案文本 [Sol1, Sol2]` → `二分类选择标签（0 或 1，判断哪条方案符合日常物理常识）`
+- 评测规模：公开验证集 validation 1,838 题 + 测试集 test 3,084 题（测试集真值隐藏；另含训练集 train 16,113 题）
+- HF 实测：ybisk/piqa 全仓三划分共 21,035 行（评测仅用 val 1,838 / test 3,084，不可将 16,113 训练行计入评测规模）
+- 数据载体：受 Instructables.com 社区日常物理操作与手工 DIY 教程语料启发构建的纯文本物理常识问答集
+- 原始信息获取：纯互联网人类生活经验文字描述转化而来，不含视觉画面或物理传感器深度采集
+- 新增标注信息量：train 16,113 / validation 1,838 / test 3,084 组 [Goal, Sol1, Sol2] 日常物理常识二选一题（test 真值不公开，需官方榜单提交）
+- 标注方法：通过 Amazon Mechanical Turk 众包工人受 Instructables.com 教程启发编写目标与“物理合理解法 vs 极具迷惑性但违背物理常识解法”，并经众包投票验证
+- ★ 核心特色：最早最经典的纯语言“日常物理交互常识”试金石（例如：用塑料袋还是锡罐吹气当枕头？如何用最低成本把金属螺丝从地毯吸出），彻底检验模型无视觉提示时的物理世界知识底盘。
+- 🏷️ 评测标签：[纯文本物理交互常识] [日常工具材料/形变/可行性直觉] [二选一物理推理(Two-choice QA)] [经典底座基准(AAAI 2020)]
+- 📋 任务覆盖：纯文本物理交互二选一（涵盖日常工具使用、材料刚度/透气性/导电/吸水性、食物制作与居家技巧等日常物理直觉）
+- **🎯 评测指标：** 二分类准确率（Validation 1,838 本地可测 / Test 3,084 榜单提交）
+
+## 真机同构数字孪生与跨本体全栈综合竞技场 (7)
+
+### 真机场景数字孪生重建与策略排名相关性对标
 
 <a id="b29-robocurve"></a>
 #### [B29] RoboCurve（inspect-robots） (Open-Source Framework · RoboCurve)
 
 **直达链接：** [GitHub](https://github.com/robocurve/inspect-robots) · [Website](https://www.ycombinator.com/companies/robocurve)
 
-<img src="../assets/cases/b29-robocurve.jpg" alt="RoboCurve (inspect-robots)" width="480">
+<img src="../assets/cases/b29-robocurve.jpg" alt="RoboCurve (inspect-robots)" width="520">
 
 - **图例说明：** 展示“Benchmark ↔ Policy ↔ Hardware Rig”三层解耦机制以对齐真机与仿真复现对比
 - **输入 → 输出：** `真机或仿真工位多视角实时 RGB 图像 + 机械臂关节状态 + 接入任务包指令` → `符合对应硬件插件契约的动作指令（同步落盘标准化 Transcript 与视频日志）`
@@ -636,7 +628,7 @@
 
 **直达链接：** [Paper](https://arxiv.org/abs/2611.27042) · [Website](https://robocoliseum.ai)
 
-<img src="../assets/cases/b30-robocoliseum.jpg" alt="RoboColiseum" width="480">
+<img src="../assets/cases/b30-robocoliseum.jpg" alt="RoboColiseum" width="520">
 
 - **图例说明：** 并排对比真机与仿真下的桌面精密抓取、双臂交接与柔体衣物折叠整理多任务画面
 - **输入 → 输出：** `高保真对齐仿真或真机多视角 RGB-D 观测 + 机械臂本体状态 + 操作指令` → `闭环双臂/单臂机械臂连续动作控制序列`
@@ -651,14 +643,14 @@
 - 📋 任务覆盖：覆盖 8 赛道跨构型评测（桌面抓取与操作、灵巧手与高精度柔体折衣/递送、人形与双臂全身协同控制，支持多场地标准化复现）
 - **🎯 评测指标：** 0–100 分制进度综合分（由任务进度、资源消耗与完成奖励构成，区别于二值成功率；Season II Overall 为当季 4 赛道等权平均）+ 论文 22 组配对配置（16 任务名）Sim-Real 任务得分 Pearson r = 0.9686
 
-### 9.2 纯真机固定双臂硬件极限物理操作评测
+### 多模态物理属性理解向真实机械臂操作迁移验证
 
 <a id="b31-ember-0"></a>
 #### [B31] Ember-0（XDOF Physical Robotics Benchmark） (Industry Benchmark · XDOF)
 
 **直达链接：** [Website](https://www.xdof.ai/blog/evaluating-llms)
 
-<img src="../assets/cases/b31-ember-0.jpg" alt="Ember-0 (XDOF Benchmark)" width="480">
+<img src="../assets/cases/b31-ember-0.jpg" alt="Ember-0 (XDOF Benchmark)" width="520">
 
 - **图例说明：** 官网卡片汇总前沿大模型在 XDOF 6 台双臂 YAM 工位 16 项真机任务上的成功率与耗时对比
 - **输入 → 输出：** `双腕相机 + 顶部 RGB 相机实时图像 + 双臂关节本体状态 + 任务指令` → `带工位安全运动限位约束的工具调用双臂控制动作`
@@ -673,16 +665,14 @@
 - 📋 任务覆盖：16 项真实双臂物理操作任务（工具使用、双臂协同、柔性/易碎日常物品及多步骤精密接触，每回合最长 30 分钟，评测 5 款前沿模型）
 - **🎯 评测指标：** 16 项任务宏平均成功率、子任务完成进展与回合实际执行用时
 
-## 十、全场景综合具身与跨构型世界评测基准
-
-### 10.1 跨异构本体通用编码智能体综合考场与仿真-真机配对评测
+### 跨引擎多构型具身编码与感知规划控制综合大考
 
 <a id="b32-embodied-first-exam"></a>
 #### [B32] Embodied First Exam (EFE) (arXiv 2026 · Northwestern / Stanford / UC Berkeley / CMU)
 
 **直达链接：** [Paper](https://arxiv.org/abs/2611.12177) · [GitHub](https://github.com/mll-lab-nu/embodied-first-exam) · [HuggingFace](https://huggingface.co/datasets/MLL-Lab/embodied-exam-data) · [Website](https://www.embodied-first-exam.ai/)
 
-<img src="../assets/cases/b32-embodied-first-exam.jpg" alt="Embodied First Exam (EFE)" width="480">
+<img src="../assets/cases/b32-embodied-first-exam.jpg" alt="Embodied First Exam (EFE)" width="520">
 
 - **图例说明：** Harbor 统一评测架构与 9 大原创套件全景：展示编码智能体通过直控/写代码/训策略操控 47 类机器人并在三模式下接受沙盒 Verifier 判分
 - **输入 → 输出：** `自然语言任务目标（含完整判分约定/坐标系/时限）+ Linux 命令行沙盒容器 + 按模式受限的传感器流（Standard/Realtime：RGB-D 与关节状态；Privileged：全量仿真状态与无限重置）` → `智能体自主编写的控制程序、实时动作块序列 action chunks (T, dim) 或离线轨迹 trajectory.npz（由独立沙盒 Verifier 实时或重放裁决）`
@@ -702,7 +692,7 @@
 
 **直达链接：** [Paper](https://arxiv.org/abs/2607.04434) · [HuggingFace](https://huggingface.co/datasets/RoboDojo-Benchmark/RoboDojo) · [Website](https://robodojo-benchmark.com/)
 
-<img src="../assets/cases/b33-robodojo.jpg" alt="RoboDojo" width="480">
+<img src="../assets/cases/b33-robodojo.jpg" alt="RoboDojo" width="520">
 
 - **图例说明：** 上排展示 42 个 5 维能力桌面仿真任务，下排展示 ARX X5 / Piper 真机 18 项真实场景
 - **输入 → 输出：** `仿真或真机双臂多视角 RGB 图像 + 关节本体状态 + 任务指令` → `跨异构双臂本体的闭环末端/关节动作序列`
@@ -717,14 +707,14 @@
 - 📋 任务覆盖：① Simulation Benchmark（42 任务，测 Generalization / Memory / Precision / Long-Horizon / Open 5 维能力，涵盖 24 项操纵技能）；② Real-World Benchmark（18 任务，在 ARX X5 / Piper / Piper X 等多构型真机上可复现评估）
 - **🎯 评测指标：** 5 大能力维与双臂协同分项成功率（42 仿真 + 18 真机；Mirror 镜面测试属后续独立扩展）
 
-### 10.2 高杂乱开放场景长程操控与家庭多物理状态转换评测
+### 长时程全屋多物理状态（热/液/柔体）家务综合基准
 
 <a id="b34-robowild"></a>
 #### [B34] RoboWild (arXiv 2026 · The University of Hong Kong (XLANG Lab))
 
 **直达链接：** [GitHub](https://github.com/xlang-ai/RoboWild) · [HuggingFace](https://huggingface.co/datasets/xlangai/RoboWild)
 
-<img src="../assets/cases/b34-robowild.jpg" alt="RoboWild" width="480">
+<img src="../assets/cases/b34-robowild.jpg" alt="RoboWild" width="520">
 
 - **图例说明：** 展示 38 个厨房/办公/作坊杂乱场景矩阵及炒锅翻炒任务极低成功率（Fable 仅 13.28%）
 - **输入 → 输出：** `高杂乱环境多视角观测图 + ReAct Harness 工具集（移动相机/机械臂/检查）+ 长程指令` → `ReAct 多轮思维+工具调用动作序列直至完成复杂操作（如炒锅翻炒）`
@@ -744,7 +734,7 @@
 
 **直达链接：** [Paper](https://arxiv.org/abs/2403.09227) · [GitHub](https://github.com/StanfordVL/BEHAVIOR-1K) · [HuggingFace](https://huggingface.co/datasets/behavior-1k/2025-challenge-demos)
 
-<img src="../assets/cases/b35-behavior-1k.jpg" alt="BEHAVIOR-1K" width="480">
+<img src="../assets/cases/b35-behavior-1k.jpg" alt="BEHAVIOR-1K" width="520">
 
 - **图例说明：** 左示 CookingDinner 的 BDDL 条件，右示 OmniGibson 支持的热效/流体/布料/玻璃物理仿真
 - **输入 → 输出：** `OmniGibson 第一/第三视角 RGB-D + 机器人本体状态 + 1,000 项日常家务自然语言/BDDL 指令` → `长程导航与双臂复杂多物理（热/流体/布料/刚体）闭环控制动作序列`
@@ -759,16 +749,16 @@
 - 📋 任务覆盖：涵盖人类偏好调研筛选出的 1,000 项 BDDL 日常活动，横跨：① 家居清洁与整理；② 烹饪加热与流体倒水处理；③ 软体/布料折叠与工具复合使用（分布于房屋/办公室/花园等 50 大高精场景）
 - **🎯 评测指标：** BDDL 目标谓词完成率（Q-score / Success Rate）与 Sim-Real 误差校准指标
 
-## 十一、Sim（物理仿真与模拟器代码生成评测）
+## 可执行世界代码生成、CAD 建模与物理引擎保真度 (11)
 
-### 11.1 视觉观测/视频 → 可执行物理模拟器与 4D 世界代码重建
+### 从实拍视频/文本构建可编译 4D 物理仿真世界代码
 
 <a id="b36-video2world"></a>
 #### [B36] Video2World (Aether Labs) (arXiv 2026 · Aether AI)
 
 **直达链接：** [Paper](https://arxiv.org/abs/2610.04432) · [GitHub](https://github.com/AetherLabsAI/Video2World) · [HuggingFace](https://huggingface.co/datasets/AetherLabs-AI/Video2World) · [Website](https://aetherlabsai.github.io/Video2World)
 
-<img src="../assets/cases/b36-video2world.jpg" alt="Video2World" width="480">
+<img src="../assets/cases/b36-video2world.jpg" alt="Video2World" width="520">
 
 - **图例说明：** 展示 222 个具身与人体操作任务分布及智能体将真实视频重建为可交互 3D 环境的流程
 - **输入 → 输出：** `真实操作 RGB 视频序列 +（可选目标交互描述）` → `按任务契约输出可执行 3D 仿真环境与行为代码（支持 ManiSkill/SAPIEN、MuJoCo 或 Isaac Sim）`
@@ -788,7 +778,7 @@
 
 **直达链接：** [Paper](https://arxiv.org/abs/2610.17288) · [GitHub](https://github.com/ShaoShuai0605/PhysCodeGym) · [HuggingFace](https://huggingface.co/datasets/ShaoShuai0605/PhysCodeGym)
 
-<img src="../assets/cases/b37-physcodegym.jpg" alt="PhysCodeGym" width="480">
+<img src="../assets/cases/b37-physcodegym.jpg" alt="PhysCodeGym" width="520">
 
 - **图例说明：** 编码体还原台球碰撞视频后，系统自动关闭 Ball Contact 对比 A/C 球位移以验证因果物理
 - **输入 → 输出：** `实拍物理现象视频帧序列 + 重建场景提示词` → `可执行的物理仿真 Python 场景代码 scene.py`
@@ -809,7 +799,7 @@
 
 **直达链接：** [GitHub](https://github.com/AIGeeksGroup/Code2Worlds-2) · [HuggingFace](https://huggingface.co/datasets/AIGeeksGroup/SimCode4D)
 
-<img src="../assets/cases/b38-simcode4d.jpg" alt="SimCode4D (DEV15 Eval)" width="480">
+<img src="../assets/cases/b38-simcode4d.jpg" alt="SimCode4D (DEV15 Eval)" width="520">
 
 - **图例说明：** 展示经 SimReady 凸分解碰撞体与 MuJoCo 在环修正后的多域 4D 物理交互世界样例
 - **输入 → 输出：** `冻结 case specification（任务描述 Prompt / 参考视觉素材与提交接口规范）` → `可执行 MuJoCo MJCF 世界文件与物理交互脚本`
@@ -825,14 +815,14 @@
 - ⚠️ 隔离提示：⚠️ 防泄漏已强制隔离：训练数据集总表 7.2（SimCode4D / Code2Worlds-2）仅使用 Code2Worlds-2 管线自由造数，已明确禁止 AIGeeksGroup/SimCode4D DEV15 入训。
 - **🎯 评测指标：** 生成方法评分器指标：WorldBuildPass@1、TaskOverlayPass@1、F1、RTS 及独立任务/力学/安全通过率
 
-### 11.2 图文指令 → 可交互三维场景、CAD 碰撞体与引擎脚本合成
+### 交互式三维场景工具建模与参数化 CAD 逆向生成
 
 <a id="b39-sceneactbench"></a>
 #### [B39] SceneActBench (Tencent 2026) (arXiv 2026 · Tencent)
 
 **直达链接：** [Paper](https://arxiv.org/abs/2607.22393) · [GitHub](https://github.com/Feinaldo2/SceneActBench) · [HuggingFace](https://huggingface.co/datasets/FEInaldo/SceneActBench)
 
-<img src="../assets/cases/b39-sceneactbench.jpg" alt="SceneActBench" width="480">
+<img src="../assets/cases/b39-sceneactbench.jpg" alt="SceneActBench" width="520">
 
 - **图例说明：** 循环图展示读取参考视图 → VLM 调 MCP 写 Blender 代码渲染比对 → 隐藏裁判打分
 - **输入 → 输出：** `渲染房间/资产参考视图 + 候选 3D 资产列表 + Blender MCP 工具集（Inspect/Act/Render）` → `多步调用 MCP 编写执行后的最终可执行 Blender 3D（或动态）交互场景`
@@ -852,7 +842,7 @@
 
 **直达链接：** [Paper](https://arxiv.org/abs/2604.23580)
 
-<img src="../assets/cases/b40-physcodebench.jpg" alt="PhysCodeBench" width="480">
+<img src="../assets/cases/b40-physcodebench.jpg" alt="PhysCodeBench" width="520">
 
 - **图例说明：** 直观对比普通模型代码的未运行/穿透/数值爆炸问题，及经多智能体自修复 SMRF 后得分跃升
 - **输入 → 输出：** `自然语言物理仿真任务指令 + Genesis 引擎 API 文档` → `可直接运行的 Genesis Python 物理仿真搭建脚本`
@@ -872,7 +862,7 @@
 
 **直达链接：** [Paper](https://arxiv.org/abs/2408.11987) · [GitHub](https://github.com/uwsbel/ChronoBench)
 
-<img src="../assets/cases/b41-simbench.jpg" alt="SimBench (ChronoBench)" width="480">
+<img src="../assets/cases/b41-simbench.jpg" alt="SimBench (ChronoBench)" width="520">
 
 - **图例说明：** VIPER 月球探测车在 3 轮交互提示下不断改写传感器与 SCM 可变形地形代码的评分管线
 - **输入 → 输出：** `物理仿真任务文本规范 + PyChrono 文档 + 多轮执行报错反馈（共 3 轮递进）` → `可编译运行且符合动力学的 PyChrono 物理仿真代码`
@@ -888,14 +878,14 @@
 - ⚠️ 隔离提示：专注 PyChrono 工程化仿真接口（注：未做全训练库源码级 hash 去重，不可推定零重叠）。
 - **🎯 评测指标：** 主指标：J-LLM（Ref+Doc 六维 Rubric 评分）；辅以人工核验 Compile@1 与 Pass@1
 
-### 11.3 隐式物理参数辨识、求解器保真度与物理规律违背评测
+### 多物理工程仿真编程与动捕级引擎物理保真度横评
 
 <a id="b42-physbench"></a>
 #### [B42] PhysBench (ICLR 2025 USC) (ICLR 2025 · University of Southern California)
 
 **直达链接：** [Paper](https://arxiv.org/abs/2501.16411) · [GitHub](https://github.com/USC-GVL/PhysBench) · [HuggingFace](https://huggingface.co/datasets/USC-PSI-Lab/PhysBench) · [Website](https://physbench.github.io/)
 
-<img src="../assets/cases/b42-physbench.jpg" alt="PhysBench" width="480">
+<img src="../assets/cases/b42-physbench.jpg" alt="PhysBench" width="520">
 
 - **图例说明：** 展示在 MuJoCo 桌面下调用 MOKA 让 VLM 标注 grasp/target/waypoints 并控制 Franka 完成操作
 - **输入 → 输出：** `物理现象多图/视频 + 物理推理提问（迁移实验另输入 MOKA 桌面图像 + 操作指令）` → `物理属性/关系/场景/动力学选择题答案（迁移实验输出 grasp/target/waypoints 像素点）`
@@ -916,7 +906,7 @@
 
 **直达链接：** [Paper](https://arxiv.org/abs/2603.16432) · [GitHub](https://github.com/KurbanIntelligenceLab/iris-bench) · [HuggingFace](https://huggingface.co/datasets/rasulkhanbayov/IRIS) · [Website](https://kurbanintelligencelab.github.io/iris-bench/)
 
-<img src="../assets/cases/b43-iris.jpg" alt="IRIS" width="480">
+<img src="../assets/cases/b43-iris.jpg" alt="IRIS" width="520">
 
 - **图例说明：** 展示落球、单摆、斜面滑锥与旋转碰撞圆锥 8 类装置在不同控制物理常数下的实拍序列
 - **输入 → 输出：** `4K/60fps 定量物理实验实拍视频 + 实验装置几何提示与候选 ODE 方程库` → `反演识别的物理系统参数数值（g, L, μ, α, β, κ 等）+ 匹配的 ODE 控制方程族标签`
@@ -937,7 +927,7 @@
 
 **直达链接：** [GitHub](https://github.com/Hritikbansal/videophy) · [HuggingFace](https://huggingface.co/datasets/videophysics/videophy2_test) · [Website](https://videophy2.github.io/)
 
-<img src="../assets/cases/b44-videophy-2-test.jpg" alt="VideoPhy-2 (Test)" width="480">
+<img src="../assets/cases/b44-videophy-2-test.jpg" alt="VideoPhy-2 (Test)" width="520">
 
 - **图例说明：** 标注人类对“掷橘子违背抛物线与质量守恒”“陶罐落地不破违背硬度定律”的违背注释
 - **输入 → 输出：** `一段待评测的生成物理动作/仿真渲染回放视频 + 物理规则/合理性提示` → `语义遵循 SA(1–5) 与物理常识 PC(1–5) 评分（联合达标 SA≥4 & PC≥4）及规则三分类（adherence/violation/cannot-ground）`
@@ -958,7 +948,7 @@
 
 **直达链接：** [Paper](https://arxiv.org/abs/2306.15668) · [Website](https://dingmyu.github.io/physion_v2)
 
-<img src="../assets/cases/b45-physion-eval-split.jpg" alt="Physion++ (Eval Split)" width="480">
+<img src="../assets/cases/b45-physion-eval-split.jpg" alt="Physion++ (Eval Split)" width="520">
 
 - **图例说明：** 呈现 Mass/Deform/Elasticity/Friction 四阶段时序切分下的双组“试探推理→命运分支”样本
 - **输入 → 输出：** `包含隐含物性试探线索的前导帧序列（Inference + Cue 视频片段）` → `目标物体间是否发生倾倒/碰撞/滑落交互的二元判定（Yes / No）`
@@ -979,7 +969,7 @@
 
 **直达链接：** [Paper](https://arxiv.org/abs/2608.05948)
 
-<img src="../assets/cases/b46-gauge.jpg" alt="GAUGE" width="480">
+<img src="../assets/cases/b46-gauge.jpg" alt="GAUGE" width="520">
 
 - **图例说明：** 双轨道架构图：左轨道跑 Isaac Sim / Genesis / Newton 平台、右轨道跑视频世界模型，统一对照中间 22 类动捕真值
 - **输入 → 输出：** `标准初始物理构型/初始帧（供 Isaac Sim / Genesis / Newton 平台按配置推演；视频世界模型轨则输入首帧+文本，仅测 5 个刚体任务）` → `双轨输出：① 物理引擎轨输出仿真状态并抽取广义坐标轨迹（位置 P / 布料曲率 K / 软体面积 A）；② 视频世界模型轨（仅测 5 个刚体任务）以首帧+文本生成未来 RGB 视频，再从视频反演轨迹与物理规律/参数`
