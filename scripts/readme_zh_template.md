@@ -207,7 +207,7 @@ python3 scripts/build.py --check  # CI 一致性校验：若生成文件过期�
 ```bibtex
 @misc{awesome_physical_agent_data_2026,
   title        = {Awesome-Physical-Agent-Data: Model Data Recipes, Benchmarks, and Training Datasets for Physical, Simulation, and Generalist Agents},
-  howpublished = {\url{https://github.com/awe-physical-agent-data/awe-physical-agent-data}},
+  howpublished = {\url{https://github.com/xuexinda01/awe-physical-agent-data}},
   year         = {2026}
 }
 ```
